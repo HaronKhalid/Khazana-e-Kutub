@@ -1,0 +1,217 @@
+import { expect, test } from "@playwright/test";
+import { auditPages, onScreen, openBook, openChapter, savedPosition, setSettings } from "./helpers";
+
+const EN = "as-a-man-thinketh";
+const UR = "urdu-namoona";
+const DEFAULT = { theme: "light", mode: "pages" };
+
+async function readToMiddle(page: import("@playwright/test").Page) {
+  await openBook(page, EN);
+  await openChapter(page, 2);
+  for (let i = 0; i < 3; i++) {
+    await page.keyboard.press("ArrowRight");
+    await page.waitForTimeout(250);
+  }
+  await page.waitForTimeout(500);
+  const position = await savedPosition(page, EN);
+  expect(position.chapterId).toBe("03");
+  expect(position.block + position.offset).toBeGreaterThan(0);
+  expect(await onScreen(page, position.snippet)).toBe(true);
+  return position;
+}
+
+test("the same sentence stays through settings, rotation and reopening", async ({ page }) => {
+  const position = await readToMiddle(page);
+  const steps = [
+    { ...DEFAULT, en: { size: 30 } },
+    { ...DEFAULT, en: { size: 15, margin: 2 }, theme: "black" },
+    { ...DEFAULT, mode: "scroll", theme: "sepia" },
+    { ...DEFAULT },
+  ];
+  for (const step of steps) {
+    await setSettings(page, step);
+    expect(await onScreen(page, position.snippet), JSON.stringify(step)).toBe(true);
+  }
+  const size = page.viewportSize()!;
+  await page.setViewportSize({ width: size.height, height: size.width });
+  await page.waitForTimeout(600);
+  expect(await onScreen(page, position.snippet), "rotated").toBe(true);
+  await page.setViewportSize(size);
+  await page.waitForTimeout(600);
+  expect(await onScreen(page, position.snippet), "rotated back").toBe(true);
+
+  await page.goto("./");
+  await page.locator(".continue a").click();
+  await expect(page.locator(".message")).toHaveCount(0);
+  await page.waitForTimeout(400);
+  expect(await onScreen(page, position.snippet), "reopened").toBe(true);
+  const after = await savedPosition(page, EN);
+  expect([after.block, after.offset]).toEqual([position.block, position.offset]);
+});
+
+test("a corrected earlier paragraph does not move the reader", async ({ page }) => {
+  const position = await readToMiddle(page);
+  await page.route(`**/data/${EN}/03.json`, async (route) => {
+    const chapter = await (await route.fetch()).json();
+    const added = "This sentence was added by a correction. ".repeat(12);
+    chapter.blocks.unshift({ type: "p", html: added, text: added });
+    await route.fulfill({ json: chapter });
+  });
+  await page.reload();
+  await expect(page.locator(".message")).toHaveCount(0);
+  await page.waitForTimeout(500);
+  expect(await onScreen(page, position.snippet)).toBe(true);
+});
+
+test("Urdu runs right to left, by key, tap and swipe", async ({ page }, info) => {
+  // The sample chapters are short: keep them longer than one screen on desktop.
+  if (info.project.name.includes("desktop")) await page.setViewportSize({ width: 1440, height: 560 });
+  await openBook(page, UR);
+  const flow = page.locator(".flow");
+  await expect(flow).toHaveAttribute("dir", "rtl");
+  const shift = () => flow.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
+  const settle = () => page.waitForTimeout(300);
+
+  await page.keyboard.press("ArrowLeft");
+  await settle();
+  const second = await shift();
+  expect(second, "next page lies to the left").toBeGreaterThan(0);
+  await page.keyboard.press("ArrowRight");
+  await settle();
+  expect(await shift()).toBe(0);
+
+  const box = (await page.locator(".surface").boundingBox())!;
+  await page.mouse.click(box.x + box.width * 0.08, box.y + box.height / 2);
+  await settle();
+  expect(await shift(), "left edge is forward").toBe(second);
+  await page.mouse.click(box.x + box.width * 0.92, box.y + box.height / 2);
+  await settle();
+
+  // Swiping right moves forward.
+  await page.mouse.move(box.x + box.width * 0.3, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.7, box.y + box.height / 2, { steps: 5 });
+  await page.mouse.up();
+  await settle();
+  const selected = await page.evaluate(() => getSelection()?.toString().length ?? 0);
+  if (!selected) expect(await shift(), "swipe right").toBe(second);
+
+  // Progress fills from the right.
+  const fill = await page.locator(".quiet-line").evaluate((line) => {
+    const span = line.firstElementChild!.getBoundingClientRect();
+    return line.getBoundingClientRect().right - span.right;
+  });
+  expect(Math.abs(fill)).toBeLessThan(1);
+
+  if (info.project.name.includes("desktop")) {
+    await page.keyboard.press("ArrowRight");
+    await settle();
+    const [first, last] = await page.evaluate(() => {
+      const rects = [...document.querySelectorAll(".flow .block")].flatMap((b) => [...b.getClientRects()]);
+      return [rects[0]!.left, Math.min(...rects.slice(0, 6).map((r) => r.left))];
+    });
+    expect(first, "first column is the right one").toBeGreaterThan(last);
+  }
+});
+
+test("English stays left to right inside the Urdu interface", async ({ page }) => {
+  await page.goto("./");
+  await page.getByRole("button", { name: "اردو" }).click();
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await openBook(page, EN);
+  await openChapter(page, 2);
+  await expect(page.locator(".flow")).toHaveAttribute("dir", "ltr");
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(300);
+  expect(await page.locator(".flow").evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41)).toBeLessThan(0);
+});
+
+for (const [name, id, chapter, key] of [
+  ["English", EN, 1, "en"],
+  ["Urdu", UR, 0, "ur"],
+] as const) {
+  for (const size of key === "ur" ? [18, 22, 36] : [15, 30]) {
+    test(`every word of ${name} is on exactly one page at ${size}px`, async ({ page }, info) => {
+      await openBook(page, id);
+      await setSettings(page, { ...DEFAULT, [key]: { size } });
+      await openChapter(page, chapter);
+      await page.screenshot({ path: `test-results/shots/${info.project.name}-${key}-${size}.png` });
+      expect(await auditPages(page)).toEqual([]);
+    });
+  }
+}
+
+test("resting screen is only text; Back closes a sheet before leaving", async ({ page }) => {
+  await page.goto("./");
+  await openBook(page, EN);
+  await expect(page.locator(".bar")).toHaveCount(0);
+  const box = (await page.locator(".surface").boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(page.locator(".bar")).toHaveCount(2);
+  await page.getByRole("button", { name: "Text settings" }).last().click();
+  await expect(page.locator("dialog")).toBeVisible();
+  await page.getByRole("button", { name: "Sepia" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "sepia");
+  await page.goBack();
+  await expect(page.locator("dialog")).toHaveCount(0);
+  expect(page.url()).toContain("read/");
+  await page.goBack();
+  await expect(page.locator(".home")).toBeVisible();
+});
+
+test("bookmarks and search jump, and offer the way back", async ({ page }) => {
+  await openBook(page, EN);
+  await openChapter(page, 1);
+  await page.keyboard.press("b");
+  await openChapter(page, 4);
+  await page.keyboard.press("t");
+  await page.getByRole("tab", { name: "Bookmarks" }).click();
+  await page.locator("dialog .list li button").first().click();
+  await page.waitForTimeout(500);
+  await expect(page.getByRole("button", { name: "Back to where you were" })).toBeVisible();
+
+  await page.keyboard.press("/");
+  await page.locator(".search-input").fill("calmness");
+  await page.locator("dialog .list button").first().click();
+  await page.waitForTimeout(500);
+  expect(await onScreen(page, "ALMNESS of mind")).toBe(true);
+});
+
+test("a book that fails to load can be retried without losing the place", async ({ page }) => {
+  const position = await readToMiddle(page);
+  let fail = true;
+  await page.route(`**/data/${EN}/03.json`, (route) => (fail ? route.abort() : route.continue()));
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
+  expect((await savedPosition(page, EN)).offset).toBe(position.offset);
+  fail = false;
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.locator(".message")).toHaveCount(0);
+  await page.waitForTimeout(400);
+  expect(await onScreen(page, position.snippet)).toBe(true);
+});
+
+test("pinned contents sit beside the text and leave the keyboard working", async ({ page }, info) => {
+  test.skip(!info.project.name.includes("desktop"), "wide screens only");
+  await page.setViewportSize({ width: 1440, height: 560 });
+  await openBook(page, UR);
+  await setSettings(page, { ...DEFAULT, pinned: true });
+  const aside = (await page.locator("aside.pinned").boundingBox())!;
+  expect(aside.x, "on the right for Urdu").toBeGreaterThan(700);
+  await page.keyboard.press("t");
+  await page.keyboard.press("ArrowLeft");
+  await page.waitForTimeout(300);
+  expect(await page.locator(".flow").evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41)).toBeGreaterThan(0);
+});
+
+for (const id of [EN, UR]) {
+  test(`the text is centred on the screen: ${id}`, async ({ page }) => {
+    await openBook(page, id);
+    const flow = (await page.locator(".flow").boundingBox())!;
+    const surface = (await page.locator(".surface").boundingBox())!;
+    const left = flow.x - surface.x;
+    const right = surface.x + surface.width - (flow.x + flow.width);
+    expect(Math.abs(left - right)).toBeLessThanOrEqual(1);
+    expect(left).toBeGreaterThanOrEqual(14);
+  });
+}

@@ -1,0 +1,10 @@
+---
+import { library } from "../content-build/library";
+import Base from "../layouts/Base.astro";
+
+const books = JSON.stringify(library().map((b) => b.book));
+---
+<Base title="خزانۂ کتب · Khazana-e-Kutub">
+  <main id="app" data-books={books}></main>
+  <script>import "../reader/home-entry";</script>
+</Base>

@@ -1,0 +1,61 @@
+/* Design tokens. Body text is at least 7:1 and controls 4.5:1 in every theme. */
+:root {
+  --ui-en: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ui-ur: "Noto Naskh Arabic", "Noto Naskh", serif;
+
+  --text-s: 0.8125rem;
+  --text-m: 0.9375rem;
+  --text-l: 1.125rem;
+  --text-xl: 1.5rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 20px;
+
+  --touch: 44px;
+  --motion: 140ms;
+}
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --ink: #1d1b18;
+  --ink-soft: #56524b;
+  --line: #dedad1;
+  --accent: #1f3f8f;
+  --accent-ink: #ffffff;
+  --mark: #ffe58a;
+}
+
+:root[data-theme="sepia"] {
+  color-scheme: light;
+  --bg: #f4ead5;
+  --surface: #faf3e3;
+  --ink: #2a1f12;
+  --ink-soft: #5c4a33;
+  --line: #d9c9a7;
+  --accent: #1f3a7d;
+  --accent-ink: #ffffff;
+  --mark: #f0d274;
+}
+
+:root[data-theme="black"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #121214;
+  --ink: #d0ccc3;
+  --ink-soft: #a09c94;
+  --line: #2e2e33;
+  --accent: #9db2ee;
+  --accent-ink: #0b1330;
+  --mark: #5a4a10;
+}
