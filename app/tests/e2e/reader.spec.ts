@@ -1,6 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { auditPages, onScreen, openBook, openChapter, ownBook, savedPosition, setSettings } from "./helpers";
 
+// Requests made through the service worker cannot be intercepted by page.route, so the
+// reader tests run without it. offline.spec.ts covers the worker.
+test.use({ serviceWorkers: "block" });
+
 const EN = "as-a-man-thinketh";
 const UR = "urdu-namoona";
 const DEFAULT = { theme: "light", mode: "pages" };
@@ -60,6 +64,7 @@ test("a corrected earlier paragraph does not move the reader", async ({ page }) 
   await page.reload();
   await expect(page.locator(".message")).toHaveCount(0);
   await page.waitForTimeout(500);
+  await expect(page.locator(".flow")).toContainText("added by a correction");
   expect(await onScreen(page, position.snippet)).toBe(true);
 });
 
@@ -177,23 +182,19 @@ test("bookmarks and search jump, and offer the way back", async ({ page }) => {
   expect(await onScreen(page, "ALMNESS of mind")).toBe(true);
 });
 
-// The service worker's own requests cannot be intercepted, so this one runs without it.
-test.describe(() => {
-  test.use({ serviceWorkers: "block" });
 
-  test("a book that fails to load can be retried without losing the place", async ({ page }) => {
-    const position = await readToMiddle(page);
-    let fail = true;
-    await page.route(`**/data/${EN}/03.json`, (route) => (fail ? route.abort() : route.continue()));
-    await page.reload();
-    await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
-    expect((await savedPosition(page, EN)).offset).toBe(position.offset);
-    fail = false;
-    await page.getByRole("button", { name: "Try again" }).click();
-    await expect(page.locator(".message")).toHaveCount(0);
-    await page.waitForTimeout(400);
-    expect(await onScreen(page, position.snippet)).toBe(true);
-  });
+test("a book that fails to load can be retried without losing the place", async ({ page }) => {
+  const position = await readToMiddle(page);
+  let fail = true;
+  await page.route(`**/data/${EN}/03.json`, (route) => (fail ? route.abort() : route.continue()));
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
+  expect((await savedPosition(page, EN)).offset).toBe(position.offset);
+  fail = false;
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.locator(".message")).toHaveCount(0);
+  await page.waitForTimeout(400);
+  expect(await onScreen(page, position.snippet)).toBe(true);
 });
 
 test("pinned contents sit beside the text and leave the keyboard working", async ({ page }, info) => {

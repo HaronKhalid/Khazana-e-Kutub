@@ -140,7 +140,7 @@ test("a PDF opens, is drawn, and is stored once", async ({ page }) => {
   await page.goto("./");
   await upload(page, file, "again.pdf");
   await expect(page.locator(".pdf-top h1")).toHaveText("Course notes.pdf");
-  await page.goto("./");
+  await page.goto("my-books/");
   await expect(page.getByRole("button", { name: "Delete" })).toHaveCount(1);
   await expect(page.getByText("Invented Notes").first()).toBeVisible();
   expect(seen.blocked).toEqual([]);
