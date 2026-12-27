@@ -304,7 +304,7 @@ test("a PDF from this device opens again with the network off", async ({ page, c
   await expect(page.locator(".pdf-count")).toHaveText("Page 1 of 1");
 });
 
-test("a backup downloaded on My books restores bookmarks and places after a wipe", async ({ page }) => {
+test("a backup downloaded on My books restores the place on another browser", async ({ page, browser, baseURL }) => {
   await openBook(page, BOOK);
   await page.keyboard.press("ArrowRight");
   await page.waitForTimeout(600);
@@ -317,14 +317,14 @@ test("a backup downloaded on My books restores bookmarks and places after a wipe
   await page.getByRole("button", { name: "Backup download" }).click();
   const path = await (await download).path();
 
-  await page.evaluate(async () => {
-    localStorage.clear();
-    for (const { name } of await indexedDB.databases()) indexedDB.deleteDatabase(name!);
-  });
-  await page.reload();
-  await page.locator('.backup input[type="file"]').setInputFiles(path);
-  await expect(page.getByRole("button", { name: /show/i })).toBeVisible();
-  const after = await savedPosition(page, BOOK);
+  const fresh = await browser.newContext({ baseURL });
+  const other = await fresh.newPage();
+  await other.goto("my-books/");
+  await other.waitForLoadState("networkidle");
+  await other.locator('.backup input[type="file"]').setInputFiles(path);
+  await expect(other.getByRole("button", { name: /show/i })).toBeVisible();
+  const after = await savedPosition(other, BOOK);
+  await fresh.close();
   expect([after.chapterId, after.block, after.offset]).toEqual([before.chapterId, before.block, before.offset]);
 });
 

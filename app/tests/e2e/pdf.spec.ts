@@ -314,7 +314,7 @@ test("continue on phone carries the place, to a phone with or without the file",
   const other = await browser.newContext({ baseURL, serviceWorkers: "block" });
   const phone = await other.newPage();
   await phone.goto(url);
-  await expect(phone.locator(".message")).toBeVisible();
+  await expect(phone.locator(".message")).toContainText("A link cannot carry a file");
   await phone.goto("./");
   await upload(phone, file);
   await expect(count(phone)).toHaveText("Page 4 of 6");

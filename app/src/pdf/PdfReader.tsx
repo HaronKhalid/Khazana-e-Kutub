@@ -1,5 +1,5 @@
 /** Shows the original pages of a PDF from the reader's own device. */
-import { useCallback, useEffect, useRef, useState } from "preact/hooks";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { translator, uiLang } from "../lib/i18n";
 import { db, loadPosition, readSetting, savePosition, writeSetting } from "../lib/store";
 import { readerStrings } from "../lib/strings/reader";
@@ -334,7 +334,8 @@ export function PdfReader({ bookId }: { bookId: string }) {
 
   // ---------- Keyboard ----------
 
-  useEffect(() => {
+  // Before paint, so a key pressed as a panel closes is not judged by the old state.
+  useLayoutEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (sheet || choice || event.ctrlKey || event.metaKey || event.altKey) return;
       const stage = scrollerRef.current!;
