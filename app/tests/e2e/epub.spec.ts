@@ -49,8 +49,9 @@ test("a normal EPUB opens, is split by its contents and is stored once", async (
   await page.goto("./");
   await upload(page, file);
   await expect(page.locator(".flow")).toContainText("A plain sentence");
-  await page.goto("./");
-  await expect(page.getByText("Test Book").first()).toBeVisible();
+  // Own books are listed and deleted on their own page.
+  await page.goto("my-books/");
+  await expect(page.locator("main").getByText("Test Book")).toBeVisible();
   await expect(page.getByRole("button", { name: "Delete" })).toHaveCount(1);
   await page.getByRole("button", { name: "Delete" }).click();
   await page.getByRole("button", { name: "Delete book, bookmarks and position" }).click();

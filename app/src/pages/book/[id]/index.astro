@@ -1,0 +1,14 @@
+---
+import { library } from "../../../content-build/library";
+import Base from "../../../layouts/Base.astro";
+import { BookPage } from "../../../views/BookPage";
+
+export const getStaticPaths = () => library().map((b) => ({ params: { id: b.book.id }, props: { book: b.book } }));
+const { book } = Astro.props;
+---
+<Base title={`${book.title} · Khazana-e-Kutub`}>
+  <div id="app" data-book={JSON.stringify(book)}>
+    <BookPage book={book} />
+  </div>
+  <script>import "../../../views/book-entry";</script>
+</Base>

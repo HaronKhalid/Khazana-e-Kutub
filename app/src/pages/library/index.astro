@@ -1,0 +1,15 @@
+---
+import { library } from "../../content-build/library";
+import Base from "../../layouts/Base.astro";
+import { buildIndex } from "../../lib/search";
+import { Library } from "../../views/Library";
+
+const books = library().map((b) => b.book);
+const index = buildIndex(books);
+---
+<Base title="Library · خزانۂ کتب">
+  <div id="app" data-books={JSON.stringify(books)} data-index={index}>
+    <Library books={books} index={index} />
+  </div>
+  <script>import "../../views/library-entry";</script>
+</Base>

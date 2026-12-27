@@ -31,12 +31,20 @@ export function library(): LibraryBook[] {
           author: meta.author,
           textVersion: String(meta.text_version),
           sample: meta.sample || undefined,
+          titleRoman: meta.title_roman || undefined,
+          authorRoman: meta.author_roman || undefined,
+          aliases: meta.aliases ?? [],
+          categories: meta.categories ?? [],
+          description: meta.description || undefined,
+          authorDied: meta.author_died ?? undefined,
+          firstPublished: meta.first_published ?? undefined,
           source: { url: meta.source_url, edition: meta.source_edition, rights: meta.rights, proofread: meta.proofread },
-          chapters: chapters.map((c) => ({
-            id: c.id,
-            title: c.title,
-            chars: c.blocks.reduce((sum, b) => sum + b.text.length, 0),
-          })),
+          chapters: chapters.map((c) => {
+            const chars = c.blocks.reduce((sum, b) => sum + b.text.length, 0);
+            // A rough reading speed in characters a minute: Urdu packs more into each one.
+            const speed = dirOf(meta.lang) === "rtl" ? 700 : 1000;
+            return { id: c.id, title: c.title, chars, minutes: Math.max(1, Math.round(chars / speed)) };
+          }),
         },
       });
     }

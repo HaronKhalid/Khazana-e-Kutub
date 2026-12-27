@@ -1,6 +1,6 @@
 export type Dir = "rtl" | "ltr";
 
-export type ChapterMeta = { id: string; title: string; chars: number };
+export type ChapterMeta = { id: string; title: string; chars: number; minutes?: number };
 
 export type Book = {
   id: string;
@@ -13,6 +13,14 @@ export type Book = {
   textVersion: string;
   sample?: boolean;
   source?: { url: string; edition: string; rights: string; proofread: boolean };
+  /** Library books only, from book.json. */
+  titleRoman?: string;
+  authorRoman?: string;
+  aliases?: string[];
+  categories?: string[];
+  description?: string;
+  authorDied?: number;
+  firstPublished?: number;
 };
 
 export type BlockType = "p" | "h" | "verse" | "quote" | "break" | "img" | "note";
