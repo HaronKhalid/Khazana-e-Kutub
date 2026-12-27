@@ -33,7 +33,6 @@
 .search-field svg { width: 18px; height: 18px; color: var(--ink-2); }
 .search-field input { flex: 1; min-width: 0; min-height: var(--touch); border: 0; outline: none; background: transparent; color: var(--ink); font: inherit; font-size: var(--t-16); }
 
-.offline { background: var(--tint); border-radius: var(--r-full); padding: var(--s-3) var(--s-4); font-size: var(--t-14); }
 .opening { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s-2) var(--s-3); background: var(--tint); border-radius: var(--r-2); padding: var(--s-4); margin-block: var(--s-3); }
 .opening-text { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
 .working { grid-column: 1 / -1; height: 3px; overflow: hidden; background: var(--line); border-radius: var(--r-full); }

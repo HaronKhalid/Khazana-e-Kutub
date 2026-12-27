@@ -259,3 +259,78 @@ test.describe("on iPhone Safari", () => {
     await expect(hint).toHaveCount(0);
   });
 });
+
+test("Save for offline on a book page keeps the book, and removing it gives the space back", async ({ page, context }) => {
+  await installed(page);
+  await page.goto(`book/${BOOK}/`);
+  await page.getByRole("button", { name: "Save for offline" }).click();
+  await expect(page.getByText("Saved for offline")).toBeVisible();
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByText("Saved for offline")).toBeVisible();
+  await expect(page.getByText("You are offline. Saved books still open.")).toHaveCount(1);
+  await openBook(page, BOOK);
+  await context.setOffline(false);
+  await page.goto(`book/${BOOK}/`);
+  await page.getByRole("button", { name: /remove/i }).click();
+  await expect(page.getByRole("button", { name: "Save for offline" })).toBeVisible();
+});
+
+test("a PDF from this device opens again with the network off", async ({ page, context }) => {
+  const objects = [
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Pages /Count 1 /Kids [3 0 R] >>",
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 300] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
+    "<< /Length 43 >>\nstream\nBT /F1 24 Tf 30 150 Td (Invented page) Tj ET\nendstream",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+  ];
+  let out = "%PDF-1.7\n";
+  const at = objects.map((body, i) => {
+    const offset = out.length;
+    out += `${i + 1} 0 obj\n${body}\nendobj\n`;
+    return offset;
+  });
+  const xref = out.length;
+  out += `xref\n0 6\n0000000000 65535 f \n${at.map((o) => `${String(o).padStart(10, "0")} 00000 n \n`).join("")}`;
+  out += `trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+
+  await installed(page);
+  await page.locator('input[type="file"]').first()
+    .setInputFiles({ name: "filler.pdf", mimeType: "application/pdf", buffer: Buffer.from(out, "latin1") });
+  await expect(page.locator(".pdf-page canvas")).toBeVisible();
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator(".pdf-page canvas")).toBeVisible();
+  await expect(page.locator(".pdf-count")).toHaveText("Page 1 of 1");
+});
+
+test("a backup downloaded on My books restores bookmarks and places after a wipe", async ({ page }) => {
+  await openBook(page, BOOK);
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(600);
+  await page.keyboard.press("b");
+  await page.waitForTimeout(400);
+  const before = await savedPosition(page, BOOK);
+
+  await page.goto("my-books/");
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Backup download" }).click();
+  const path = await (await download).path();
+
+  await page.evaluate(async () => {
+    localStorage.clear();
+    for (const { name } of await indexedDB.databases()) indexedDB.deleteDatabase(name!);
+  });
+  await page.reload();
+  await page.locator('.backup input[type="file"]').setInputFiles(path);
+  await expect(page.getByRole("button", { name: /show/i })).toBeVisible();
+  const after = await savedPosition(page, BOOK);
+  expect([after.chapterId, after.block, after.offset]).toEqual([before.chapterId, before.block, before.offset]);
+});
+
+test("a library book offers to report a mistake, as a filled-in issue", async ({ page }) => {
+  await openBook(page, BOOK);
+  await page.keyboard.press("t");
+  const link = page.getByRole("link", { name: "Report a mistake" });
+  await expect(link).toHaveAttribute("href", /^https:\/\/github\.com\/HaronKhalid\/Khazana-e-Kutub\/issues\/new\?template=report-text-error\.yml&.*passage=/);
+});

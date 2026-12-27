@@ -1,10 +1,13 @@
 /** Shows the original pages of a PDF from the reader's own device. */
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
 import { translator, uiLang } from "../lib/i18n";
-import { db, loadPosition, savePosition } from "../lib/store";
+import { db, loadPosition, readSetting, savePosition, writeSetting } from "../lib/store";
+import { readerStrings } from "../lib/strings/reader";
 import { digits, pageLabel, pageOfLabel, pdfTranslator } from "../lib/strings/pdf";
-import type { Bookmark } from "../lib/types";
+import type { Book, Bookmark } from "../lib/types";
 import { base } from "../reader/content";
+import { decodePlace, handoffUrl, samePlace, type Place } from "../reader/handoff";
+import { PlaceChoice, SharePanel, waitingKey } from "../reader/handoff-ui";
 import { Back, Close, ContentsIcon } from "../reader/icons";
 import { Sheet } from "../reader/Sheet";
 import { anchorFromFraction, fractionOf, nextZoom, ZOOMS, type Anchor } from "./layout";
@@ -13,7 +16,7 @@ import { cleanName } from "./meta";
 import { Pages } from "./pages";
 import "../styles/pdf.css";
 
-type Tab = "contents" | "bookmarks";
+type Tab = "contents" | "bookmarks" | "share";
 type Entry = { title: string; depth: number; dest: string | unknown[] | null };
 type Node = { title: string; dest: string | unknown[] | null; items: Node[] };
 
@@ -33,6 +36,9 @@ const Ribbon = ({ filled }: { filled: boolean }) => (
   </svg>
 );
 
+/** A PDF is a file on this device, with no chapters or text of its own here. */
+const fileBook: Pick<Book, "lang" | "dir" | "origin" | "chapters"> = { lang: "en", dir: "ltr", origin: "device", chapters: [] };
+
 export function PdfReader({ bookId }: { bookId: string }) {
   const lang = uiLang();
   const t = translator(lang);
@@ -48,6 +54,8 @@ export function PdfReader({ bookId }: { bookId: string }) {
   const [sheet, setSheet] = useState(false);
   const [tab, setTab] = useState<Tab>("contents");
   const [backTo, setBackTo] = useState<Anchor | null>(null);
+  const [choice, setChoice] = useState<{ mine: Place; theirs: Place } | null>(null);
+  const own = readerStrings(lang);
 
   const scrollerRef = useRef<HTMLDivElement>(null);
   const columnRef = useRef<HTMLDivElement>(null);
@@ -61,6 +69,7 @@ export function PdfReader({ bookId }: { bookId: string }) {
     timer: 0,
     moves: 0,
     jumpedTo: 0,
+    incoming: null as Place | null,
   }).current;
 
   // ---------- Position ----------
@@ -146,6 +155,50 @@ export function PdfReader({ bookId }: { bookId: string }) {
     }
   };
 
+  // ---------- A place from another device ----------
+
+  const placeAt = (anchor: Anchor, pages: number): Place => ({
+    chapterId: "pdf",
+    block: anchor.page,
+    offset: anchor.offset,
+    snippet: "",
+    fraction: fractionOf(anchor, pages),
+    textVersion: r.textVersion,
+  });
+  const anchorFor = (place: Place, pages: number): Anchor =>
+    place.chapterId === "pdf"
+      ? { page: Math.min(place.block, pages - 1), offset: Math.min(place.offset, 1000) }
+      : anchorFromFraction(place.fraction, pages);
+
+  /** The link is dealt with: forget it, so a reload does not ask again. */
+  const finishIncoming = () => {
+    r.incoming = null;
+    setChoice(null);
+    if (readSetting(waitingKey(bookId))) writeSetting(waitingKey(bookId), null);
+    if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+  };
+
+  const takeIncoming = () => {
+    const { pages, incoming } = r;
+    if (!pages?.count || !incoming) return;
+    pages.follow();
+    const from = pages.anchor;
+    finishIncoming();
+    go(anchorFor(incoming, pages.count));
+    setBackTo(from);
+  };
+
+  /** Two different places: the reader decides which to keep. */
+  const offerIncoming = () => {
+    const { pages, incoming } = r;
+    if (!pages?.count || !incoming) return;
+    pages.follow();
+    const mine = placeAt(pages.anchor, pages.count);
+    const theirs = placeAt(anchorFor(incoming, pages.count), pages.count);
+    if (samePlace(mine, theirs)) finishIncoming();
+    else setChoice({ mine, theirs });
+  };
+
   // ---------- Zoom ----------
 
   const zoomTo = (value: number) => {
@@ -218,10 +271,10 @@ export function PdfReader({ bookId }: { bookId: string }) {
         if (closed) return void doc.close();
         r.doc = doc;
         const saved = await loadPosition(bookId);
-        const anchor =
-          saved?.chapterId === "pdf"
-            ? { page: saved.block, offset: saved.offset }
-            : anchorFromFraction(saved?.fraction ?? 0, doc.pdf.numPages);
+        r.incoming = decodePlace(location.hash) ?? readSetting<Place>(waitingKey(bookId)) ?? null;
+        // With no place of its own there is nothing to lose: go straight to the linked one.
+        const start = saved ?? r.incoming;
+        const anchor = start ? anchorFor(start, doc.pdf.numPages) : { page: 0, offset: 0 };
         const pages = new Pages(doc.pdf, scrollerRef.current!, columnRef.current!, p("pageFailed"));
         await pages.start(anchor);
         if (closed) return;
@@ -229,6 +282,11 @@ export function PdfReader({ bookId }: { bookId: string }) {
         setCount(pages.count);
         setPage(pages.current());
         setStatus("ready");
+        if (saved) offerIncoming();
+        else if (r.incoming) {
+          finishIncoming();
+          go(anchor);
+        }
         await reloadMarks().catch(() => {});
         setEntries(flatten(((await doc.pdf.getOutline()) ?? []) as unknown as Node[]));
       } catch (error) {
@@ -250,6 +308,13 @@ export function PdfReader({ bookId }: { bookId: string }) {
       r.pages?.resize();
     });
     observer.observe(scrollerRef.current!);
+    const onHash = () => {
+      const place = decodePlace(location.hash);
+      if (!place) return;
+      r.incoming = place;
+      offerIncoming();
+    };
+    addEventListener("hashchange", onHash);
     addEventListener("popstate", onPop);
     addEventListener("pagehide", flush);
     document.addEventListener("visibilitychange", onVisibility);
@@ -257,6 +322,7 @@ export function PdfReader({ bookId }: { bookId: string }) {
       closed = true;
       flush();
       observer.disconnect();
+      removeEventListener("hashchange", onHash);
       removeEventListener("popstate", onPop);
       removeEventListener("pagehide", flush);
       document.removeEventListener("visibilitychange", onVisibility);
@@ -270,7 +336,7 @@ export function PdfReader({ bookId }: { bookId: string }) {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (sheet || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (sheet || choice || event.ctrlKey || event.metaKey || event.altKey) return;
       const stage = scrollerRef.current!;
       const target = event.target as HTMLElement;
       if (target.closest("input, textarea")) return;
@@ -306,6 +372,8 @@ export function PdfReader({ bookId }: { bookId: string }) {
   // ---------- View ----------
 
   const ready = status === "ready";
+  const label = (name: Tab) => (name === "share" ? own("onPhone") : t(name));
+  const here_ = sheet && tab === "share" && r.pages?.count ? placeAt(r.pages.anchor, r.pages.count) : null;
   const percent = digits(lang, Math.round(zoom * 100)) + (lang === "ur" ? "٪" : "%");
 
   return (
@@ -357,16 +425,21 @@ export function PdfReader({ bookId }: { bookId: string }) {
 
       {sheet && (
         <Sheet
-          class={lang === "ur" ? "from-right" : ""} label={t(tab)} closeLabel={t("close")} onClose={closeSheet}
+          class={lang === "ur" ? "from-right" : ""} label={label(tab)} closeLabel={t("close")} onClose={closeSheet}
           head={
             <div class="tabs" role="tablist">
-              {(["contents", "bookmarks"] as const).map((n) => (
-                <button role="tab" key={n} aria-selected={tab === n} onClick={() => setTab(n)}>{t(n)}</button>
+              {(["contents", "bookmarks", "share"] as const).map((n) => (
+                <button role="tab" key={n} aria-selected={tab === n} onClick={() => setTab(n)}>{label(n)}</button>
               ))}
             </div>
           }
         >
-          {tab === "contents" ? (
+          {tab === "share" ? here_ && (
+            <SharePanel
+              url={handoffUrl(new URL(`${base}read/`, location.origin).href, bookId, here_)}
+              book={fileBook} snippet="" lang={lang}
+            />
+          ) : tab === "contents" ? (
             entries.length === 0 ? <p class="note">{p("noContents")}</p> : (
               <ol class="list">
                 {entries.map((entry, i) => (
@@ -395,6 +468,17 @@ export function PdfReader({ bookId }: { bookId: string }) {
               ))}
             </ul>
           )}
+        </Sheet>
+      )}
+
+      {choice && (
+        // Closing keeps the place on this device.
+        <Sheet class="choice-sheet" label={own("whichTitle")} closeLabel={t("close")} onClose={finishIncoming}>
+          <PlaceChoice
+            book={fileBook} lang={lang} mine={choice.mine} theirs={choice.theirs}
+            where={(place) => pageLabel(lang, place.block + 1)}
+            onMine={finishIncoming} onTheirs={takeIncoming}
+          />
         </Sheet>
       )}
     </div>

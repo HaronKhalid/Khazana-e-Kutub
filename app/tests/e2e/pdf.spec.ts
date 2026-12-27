@@ -300,3 +300,39 @@ test("the Urdu interface lays the controls out right to left", async ({ page }) 
   expect(await x(".pdf-top a")).toBeGreaterThan(await x(".pdf-top button"));
   await page.screenshot({ path: test.info().outputPath("pdf-urdu.png") });
 });
+
+test("continue on phone carries the place, to a phone with or without the file", async ({ page, browser, baseURL }) => {
+  const file = pdf();
+  await open(page, file);
+  await scrollToPlace(page, 4, 0.3);
+  await expect(count(page)).toHaveText("Page 4 of 6");
+  await page.getByRole("button", { name: "Contents" }).click();
+  await page.getByRole("tab", { name: "Continue on phone" }).click();
+  const url = (await page.locator("dialog svg.qr").getAttribute("data-url"))!;
+  expect(url).toContain("#c=pdf&b=3&");
+
+  // Another device that does not have the file: the place waits for it.
+  const other = await browser.newContext({ baseURL, serviceWorkers: "block" });
+  const phone = await other.newPage();
+  await phone.goto(url);
+  await expect(phone.locator(".message")).toBeVisible();
+  await phone.goto("./");
+  await upload(phone, file);
+  await expect(count(phone)).toHaveText("Page 4 of 6");
+  expect(await placeOn(phone, 4)).toBeCloseTo(0.3, 2);
+
+  // A device already somewhere else is asked, and keeps its place unless told otherwise.
+  await scrollToPlace(phone, 2, 0.1);
+  await expect(count(phone)).toHaveText("Page 2 of 6");
+  await phone.waitForTimeout(400);
+  await phone.goto(url);
+  await expect(phone.locator(".choice .place")).toHaveCount(2);
+  await phone.locator(".choice .place").first().click();
+  await expect(count(phone)).toHaveText("Page 2 of 6");
+  await phone.goto("./");
+  await phone.goto(url);
+  await phone.locator(".choice .place").nth(1).click();
+  await expect(count(phone)).toHaveText("Page 4 of 6");
+  expect(await placeOn(phone, 4)).toBeCloseTo(0.3, 2);
+  await other.close();
+});

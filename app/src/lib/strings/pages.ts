@@ -9,7 +9,6 @@ const strings = {
   addBook: ["Add a book", "کتاب شامل کریں"],
   addBookLong: ["Add a book to the library", "کتب خانے میں کتاب شامل کریں"],
   readingNow: ["Reading now", "زیرِ مطالعہ"],
-  offline: ["You are offline. Saved books still open.", "انٹرنیٹ نہیں ہے۔ محفوظ کتابیں پڑھی جا سکتی ہیں۔"],
   themeGroup: ["Theme", "رنگ"],
   openOwn: ["Open your own book", "اپنی کتاب کھولیں"],
   searchLabel: ["Search books or authors", "کتاب یا مصنف تلاش کریں"],

@@ -13,7 +13,7 @@ import { AaPanel } from "./AaPanel";
 import { base, chapterLoader, findBook } from "./content";
 import { renderBlocks } from "./dom";
 import { decodePlace, handoffUrl, samePlace, type Place as SavedPlace } from "./handoff";
-import { PlaceChoice, SharePanel } from "./handoff-ui";
+import { PlaceChoice, SharePanel, waitingKey } from "./handoff-ui";
 import { Back, ContentsIcon, PinIcon, Ribbon, SearchIcon } from "./icons";
 import { Paginator, type Point } from "./paginator";
 import { PanelBody, PanelTabs, type Hit, type Tab } from "./Panel";
@@ -27,7 +27,6 @@ type View = { chapter: number; page: number; pages: number; percent: number; fra
 const EMPTY_VIEW: View = { chapter: 0, page: 0, pages: 1, percent: 0, fraction: 0, marked: [] };
 const SAMPLE = { ur: "اردو متن ہے", en: "Sample text" };
 /** A place from a link, waiting for this file to be opened on this device. */
-const waitingKey = (bookId: string) => `handoff:${bookId}`;
 
 /** One segment for each chapter, sized by its length. Very long books get one bar. */
 function Segments(props: { book: Book; fraction: number; class: string; knob?: boolean }) {

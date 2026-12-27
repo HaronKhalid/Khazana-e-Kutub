@@ -24,21 +24,28 @@ export function QrCode({ value, label }: { value: string; label: string }) {
   );
 }
 
-export function SharePanel({ url, book, snippet, lang }: { url: string; book: Book; snippet: string; lang: UiLang }) {
+type Shared = Pick<Book, "lang" | "dir" | "origin" | "chapters">;
+
+/** What is waiting under this book's name on a phone that does not have the file yet. */
+export const waitingKey = (bookId: string) => `handoff:${bookId}`;
+
+export function SharePanel({ url, book, snippet, lang }: { url: string; book: Shared; snippet: string; lang: UiLang }) {
   const t = readerStrings(lang);
   return (
     <div class="share">
       <QrCode value={url} label={t("qrLabel")} />
       <p>{t("scan")}</p>
-      <p class="book-text" lang={book.lang} dir={book.dir}>{snippet.trimEnd()}…</p>
+      {snippet && <p class="book-text" lang={book.lang} dir={book.dir}>{snippet.trimEnd()}…</p>}
       {book.origin === "device" && <p class="note">{t("noFile")}</p>}
     </div>
   );
 }
 
 export function PlaceChoice(props: {
-  book: Book;
+  book: Shared;
   lang: UiLang;
+  /** Names a place where the book has no chapter titles. */
+  where?: (place: Place) => string;
   mine: Place;
   theirs: Place;
   onMine: () => void;
@@ -50,7 +57,7 @@ export function PlaceChoice(props: {
     <button class="place" onClick={pick}>
       <strong>{label}</strong>
       <small>
-        <bdi lang={book.lang}>{book.chapters.find((c) => c.id === place.chapterId)?.title}</bdi>
+        {props.where?.(place) ?? <bdi lang={book.lang}>{book.chapters.find((c) => c.id === place.chapterId)?.title}</bdi>}
         {" · "}
         {percentText(lang, Math.round(place.fraction * 100))}
       </small>

@@ -90,19 +90,12 @@ export function Shell(props: {
   const input = useRef<HTMLInputElement>(null);
   const opener = useOpener(input);
   const [theme, setTheme] = useState<Theme>(() => loadSettings().theme);
-  const [offline, setOffline] = useState(false);
   const [over, setOver] = useState(false);
 
   useEffect(() => {
-    const update = () => setOffline(navigator.onLine === false);
     const onShow = () => setTheme(loadSettings().theme);
-    update();
-    addEventListener("online", update);
-    addEventListener("offline", update);
     addEventListener("pageshow", onShow);
     return () => {
-      removeEventListener("online", update);
-      removeEventListener("offline", update);
       removeEventListener("pageshow", onShow);
     };
   }, []);
@@ -170,7 +163,8 @@ export function Shell(props: {
               {t("openOwn")}
             </button>
           </div>
-          {offline && <p class="offline" role="status">{t("offline")}</p>}
+          {/* The offline notice is put here by pwa/client.ts. */}
+          <div data-notices />
           {/* My books shows it under its own heading. */}
           {props.current !== "my-books" && <OpenStatus opener={opener} lang={lang} />}
           {props.children}
