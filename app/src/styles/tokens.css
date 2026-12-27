@@ -1,4 +1,4 @@
-/* Design tokens from the Claude Design handoff. A theme is one attribute: data-theme="sepia". */
+/* Design tokens from the design handoff. A theme is one attribute: data-theme="sepia". */
 :root {
   --font-ui: "Instrument Sans", system-ui, sans-serif;
   --font-ui-ur: "Vazirmatn", "Noto Naskh Arabic", sans-serif;
