@@ -1,7 +1,8 @@
 import { readSetting, writeSetting } from "./store";
 import type { Dir } from "./types";
 
-export type Theme = "light" | "sepia" | "black";
+export type Theme = "light" | "sepia" | "night" | "black";
+export const THEMES: Theme[] = ["light", "sepia", "night", "black"];
 export type Mode = "pages" | "scroll";
 export type Type = {
   font: "nastaliq" | "naskh" | "literata" | "sans";

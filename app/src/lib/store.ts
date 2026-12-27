@@ -7,7 +7,7 @@ import Dexie, { type Table } from "dexie";
 import { newer } from "./position";
 import type { Book, Bookmark, Chapter, Position } from "./types";
 
-export type DeviceBook = Book & { addedAt: number; size: number };
+export type DeviceBook = Book & { addedAt: number; size: number; format?: "epub" | "pdf"; fileName?: string };
 export type Resource = { bookId: string; key: string; type: string; data: ArrayBuffer };
 
 class Store extends Dexie {

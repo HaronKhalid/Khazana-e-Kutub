@@ -44,6 +44,7 @@ const strings = {
   theme: ["Theme", "رنگ"],
   light: ["Light", "سفید"],
   sepia: ["Sepia", "سیپیا"],
+  night: ["Night", "رات"],
   black: ["Black", "سیاہ"],
   mode: ["Reading mode", "پڑھنے کا انداز"],
   pages: ["Pages", "صفحات"],
@@ -73,7 +74,10 @@ const strings = {
 export type Key = keyof typeof strings;
 
 export const uiLang = (): UiLang => readSetting<UiLang>("lang") ?? "en";
-export const translator = (lang: UiLang) => (key: Key) => strings[key][lang === "ur" ? 1 : 0];
+/** Each area of the app may keep its own strings file and build a translator from it. */
+export const makeTranslator = <S extends Record<string, [string, string]>>(table: S) => (lang: UiLang) => (key: keyof S) =>
+  table[key]![lang === "ur" ? 1 : 0];
+export const translator = makeTranslator(strings);
 
 export function setUiLang(lang: UiLang) {
   writeSetting("lang", lang);

@@ -1,61 +1,108 @@
-/* Design tokens. Body text is at least 7:1 and controls 4.5:1 in every theme. */
+/* Design tokens from the Claude Design handoff. A theme is one attribute: data-theme="sepia". */
 :root {
-  --ui-en: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --ui-ur: "Noto Naskh Arabic", "Noto Naskh", serif;
+  --font-ui: "Instrument Sans", system-ui, sans-serif;
+  --font-ui-ur: "Vazirmatn", "Noto Naskh Arabic", sans-serif;
+  --font-nastaliq: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+  --font-naskh: "Noto Naskh Arabic", serif;
+  --font-literata: "Literata", serif;
 
-  --text-s: 0.8125rem;
-  --text-m: 0.9375rem;
-  --text-l: 1.125rem;
-  --text-xl: 1.5rem;
+  --t-12: 0.75rem;
+  --t-14: 0.875rem;
+  --t-16: 1rem;
+  --t-20: 1.25rem;
+  --t-26: 1.625rem;
+  --t-34: 2.125rem;
 
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 40px;
+  --s-7: 64px;
 
-  --radius-s: 6px;
-  --radius-m: 12px;
-  --radius-l: 20px;
+  --r-1: 5px;   /* book covers */
+  --r-2: 14px;  /* tiles and notes */
+  --r-3: 24px;  /* cards and panels */
+  --r-full: 999px; /* buttons and fields */
 
+  --turn: 140ms;
+  --sheet: 180ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --touch: 44px;
-  --motion: 140ms;
+
+  /* The navy of the logo, the same in every theme (bookmark card, phone reader sheet). */
+  --navy: #0B1830;
+  --navy-raised: #15243F;
+  --navy-ink: #F4EDDC;
+  --navy-ink-2: #A9B3C4;
 }
 
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #fbfaf7;
-  --surface: #ffffff;
-  --ink: #1d1b18;
-  --ink-soft: #56524b;
-  --line: #dedad1;
-  --accent: #1f3f8f;
-  --accent-ink: #ffffff;
-  --mark: #ffe58a;
+  --page: #FFFDF8;
+  --ground: #F6EFE2;
+  --raised: #FFFDF9;
+  --ink: #15202F;
+  --ink-2: #5C6270;
+  --line: #E8DECB;
+  --edge: #8C8372;
+  --accent: #0B2340;
+  --on-accent: #FFF8EA;
+  --gold: #C9992F;
+  --tint: #EFE4CF;
+  --mark: #F4DC93;
+  --warn: #9A2F1F;
 }
 
 :root[data-theme="sepia"] {
   color-scheme: light;
-  --bg: #f4ead5;
-  --surface: #faf3e3;
-  --ink: #2a1f12;
-  --ink-soft: #5c4a33;
-  --line: #d9c9a7;
-  --accent: #1f3a7d;
-  --accent-ink: #ffffff;
-  --mark: #f0d274;
+  --page: #F5E8CD;
+  --ground: #EBDABA;
+  --raised: #FAF0DB;
+  --ink: #35281A;
+  --ink-2: #66523A;
+  --line: #DCC8A2;
+  --edge: #806843;
+  --accent: #2B2013;
+  --on-accent: #FBF1DD;
+  --gold: #B27F1D;
+  --tint: #E6D3AC;
+  --mark: #EBC766;
+  --warn: #8C2A1B;
+}
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --page: #0D1626;
+  --ground: #08101D;
+  --raised: #132038;
+  --ink: #DDD8CB;
+  --ink-2: #9DA7B8;
+  --line: #22314C;
+  --edge: #7584A0;
+  --accent: #E3BC66;
+  --on-accent: #0B1930;
+  --gold: #DDB253;
+  --tint: #1D2D4A;
+  --mark: #6A5415;
+  --warn: #F0A092;
 }
 
 :root[data-theme="black"] {
   color-scheme: dark;
-  --bg: #000000;
-  --surface: #121214;
-  --ink: #d0ccc3;
-  --ink-soft: #a09c94;
-  --line: #2e2e33;
-  --accent: #9db2ee;
-  --accent-ink: #0b1330;
-  --mark: #5a4a10;
+  --page: #000000;
+  --ground: #0A0A0A;
+  --raised: #171716;
+  --ink: #D5D2CA;
+  --ink-2: #A09C92;
+  --line: #2C2B28;
+  --edge: #858076;
+  --accent: #E3BC66;
+  --on-accent: #14110A;
+  --gold: #DDB253;
+  --tint: #2A2823;
+  --mark: #6A5415;
+  --warn: #F0A092;
 }

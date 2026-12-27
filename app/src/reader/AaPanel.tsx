@@ -43,7 +43,7 @@ export function AaPanel(props: {
       {group(t("spacing"), type.spacing, levels, (spacing) => set({ spacing }))}
       {group(t("margins"), type.margin, levels, (margin) => set({ margin }))}
       {group(t("align"), type.align, [["start", t("alignStart")], ["justify", t("justify")]] as [Type["align"], string][], (align) => set({ align }))}
-      {group(t("theme"), settings.theme, [["light", t("light")], ["sepia", t("sepia")], ["black", t("black")]] as [Settings["theme"], string][], (theme) =>
+      {group(t("theme"), settings.theme, [["light", t("light")], ["sepia", t("sepia")], ["night", t("night")], ["black", t("black")]] as [Settings["theme"], string][], (theme) =>
         onChange({ ...settings, theme }),
       )}
       {group(t("mode"), settings.mode, [["pages", t("pages")], ["scroll", t("scroll")]] as [Settings["mode"], string][], (mode) => onChange({ ...settings, mode }))}

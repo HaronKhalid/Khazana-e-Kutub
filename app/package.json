@@ -14,21 +14,30 @@
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.7",
+    "@fontsource/instrument-sans": "^6.0.0",
     "@fontsource/literata": "^6.0.0",
     "@fontsource/noto-naskh-arabic": "^6.0.0",
     "@fontsource/noto-nastaliq-urdu": "^6.0.0",
+    "@fontsource/vazirmatn": "^6.0.0",
     "@noble/hashes": "^2.5.1",
     "astro": "^7.5.3",
     "dexie": "^4.4.7",
     "dompurify": "^3.5.2",
     "fflate": "^0.8.4",
-    "preact": "^11.3.0"
+    "minisearch": "^7.3.0",
+    "pdfjs-dist": "^6.5.438",
+    "preact": "^11.3.0",
+    "qrcode-generator": "^2.0.4"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
+    "@vite-pwa/astro": "^2.0.5",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.2"
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "workbox-build": "^7.4.1",
+    "workbox-window": "^7.4.1"
   }
 }
