@@ -23,7 +23,7 @@ html.kk-reader-notice .reader { bottom: var(--kk-notice); height: auto; }
 /* Other pages can scroll their last lines out from under a notice. */
 html:not(.kk-reader-notice) body { padding-bottom: var(--kk-notice, 0); }
 
-.backup h2 { margin: 0 0 var(--s-2); font-size: var(--t-20); }
+.backup h2 { margin: var(--s-5) 0 var(--s-2); font-size: var(--t-20); }
 .backup-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
 .backup .pill { border-radius: var(--r-full); padding-inline: var(--s-5); background: var(--raised); }
 .backup-status:empty { margin: 0; }
