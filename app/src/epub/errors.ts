@@ -1,6 +1,6 @@
 import type { Key } from "../lib/i18n";
 
-export type EpubCode = "drm" | "damaged" | "fixed" | "too-big" | "pdf";
+export type EpubCode = "drm" | "damaged" | "fixed" | "too-big" | "pdf-damaged" | "pdf-password";
 export class EpubError extends Error {
   constructor(readonly code: EpubCode, detail = "") {
     super(`${code} ${detail}`);
@@ -8,7 +8,8 @@ export class EpubError extends Error {
 }
 
 const KEYS: Record<EpubCode, Key> = {
-  drm: "errDrm", damaged: "errDamaged", fixed: "errFixed", "too-big": "errTooBig", pdf: "errPdf",
+  drm: "errDrm", damaged: "errDamaged", fixed: "errFixed", "too-big": "errTooBig",
+  "pdf-damaged": "errPdfDamaged", "pdf-password": "errPdfPassword",
 };
 
 export function errorKey(error: unknown): Key {

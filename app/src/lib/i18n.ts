@@ -64,11 +64,12 @@ const strings = {
   notFound: ["This book is not on this device.", "یہ کتاب اس ڈیوائس پر نہیں ہے۔"],
   home: ["Go to home", "ہوم پر جائیں"],
   errDrm: ["This book is locked (DRM). You need a DRM-free copy.", "یہ کتاب لاک (DRM) ہے۔ آپ کو بغیر DRM والی کاپی چاہیے۔"],
-  errDamaged: ["This file is damaged or is not an EPUB.", "یہ فائل خراب ہے یا EPUB نہیں ہے۔"],
+  errDamaged: ["This file is damaged or is not an EPUB or PDF.", "یہ فائل خراب ہے یا EPUB یا PDF نہیں ہے۔"],
   errFixed: ["Fixed-layout EPUB books are not supported yet.", "فکسڈ لے آؤٹ EPUB ابھی سپورٹ نہیں۔"],
   errTooBig: ["This file is too large to open safely.", "یہ فائل بہت بڑی ہے۔"],
   errFull: ["Your device storage is full. Free some space and try again.", "آپ کے ڈیوائس میں جگہ نہیں۔ کچھ جگہ خالی کر کے دوبارہ کوشش کریں۔"],
-  errPdf: ["PDF files are not supported yet. They come in the next version.", "PDF ابھی سپورٹ نہیں۔ اگلے ورژن میں آئے گی۔"],
+  errPdfDamaged: ["This PDF file is damaged and cannot be opened.", "یہ PDF فائل خراب ہے اور نہیں کھل سکتی۔"],
+  errPdfPassword: ["This PDF is protected by a password. A copy without a password is needed.", "یہ PDF پاس ورڈ سے محفوظ ہے۔ بغیر پاس ورڈ والی کاپی چاہیے۔"],
 } satisfies Record<string, [string, string]>;
 
 export type Key = keyof typeof strings;
