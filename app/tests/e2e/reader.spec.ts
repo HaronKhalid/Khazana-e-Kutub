@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { auditPages, onScreen, openBook, openChapter, savedPosition, setSettings } from "./helpers";
+import { auditPages, onScreen, openBook, openChapter, ownBook, savedPosition, setSettings } from "./helpers";
 
 const EN = "as-a-man-thinketh";
 const UR = "urdu-namoona";
@@ -220,3 +220,104 @@ for (const id of [EN, UR]) {
     expect(left).toBeGreaterThanOrEqual(14);
   });
 }
+
+/** The link the QR code carries for the place on screen. */
+async function shareLink(page: import("@playwright/test").Page, id: string) {
+  await page.goto(`read/?b=${id}&share=1`);
+  const url = await page.locator("dialog svg.qr").getAttribute("data-url");
+  expect(page.url()).not.toContain("share=");
+  return url!;
+}
+
+test("continue on phone: the link opens the same sentence on a device with no place", async ({ page, browser }, info) => {
+  const position = await readToMiddle(page);
+  const url = await shareLink(page, EN);
+  const parsed = new URL(url);
+  // Only the book id goes to the server; the place stays in the fragment.
+  expect([...parsed.searchParams.keys()]).toEqual(["b"]);
+  expect(parsed.hash).toContain("c=03");
+
+  const context = await browser.newContext({ viewport: info.project.use.viewport });
+  const phone = await context.newPage();
+  await phone.goto(url);
+  await expect(phone.locator(".message")).toHaveCount(0);
+  await expect.poll(async () => (await savedPosition(phone, EN))?.block).toBe(position.block);
+  expect(await onScreen(phone, position.snippet)).toBe(true);
+  await expect.poll(() => new URL(phone.url()).hash).toBe("");
+  await expect(phone.locator("dialog")).toHaveCount(0);
+  await context.close();
+});
+
+test("continue on phone: a different place on this device is never replaced unasked", async ({ page }) => {
+  await readToMiddle(page);
+  const url = await shareLink(page, EN);
+  await openBook(page, EN);
+  await openChapter(page, 4);
+  await page.waitForTimeout(500);
+  const mine = await savedPosition(page, EN);
+
+  await page.goto("./");
+  await page.goto(url);
+  await expect(page.getByRole("dialog", { name: "Which place do you want to keep?" })).toBeVisible();
+  expect((await savedPosition(page, EN)).chapterId, "nothing changes before the answer").toBe(mine.chapterId);
+  await page.getByRole("button", { name: "Keep the place on this device" }).click();
+  await expect(page.locator("dialog")).toHaveCount(0);
+  expect(await savedPosition(page, EN)).toEqual(mine);
+  expect(new URL(page.url()).hash).toBe("");
+
+  await page.goto("./");
+  await page.goto(url);
+  await page.getByRole("button", { name: "Go to the place from the link" }).click();
+  await expect.poll(async () => (await savedPosition(page, EN)).chapterId).toBe("03");
+  await expect(page.getByRole("button", { name: "Back to where you were" })).toBeVisible();
+});
+
+test("continue on phone: a place in your own book waits for the same file", async ({ page }) => {
+  const file = ownBook();
+  const snippet = "Filler paragraph number 30 was invented";
+  const place = `c=CHAPTER&b=30&o=0&f=0.75&v=x&s=${encodeURIComponent(snippet.slice(0, 24))}`;
+  await page.goto(`read/?b=${file.id}#${place}`);
+  await expect(page.locator(".message")).toContainText("A link cannot carry a file");
+
+  await page.goto("./");
+  await page.locator('input[type="file"]').setInputFiles({ name: "own.epub", mimeType: "application/epub+zip", buffer: file.buffer });
+  await expect(page.locator(".flow")).toContainText("Filler paragraph");
+  await expect.poll(async () => (await savedPosition(page, file.id))?.block).toBe(30);
+  expect(await onScreen(page, snippet)).toBe(true);
+
+  // Applied once: opening it again asks nothing.
+  await page.reload();
+  await expect(page.locator(".message")).toHaveCount(0);
+  await expect(page.locator("dialog")).toHaveCount(0);
+  // Mistakes can only be reported in library books.
+  await page.keyboard.press("t");
+  await expect(page.getByRole("button", { name: "Continue on phone" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Report a mistake" })).toHaveCount(0);
+});
+
+test("a chapter that will not open keeps the controls and the way back", async ({ page }) => {
+  await openBook(page, EN);
+  await page.route(`**/data/${EN}/06.json`, (route) => route.abort());
+  await openChapter(page, 5);
+  await expect(page.getByRole("heading", { name: "This chapter did not open" })).toBeVisible();
+  await expect(page.locator(".bar.top .subtitle")).toContainText("Chapter 6");
+  const before = await savedPosition(page, EN);
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(500);
+  expect(await savedPosition(page, EN), "hidden pages are not turned").toEqual(before);
+  await expect(page.getByRole("button", { name: "Add bookmark" })).toBeDisabled();
+  await page.keyboard.press("t");
+  await page.locator("dialog .list button").nth(1).click();
+  await expect(page.locator(".message")).toHaveCount(0);
+});
+
+test("the bookmark ribbon and the empty list", async ({ page }) => {
+  await openBook(page, EN);
+  await openChapter(page, 1);
+  await page.keyboard.press("b");
+  await page.keyboard.press("t");
+  await page.getByRole("tab", { name: "Bookmarks" }).click();
+  await expect(page.locator("dialog .list li")).toHaveCount(1);
+  await page.locator("dialog").getByRole("button", { name: "Remove bookmark" }).click();
+  await expect(page.getByText("No bookmarks yet")).toBeVisible();
+});

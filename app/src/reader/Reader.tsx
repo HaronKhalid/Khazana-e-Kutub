@@ -1,31 +1,60 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "preact/hooks";
+import type { ComponentChildren } from "preact";
+import { useCallback, useEffect, useRef, useState } from "preact/hooks";
 import { chapterProgress, translator, uiLang } from "../lib/i18n";
-import { findMatches } from "../lib/normalise";
 import { chapterAtFraction, charsBefore, fractionAt, pointAtChars, relocate, snippetAt } from "../lib/position";
+import { reportUrl } from "../lib/report";
 import {
   familyOf, LINE_HEIGHTS, loadSettings, MARGINS, saveSettings, script, type Settings,
 } from "../lib/settings";
-import { db, loadPosition, savePosition } from "../lib/store";
+import { db, loadPosition, readSetting, savePosition, writeSetting } from "../lib/store";
+import { num, pagesLeft, percentText, readerStrings } from "../lib/strings/reader";
 import type { Block, Book, Bookmark, Chapter } from "../lib/types";
 import { AaPanel } from "./AaPanel";
 import { base, chapterLoader, findBook } from "./content";
 import { renderBlocks } from "./dom";
-import { Back, ContentsIcon, Nuqta, SearchIcon } from "./icons";
+import { decodePlace, handoffUrl, samePlace, type Place as SavedPlace } from "./handoff";
+import { PlaceChoice, SharePanel } from "./handoff-ui";
+import { Back, ContentsIcon, PinIcon, Ribbon, SearchIcon } from "./icons";
 import { Paginator, type Point } from "./paginator";
+import { PanelBody, PanelTabs, type Hit, type Tab } from "./Panel";
 import { Sheet } from "./Sheet";
 
-type SheetName = "contents" | "bookmarks" | "aa" | "search";
+type SheetName = "panel" | "aa" | "share";
 type Target = Point | "end" | ((blocks: Block[]) => Point);
 type Place = { chapter: number; point: Point };
-type Hit = { chapter: number; block: number; start: number; end: number; before: string; match: string; after: string };
 type View = { chapter: number; page: number; pages: number; percent: number; fraction: number; marked: number[] };
 
 const EMPTY_VIEW: View = { chapter: 0, page: 0, pages: 1, percent: 0, fraction: 0, marked: [] };
 const SAMPLE = { ur: "اردو متن ہے", en: "Sample text" };
+/** A place from a link, waiting for this file to be opened on this device. */
+const waitingKey = (bookId: string) => `handoff:${bookId}`;
+
+/** One segment for each chapter, sized by its length. Very long books get one bar. */
+function Segments(props: { book: Book; fraction: number; class: string; knob?: boolean }) {
+  const { chapters } = props.book;
+  const total = chapters.reduce((sum, c) => sum + c.chars, 0) || 1;
+  const parts = chapters.length <= 24 ? chapters : [{ id: "all", chars: total }];
+  let before = 0;
+  return (
+    <div class={props.class} dir={props.book.dir}>
+      {parts.map((part) => {
+        const filled = Math.min(1, Math.max(0, (props.fraction * total - before) / (part.chars || 1)));
+        before += part.chars;
+        return (
+          <i key={part.id} style={{ flex: `${part.chars} 1 0` }}>
+            <b style={{ width: `${filled * 100}%` }} />
+          </i>
+        );
+      })}
+      {props.knob && <span class="knob" style={{ insetInlineStart: `${props.fraction * 100}%` }} />}
+    </div>
+  );
+}
 
 export function Reader({ bookId }: { bookId: string }) {
   const lang = uiLang();
   const t = translator(lang);
+  const own = readerStrings(lang);
 
   const [book, setBook] = useState<Book | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "failed" | "missing">("loading");
@@ -36,6 +65,10 @@ export function Reader({ bookId }: { bookId: string }) {
   const [backTo, setBackTo] = useState<Place | null>(null);
   const [marks, setMarks] = useState<Bookmark[]>([]);
   const [wide, setWide] = useState(() => matchMedia("(min-width: 900px)").matches);
+  const [tab, setTab] = useState<Tab>("contents");
+  const [query, setQuery] = useState("");
+  const [choice, setChoice] = useState<{ mine: SavedPlace; theirs: SavedPlace } | null>(null);
+  const [waiting, setWaiting] = useState(false);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const flowRef = useRef<HTMLDivElement>(null);
@@ -59,6 +92,14 @@ export function Reader({ bookId }: { bookId: string }) {
     scrollAt: -1,
     turns: 0,
     retry: null as null | (() => void),
+    /** A place that arrived by link and has not been taken or refused yet. */
+    incoming: null as SavedPlace | null,
+    /** Text the reader last selected on this page, for reporting a mistake. */
+    selected: "",
+    /** The chapter asked for did not load: the page behind the message is not the reader's. */
+    failed: false,
+    /** Progress of the saved place, shown if its chapter cannot be loaded. */
+    hint: 0,
   }).current;
   r.settings = settings;
   r.marks = marks;
@@ -94,7 +135,8 @@ export function Reader({ bookId }: { bookId: string }) {
 
   const refresh = () => {
     const { book, chapter, paginator, anchor, index } = r;
-    if (!book || !chapter || !paginator) return;
+    // While the message is up, the header keeps naming the chapter that failed.
+    if (!book || !chapter || !paginator || r.failed) return;
     const fraction = fractionAt(book.chapters, index, charsBefore(chapter.blocks, anchor.block, anchor.offset));
     const onScreen = (mark: Bookmark) => {
       if (mark.chapterId !== chapter.id) return false;
@@ -165,7 +207,7 @@ export function Reader({ bookId }: { bookId: string }) {
     return Promise.race([wanted, new Promise((done) => setTimeout(done, 4000))]);
   };
 
-  const openChapter = async (index: number, target: Target, userMove = true) => {
+  const openChapter = async (index: number, target: Target, userMove = true, done?: () => void) => {
     const { book, loader } = r;
     if (!book || !loader || index < 0 || index >= book.chapters.length) return false;
     const token = ++r.token;
@@ -180,17 +222,24 @@ export function Reader({ bookId }: { bookId: string }) {
       if (token === r.token) {
         r.retry = () => {
           setStatus(r.ready ? "ready" : "loading");
-          void openChapter(index, target, userMove);
+          void openChapter(index, target, userMove, done);
         };
+        const fraction = r.ready ? fractionAt(book.chapters, index, 0) : r.hint;
+        setView((v) => ({ ...v, chapter: index, fraction, percent: Math.round(fraction * 100), marked: [] }));
+        r.failed = true;
         setStatus("failed");
       }
       return false;
     }
     if (token !== r.token) return false;
 
+    r.failed = false;
     r.chapter = chapter;
     r.index = index;
     r.paginator!.page = 0;
+    r.selected = "";
+    // The chapter's title heads its first page, unless its own text already opens with a heading.
+    flowRef.current!.dataset.title = chapter.blocks[0]?.type === "h" ? "" : chapter.title;
     renderBlocks(flowRef.current!, chapter.blocks, book.lang, book.dir, (key) => images.get(key) ?? "");
     for (const img of flowRef.current!.querySelectorAll("img")) img.addEventListener("load", relayout, { once: true });
     r.anchor = { block: 0, offset: 0 };
@@ -211,6 +260,7 @@ export function Reader({ bookId }: { bookId: string }) {
     setStatus("ready");
     if (userMove) scheduleSave();
     refresh();
+    done?.();
     if (index + 1 < book.chapters.length) loader.load(index + 1).catch(() => {});
     return true;
   };
@@ -226,6 +276,15 @@ export function Reader({ bookId }: { bookId: string }) {
   const turn = (step: 1 | -1) => {
     const { paginator, book } = r;
     if (!r.ready || !paginator || !book) return;
+    if (r.failed) {
+      // Turning back dismisses the message; hidden pages are never turned.
+      if (step === -1) {
+        r.failed = false;
+        setStatus("ready");
+        refresh();
+      }
+      return;
+    }
     if (paginator.mode === "scroll") {
       const stage = stageRef.current!;
       const atEnd = stage.scrollTop + stage.clientHeight >= stage.scrollHeight - 2;
@@ -235,6 +294,7 @@ export function Reader({ bookId }: { bookId: string }) {
       return;
     }
     const next = paginator.page + step;
+    r.selected = "";
     counted();
     if (next < 0) void openChapter(r.index - 1, "end");
     else if (next >= paginator.pageCount) void openChapter(r.index + 1, { block: 0, offset: 0 });
@@ -267,8 +327,6 @@ export function Reader({ bookId }: { bookId: string }) {
   // ---------- Sheets and browser Back ----------
 
   const openSheet = (name: SheetName) => {
-    // Pinned contents are already on screen: a hidden sheet would swallow the keyboard.
-    if (name === "contents" && matchMedia("(min-width: 900px)").matches && r.settings.pinned) return setTab("contents");
     if (history.state?.sheet) history.replaceState({ sheet: name }, "");
     else history.pushState({ sheet: name }, "");
     setSheet(name);
@@ -278,21 +336,93 @@ export function Reader({ bookId }: { bookId: string }) {
     setSheet(null);
   };
 
+  const openPanel = (name: Tab) => {
+    setTab(name);
+    // A pinned panel is already on screen: a hidden sheet would swallow the keyboard.
+    if (matchMedia("(min-width: 900px)").matches && r.settings.pinned) {
+      if (name === "search") requestAnimationFrame(() => document.querySelector<HTMLInputElement>(".search-input")?.focus());
+      return;
+    }
+    openSheet("panel");
+  };
+
   const jump = async (chapter: number, target: Target, remember = true) => {
     const from = { chapter: r.index, point: { ...r.anchor } };
     closeSheet();
+    setBars(false);
     if (!(await openChapter(chapter, target))) return false;
     r.turns = 0;
     setBackTo(remember ? from : null);
     return true;
   };
 
-  const goToSaved = (mark: Bookmark) => {
+  /** Where a saved place is now: by its sentence, or failing that by how far into the book it was. */
+  const locate = (place: { chapterId: string; block: number; offset: number; snippet: string; fraction: number }) => {
     const b = r.book!;
-    let chapter = b.chapters.findIndex((c) => c.id === mark.chapterId);
-    const fallback = chapterAtFraction(b.chapters, mark.fraction);
-    if (chapter === -1) chapter = fallback.chapter;
-    void jump(chapter, (blocks) => relocate(blocks, mark) ?? pointAtChars(blocks, fallback.chars));
+    const known = b.chapters.findIndex((c) => c.id === place.chapterId);
+    const fallback = chapterAtFraction(b.chapters, place.fraction);
+    return {
+      chapter: known === -1 ? fallback.chapter : known,
+      target: (blocks: Block[]) => (known === -1 ? null : relocate(blocks, place)) ?? pointAtChars(blocks, fallback.chars),
+    };
+  };
+
+  const goToSaved = (mark: Bookmark) => {
+    const { chapter, target } = locate(mark);
+    void jump(chapter, target);
+  };
+
+  const goToHit = (hit: Hit) => {
+    void jump(hit.chapter, { block: hit.block, offset: hit.start }).then((moved) => {
+      if (!moved || typeof Highlight === "undefined") return;
+      const range = r.paginator!.range(hit.block, hit.start, hit.end);
+      if (!range) return;
+      CSS.highlights.set("found", new Highlight(range));
+      setTimeout(() => CSS.highlights.delete("found"), 4000);
+    });
+  };
+
+  const currentPlace = (): SavedPlace | null => {
+    const { book, chapter, anchor, index } = r;
+    if (!book || !chapter) return null;
+    return {
+      chapterId: chapter.id,
+      block: anchor.block,
+      offset: anchor.offset,
+      snippet: snippetAt(chapter.blocks, anchor.block, anchor.offset),
+      fraction: fractionAt(book.chapters, index, charsBefore(chapter.blocks, anchor.block, anchor.offset)),
+      textVersion: book.textVersion,
+    };
+  };
+
+  // ---------- A place from another device ----------
+
+  /** The link is dealt with: forget it, so a reload does not ask again. */
+  const finishIncoming = () => {
+    r.incoming = null;
+    if (readSetting(waitingKey(bookId))) writeSetting(waitingKey(bookId), null);
+    if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+  };
+
+  const takeIncoming = () => {
+    const place = r.incoming;
+    if (!place) return;
+    const from = r.ready ? { chapter: r.index, point: { ...r.anchor } } : null;
+    const { chapter, target } = locate(place);
+    void openChapter(chapter, target, true, () => {
+      finishIncoming();
+      r.turns = 0;
+      setBackTo(from);
+    });
+  };
+
+  /** Two different places: the reader decides which to keep. */
+  const offerIncoming = () => {
+    const mine = currentPlace();
+    const theirs = r.incoming;
+    if (!mine || !theirs) return;
+    if (samePlace(mine, theirs)) finishIncoming();
+    else setChoice({ mine, theirs });
   };
 
   // ---------- Bookmarks ----------
@@ -307,7 +437,7 @@ export function Reader({ bookId }: { bookId: string }) {
 
   const toggleBookmark = async () => {
     const { book, chapter, anchor } = r;
-    if (!r.ready || !book || !chapter) return;
+    if (!r.ready || r.failed || !book || !chapter) return;
     if (view.marked.length) await db.bookmarks.bulkDelete(view.marked);
     else {
       await db.bookmarks.add({
@@ -336,24 +466,44 @@ export function Reader({ bookId }: { bookId: string }) {
       r.retry = () => void openBook();
       return setStatus("failed");
     }
-    if (!found) return setStatus("missing");
+    const linked = decodePlace(location.hash);
+    if (!found) {
+      // A link cannot carry a file: keep the place until the same file is opened here.
+      if (linked && bookId.startsWith("device:")) {
+        writeSetting(waitingKey(bookId), linked);
+        setWaiting(true);
+      }
+      return setStatus("missing");
+    }
     r.book = found;
     r.loader = chapterLoader(found);
     setBook(found);
     document.title = `${found.title} · Khazana-e-Kutub`;
     await reloadMarks().catch(() => {});
 
+    r.incoming = linked ?? readSetting<SavedPlace>(waitingKey(found.id)) ?? null;
     const saved = await loadPosition(found.id);
-    if (!saved) return void openChapter(0, { block: 0, offset: 0 });
-    let index = found.chapters.findIndex((c) => c.id === saved.chapterId);
-    const fallback = chapterAtFraction(found.chapters, saved.fraction);
-    const known = index !== -1;
-    if (!known) index = fallback.chapter;
-    void openChapter(
-      index,
-      (blocks) => (known ? relocate(blocks, saved) : null) ?? pointAtChars(blocks, fallback.chars),
-      false,
-    );
+    if (!saved) {
+      // Nothing to lose: go straight to the linked place, or the beginning.
+      if (r.incoming) return takeIncoming();
+      return void openChapter(0, { block: 0, offset: 0 }, true, afterOpening);
+    }
+    const { chapter, target } = locate(saved);
+    r.index = chapter;
+    r.anchor = { block: saved.block, offset: saved.offset };
+    r.hint = saved.fraction;
+    void openChapter(chapter, target, false, afterOpening);
+  };
+
+  const afterOpening = () => {
+    const url = new URL(location.href);
+    const share = url.searchParams.get("share") === "1";
+    if (share) {
+      url.searchParams.delete("share");
+      history.replaceState(null, "", url);
+    }
+    if (r.incoming) offerIncoming();
+    else if (share) openSheet("share");
   };
 
   useEffect(() => {
@@ -367,6 +517,18 @@ export function Reader({ bookId }: { bookId: string }) {
       flush();
     };
     const onVisibility = () => document.visibilityState === "hidden" && onHide();
+    const onHash = () => {
+      const place = decodePlace(location.hash);
+      if (!place || !r.ready) return;
+      r.incoming = place;
+      offerIncoming();
+    };
+    const onSelection = () => {
+      const selection = getSelection();
+      if (selection && !selection.isCollapsed && flowRef.current?.contains(selection.anchorNode)) {
+        r.selected = selection.toString().trim();
+      }
+    };
     const media = matchMedia("(min-width: 900px)");
     const onMedia = () => setWide(media.matches);
     let frame = 0;
@@ -380,6 +542,8 @@ export function Reader({ bookId }: { bookId: string }) {
     });
     observer.observe(stageRef.current!);
     addEventListener("popstate", onPop);
+    addEventListener("hashchange", onHash);
+    document.addEventListener("selectionchange", onSelection);
     addEventListener("pagehide", onHide);
     document.addEventListener("visibilitychange", onVisibility);
     document.fonts.addEventListener("loadingdone", relayout);
@@ -387,6 +551,8 @@ export function Reader({ bookId }: { bookId: string }) {
     return () => {
       observer.disconnect();
       removeEventListener("popstate", onPop);
+      removeEventListener("hashchange", onHash);
+      document.removeEventListener("selectionchange", onSelection);
       removeEventListener("pagehide", onHide);
       document.removeEventListener("visibilitychange", onVisibility);
       document.fonts.removeEventListener("loadingdone", relayout);
@@ -411,7 +577,7 @@ export function Reader({ bookId }: { bookId: string }) {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (sheet || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (sheet || choice || event.ctrlKey || event.metaKey || event.altKey) return;
       const target = event.target as HTMLElement;
       if (target.closest("input, textarea")) return;
       const onControl = !!target.closest("button, a");
@@ -420,11 +586,8 @@ export function Reader({ bookId }: { bookId: string }) {
         ArrowRight: () => turn(rtl ? -1 : 1),
         PageDown: () => turn(1),
         PageUp: () => turn(-1),
-        "/": () => openSheet("search"),
-        t: () => {
-          setTab("contents");
-          openSheet("contents");
-        },
+        "/": () => openPanel("search"),
+        t: () => openPanel("contents"),
         b: () => void toggleBookmark(),
         Escape: () => setBars(false),
       };
@@ -482,72 +645,101 @@ export function Reader({ bookId }: { bookId: string }) {
 
   const pinned = wide && settings.pinned && !!book;
   const meta = book?.chapters[view.chapter];
-  const left = settings.mode === "pages" ? Math.max(0, view.pages - 1 - view.page) : null;
+  const failed = status === "failed";
+  const left = settings.mode === "pages" && !failed ? Math.max(0, view.pages - 1 - view.page) : null;
+  // A failed chapter keeps the controls up, so there is always a way out.
+  const chrome = !!book && status !== "missing" && (bars || failed || (wide && (sheet === "panel" || sheet === "aa")));
+  const marked = view.marked.length > 0;
+  const percent = percentText(lang, view.percent);
+  const uiDir = lang === "ur" ? "rtl" : "ltr";
 
-  const contents = book && (
-    <ol class="list">
-      {book.chapters.map((chapter, i) => (
-        <li key={chapter.id}>
-          <button aria-current={i === view.chapter ? "true" : undefined} onClick={() => void jump(i, { block: 0, offset: 0 })}>
-            <span lang={book.lang} dir="auto">{chapter.title}</span>
-          </button>
-        </li>
-      ))}
-    </ol>
+  const reportHref = () => {
+    const { book, chapter, anchor } = r;
+    if (!book || !chapter || book.origin !== "library") return null;
+    const visible = chapter.blocks[anchor.block]?.text.slice(anchor.offset) ?? "";
+    return reportUrl(book, chapter.title, (r.selected || visible).slice(0, 200));
+  };
+
+  const panel = book && (
+    <PanelBody
+      tab={tab} book={book} lang={lang} t={t} current={view.chapter} marks={marks} load={(i) => r.loader!.load(i)}
+      query={query} onQuery={setQuery} reportHref={reportHref()}
+      onChapter={(i) => void jump(i, { block: 0, offset: 0 })}
+      onMark={goToSaved}
+      onUnmark={(mark) => void db.bookmarks.delete(mark.id!).then(reloadMarks)}
+      onShare={() => openSheet("share")}
+      onHit={goToHit}
+    />
+  );
+  const panelHead = (
+    <>
+      <PanelTabs tab={tab} lang={lang} t={t} onTab={setTab} />
+      <button
+        class="icon wide-only" aria-pressed={settings.pinned} aria-label={t(settings.pinned ? "unpin" : "pin")}
+        onClick={() => {
+          setSettings({ ...settings, pinned: !settings.pinned });
+          if (sheet) closeSheet();
+        }}
+      >
+        <PinIcon />
+      </button>
+    </>
   );
 
-  const bookmarkList = book && (marks.length === 0 ? (
-    <p class="note">{t("noBookmarks")}</p>
-  ) : (
-    <ul class="list">
-      {marks.map((mark) => (
-        <li key={mark.id}>
-          <button onClick={() => goToSaved(mark)}>
-            <span lang={book.lang} dir="auto">{mark.snippet}…</span>
-            <small>
-              {book.chapters.find((c) => c.id === mark.chapterId)?.title} · {Math.round(mark.fraction * 100)}%
-            </small>
-          </button>
-          <button
-            class="icon" aria-label={t("removeBookmark")}
-            onClick={() => void db.bookmarks.delete(mark.id!).then(reloadMarks)}
-          >
-            <Nuqta />
-          </button>
-        </li>
-      ))}
-    </ul>
-  ));
-
-  const [tab, setTab] = useState<"contents" | "bookmarks">("contents");
-  const tabs = (
-    <div class="tabs" role="tablist">
-      {(["contents", "bookmarks"] as const).map((name) => (
-        <button role="tab" key={name} aria-selected={tab === name} onClick={() => setTab(name)}>{t(name)}</button>
-      ))}
-    </div>
+  const bookmarkButton = (
+    <button
+      class="icon round" aria-pressed={marked} disabled={failed}
+      aria-label={t(marked ? "removeBookmark" : "addBookmark")} onClick={() => void toggleBookmark()}
+    >
+      <Ribbon on={marked} />
+    </button>
   );
-  const pinButton = (
-    <button class="wide-only" aria-pressed={settings.pinned} onClick={() => {
-      setSettings({ ...settings, pinned: !settings.pinned });
-      if (sheet) closeSheet();
-    }}>
-      {t(settings.pinned ? "unpin" : "pin")}
+  const backChip = backTo && (
+    <button class="chip" dir="auto" onClick={() => void jump(backTo.chapter, backTo.point, false)}>
+      {t("backToWhere")}
+    </button>
+  );
+  const progress = book && (
+    <>
+      <div
+        role="progressbar" aria-label={chapterProgress(lang, view.percent, left)}
+        aria-valuemin={0} aria-valuemax={100} aria-valuenow={view.percent}
+      >
+        <Segments book={book} fraction={view.fraction} class="segments" knob />
+      </div>
+      <p class="progress-labels">
+        <span>{left === null ? "" : pagesLeft(lang, left)}</span>
+        <span>{percent}</span>
+      </p>
+    </>
+  );
+  const tile = (icon: ComponentChildren, label: string, name: string, onClick: () => void, count?: number) => (
+    <button class="tile" aria-label={name} onClick={onClick}>
+      <span class="tile-icon">
+        {icon}
+        {!!count && <span class="count">{num(lang, count)}</span>}
+      </span>
+      {label}
     </button>
   );
 
   const side = rtl ? "from-right" : "";
+  const share = sheet === "share" ? currentPlace() : null;
 
   return (
-    <div class="reader" dir={book?.dir ?? "ltr"}>
+    <div
+      class={`reader${chrome ? " chrome" : ""}${wide && !pinned && sheet === "panel" ? " panel-open" : ""}`}
+      dir={book?.dir ?? "ltr"}
+    >
       {pinned && (
-        <aside class="pinned" dir={lang === "ur" ? "rtl" : "ltr"} aria-label={t("contents")}>
-          <div class="sheet-head">{tabs}{pinButton}</div>
-          <div class="sheet-body">{tab === "contents" ? contents : bookmarkList}</div>
+        <aside class="pinned" dir={uiDir} aria-label={t("contents")}>
+          <div class="sheet-head">{panelHead}</div>
+          <div class="sheet-body">{panel}</div>
         </aside>
       )}
 
       <main class="reading">
+        <div class="page-card" />
         <div
           class="surface" ref={surfaceRef} onPointerDown={onPointerDown} onPointerUp={onPointerUp}
           onPointerCancel={() => (press.current = null)} onClick={onLink}
@@ -561,7 +753,7 @@ export function Reader({ bookId }: { bookId: string }) {
           >
             <div class="flow" ref={flowRef} />
             {book && status === "ready" && settings.mode === "scroll" && (
-              <nav class="chapter-end" dir={lang === "ur" ? "rtl" : "ltr"}>
+              <nav class="chapter-end" dir={uiDir}>
                 {view.chapter > 0 && (
                   <button onClick={() => void openChapter(view.chapter - 1, { block: 0, offset: 0 })}>{t("prevChapter")}</button>
                 )}
@@ -575,185 +767,114 @@ export function Reader({ bookId }: { bookId: string }) {
           </div>
         </div>
 
-        <div class="footer">
-          {backTo ? (
-            <button class="chip" dir="auto" onClick={() => void jump(backTo.chapter, backTo.point, false)}>
-              {t("backToWhere")}
-            </button>
-          ) : (
-            <div
-              class="quiet-line" role="progressbar" aria-label={chapterProgress(lang, view.percent, left)}
-              aria-valuemin={0} aria-valuemax={100} aria-valuenow={view.percent}
-            >
-              <span style={{ width: `${view.fraction * 100}%` }} />
-            </div>
-          )}
-        </div>
+        {!chrome && book && status === "ready" && (
+          <div class="running-title" lang={book.lang} dir="auto">{meta?.title}</div>
+        )}
+        {!(chrome && wide) && book && (
+          <div class="footer">
+            {backChip || (
+              <div
+                class="footer-progress" role="progressbar" aria-label={chapterProgress(lang, view.percent, left)}
+                aria-valuemin={0} aria-valuemax={100} aria-valuenow={view.percent}
+              >
+                <Segments book={book} fraction={view.fraction} class="quiet-line" />
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Keyboard and screen reader users reach the controls without tapping. */}
-        {!bars && (
+        {!chrome && (
           <button class="visually-hidden" onClick={() => setBars(true)}>{t("settings")}</button>
         )}
 
-        {bars && book && (
-          <>
-            <header class="bar top">
-              <a class="button icon" href={base} aria-label={t("home")}><Back /></a>
-              <span class="title" lang={book.lang} dir="auto">{book.title}</span>
-              <button class="icon" aria-label={t("search")} onClick={() => openSheet("search")}><SearchIcon /></button>
-              <button
-                class="icon" aria-pressed={view.marked.length > 0}
-                aria-label={t(view.marked.length ? "removeBookmark" : "addBookmark")}
-                onClick={() => void toggleBookmark()}
-              >
-                <Nuqta hollow={view.marked.length === 0} />
-              </button>
-            </header>
-            <footer class="bar bottom">
-              <button class="icon" aria-label={t("contents")} onClick={() => { setTab("contents"); openSheet("contents"); }}>
-                <ContentsIcon />
-              </button>
-              <div class="progress">
-                <div class="segments" aria-hidden="true">
-                  {book.chapters.map((chapter, i) => {
-                    const before = book.chapters.slice(0, i).reduce((sum, c) => sum + c.chars, 0);
-                    const total = book.chapters.reduce((sum, c) => sum + c.chars, 0) || 1;
-                    const filled = Math.min(1, Math.max(0, (view.fraction * total - before) / (chapter.chars || 1)));
-                    return (
-                      <i key={chapter.id} style={{ flex: `${chapter.chars} 1 0` }}>
-                        <b style={{ width: `${filled * 100}%` }} />
-                      </i>
-                    );
-                  })}
-                  <span style={{ position: "absolute", insetInlineStart: `${view.fraction * 100}%`, top: 0 }}><Nuqta /></span>
-                </div>
-                <p dir={lang === "ur" ? "rtl" : "ltr"}>
-                  <span lang={book.lang} dir="auto">{meta?.title}</span>
-                  <br />
-                  {chapterProgress(lang, view.percent, left)}
-                </p>
-              </div>
-              <button class="icon aa" aria-label={t("settings")} onClick={() => openSheet("aa")}>Aa</button>
-            </footer>
-          </>
+        {status !== "ready" && (
+          <div class="message" role="status" dir={uiDir}>
+            {failed ? (
+              <>
+                <h2>{own("failedTitle")}</h2>
+                <p>{own("failedText")}</p>
+              </>
+            ) : (
+              <p>{waiting ? own("waiting") : t(status === "loading" ? "loading" : "notFound")}</p>
+            )}
+            {failed && <button class="primary" onClick={() => r.retry?.()}>{t("retry")}</button>}
+            {status !== "loading" && !(failed && book) && <a class="button" href={base}>{t("home")}</a>}
+          </div>
         )}
 
-        {status !== "ready" && (
-          <div class="message" role="status" dir={lang === "ur" ? "rtl" : "ltr"}>
-            <p>{t(status === "loading" ? "loading" : status === "missing" ? "notFound" : "loadFailed")}</p>
-            {status === "failed" && <button class="primary" onClick={() => r.retry?.()}>{t("retry")}</button>}
-            {status !== "loading" && <a class="button" href={base}>{t("home")}</a>}
-          </div>
+        {chrome && book && (
+          <>
+            <header class="bar top" dir={uiDir}>
+              <a class="button icon round" href={base} aria-label={t("home")}><Back /></a>
+              <div class="heading">
+                <span class="title" lang={book.lang} dir="auto">{book.title}</span>
+                <span class="subtitle">{own("chapter")} {num(lang, view.chapter + 1)}{lang === "ur" ? "، " : ", "}{percent}</span>
+              </div>
+              {wide && (
+                <>
+                  <button class="icon" aria-label={t("contents")} onClick={() => openPanel("contents")}><ContentsIcon /></button>
+                  <button class="icon" aria-label={t("search")} onClick={() => openPanel("search")}><SearchIcon /></button>
+                  <button class="icon aa" aria-label={t("settings")} onClick={() => openSheet("aa")}>Aa</button>
+                </>
+              )}
+              {bookmarkButton}
+            </header>
+            {wide ? (
+              <footer class="bar bottom" dir={uiDir}>
+                {backChip}
+                {progress}
+              </footer>
+            ) : (
+              <footer class="bar bottom navy" dir={uiDir}>
+                <span class="handle" aria-hidden="true" />
+                <p class="sheet-title" lang={book.lang} dir="auto">{meta?.title}</p>
+                {book.author && <p class="sheet-author" lang={book.lang} dir="auto">{book.author}</p>}
+                {backChip}
+                {progress}
+                <div class="tiles">
+                  {tile(<ContentsIcon />, t("contents"), t("contents"), () => openPanel("contents"))}
+                  {tile(<Ribbon />, t("bookmarks"), t("bookmarks"), () => openPanel("bookmarks"), marks.length)}
+                  {tile(<SearchIcon />, own("search"), t("search"), () => openPanel("search"))}
+                  {tile(<span class="aa">Aa</span>, own("text"), t("settings"), () => openSheet("aa"))}
+                </div>
+              </footer>
+            )}
+          </>
         )}
       </main>
 
-      {(sheet === "contents" || sheet === "bookmarks") && !pinned && (
-        <Sheet class={side} label={t(tab)} closeLabel={t("close")} onClose={closeSheet} head={<>{tabs}{pinButton}</>}>
-          {tab === "contents" ? contents : bookmarkList}
+      {sheet === "panel" && !pinned && book && (
+        <Sheet class={`panel ${side}`} label={tab === "search" ? t("search") : t(tab)} closeLabel={t("close")} onClose={closeSheet} head={panelHead}>
+          {panel}
         </Sheet>
       )}
       {sheet === "aa" && book && (
-        <Sheet class={`aa-sheet ${rtl ? "from-left" : ""}`} label={t("settings")} closeLabel={t("close")} onClose={closeSheet}>
-          <AaPanel t={t} script={script(book.dir)} settings={settings} onChange={setSettings} />
+        <Sheet class="aa-sheet" label={t("settings")} closeLabel={t("close")} onClose={closeSheet}>
+          <AaPanel t={t} lang={lang} script={script(book.dir)} settings={settings} onChange={setSettings} />
         </Sheet>
       )}
-      {sheet === "search" && book && (
-        <Sheet class={side} label={t("search")} closeLabel={t("close")} onClose={closeSheet}>
-          <Search
-            book={book} load={r.loader!.load} t={t}
-            onPick={(hit) => {
-              void jump(hit.chapter, { block: hit.block, offset: hit.start }).then((moved) => {
-                if (!moved || typeof Highlight === "undefined") return;
-                const range = r.paginator!.range(hit.block, hit.start, hit.end);
-                if (!range) return;
-                CSS.highlights.set("found", new Highlight(range));
-                setTimeout(() => CSS.highlights.delete("found"), 4000);
-              });
-            }}
+      {share && book && (
+        <Sheet class="share-sheet" label={own("onPhone")} closeLabel={t("close")} onClose={closeSheet}>
+          <SharePanel
+            url={handoffUrl(new URL(`${base}read/`, location.origin).href, book.id, share)}
+            book={book} snippet={share.snippet} lang={lang}
+          />
+        </Sheet>
+      )}
+      {choice && book && (
+        <Sheet
+          class="choice-sheet" label={own("whichTitle")} closeLabel={t("close")}
+          // Closing keeps the place on this device.
+          onClose={() => { setChoice(null); finishIncoming(); }}
+        >
+          <PlaceChoice
+            book={book} lang={lang} mine={choice.mine} theirs={choice.theirs}
+            onMine={() => { setChoice(null); finishIncoming(); }}
+            onTheirs={() => { setChoice(null); takeIncoming(); }}
           />
         </Sheet>
       )}
     </div>
-  );
-}
-
-function Search(props: {
-  book: Book;
-  load: (index: number) => Promise<Chapter>;
-  t: ReturnType<typeof translator>;
-  onPick: (hit: Hit) => void;
-}) {
-  const { book, load, t } = props;
-  const [query, setQuery] = useState("");
-  const [hits, setHits] = useState<Hit[] | null>(null);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    if (query.trim().length < 2) return setHits(null);
-    let cancelled = false;
-    const timer = setTimeout(async () => {
-      const found: Hit[] = [];
-      try {
-        for (let c = 0; c < book.chapters.length && found.length < 100; c++) {
-          const chapter = await load(c);
-          chapter.blocks.forEach((block, b) => {
-            for (const [start, end] of findMatches(block.text, query)) {
-              if (found.length >= 100) break;
-              found.push({
-                chapter: c, block: b, start, end,
-                before: block.text.slice(Math.max(0, start - 30), start),
-                match: block.text.slice(start, end),
-                after: block.text.slice(end, end + 40),
-              });
-            }
-          });
-        }
-        if (!cancelled) {
-          setFailed(false);
-          setHits(found);
-        }
-      } catch {
-        if (!cancelled) setFailed(true);
-      }
-    }, 200);
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
-  }, [query]);
-
-  const groups = useMemo(() => {
-    const map = new Map<number, Hit[]>();
-    for (const hit of hits ?? []) map.set(hit.chapter, [...(map.get(hit.chapter) ?? []), hit]);
-    return [...map];
-  }, [hits]);
-
-  return (
-    <>
-      <input
-        class="search-input" type="search" autoFocus dir="auto" value={query} placeholder={t("searchHint")}
-        aria-label={t("search")} onInput={(e) => setQuery(e.currentTarget.value)}
-      />
-      <div aria-live="polite">
-        {failed && <p class="error">{t("loadFailed")}</p>}
-        {hits?.length === 0 && <p class="note">{t("noResults")}</p>}
-        {groups.map(([chapter, list]) => (
-          <section key={chapter}>
-            <h3 lang={book.lang} dir="auto">{book.chapters[chapter]!.title}</h3>
-            <ul class="list">
-              {list.map((hit) => (
-                <li key={`${hit.block}:${hit.start}`}>
-                  <button onClick={() => props.onPick(hit)}>
-                    <span lang={book.lang} dir={book.dir}>
-                      …{hit.before}<mark>{hit.match}</mark>{hit.after}…
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
-    </>
   );
 }

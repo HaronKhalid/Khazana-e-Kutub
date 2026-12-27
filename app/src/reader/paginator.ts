@@ -144,7 +144,8 @@ export class Paginator {
 
   pageOf(point: Point): number {
     const element = this.element(point.block);
-    if (!element || this.mode !== "pages") return 0;
+    // The start of a chapter is page one, where its title is, however little room is left under it.
+    if (!element || this.mode !== "pages" || (point.block === 0 && point.offset === 0)) return 0;
     const origin = this.flow.getBoundingClientRect();
     const { nodes, length } = this.textNodes(element);
     let rect: DOMRect | undefined;

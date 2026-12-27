@@ -39,7 +39,7 @@ const strings = {
   normal: ["Normal", "درمیانہ"],
   wide: ["Wide", "زیادہ"],
   align: ["Alignment", "سیدھ"],
-  alignStart: ["Natural", "قدرتی"],
+  alignStart: ["One side", "ایک طرف"],
   justify: ["Justify", "برابر"],
   theme: ["Theme", "رنگ"],
   light: ["Light", "سفید"],

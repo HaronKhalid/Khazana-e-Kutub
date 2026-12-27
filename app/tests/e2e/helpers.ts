@@ -1,4 +1,21 @@
 import { expect, type Page } from "@playwright/test";
+import { strToU8, zipSync } from "fflate";
+import { createHash } from "node:crypto";
+
+/** A small invented EPUB with one long chapter, and the id the app gives it. */
+export function ownBook() {
+  const paragraphs = Array.from({ length: 40 }, (_, i) => `<p>Filler paragraph number ${i} was invented for this test only.</p>`).join("");
+  const files = {
+    mimetype: "application/epub+zip",
+    "META-INF/container.xml":
+      '<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="book.opf" media-type="application/oebps-package+xml"/></rootfiles></container>',
+    "book.opf":
+      '<?xml version="1.0"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Own Test Book</dc:title><dc:language>en</dc:language></metadata><manifest><item id="a" href="a.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="a"/></spine></package>',
+    "a.xhtml": `<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>t</title></head><body>${paragraphs}</body></html>`,
+  };
+  const buffer = Buffer.from(zipSync(Object.fromEntries(Object.entries(files).map(([k, v]) => [k, strToU8(v)]))));
+  return { buffer, id: "device:" + createHash("sha256").update(buffer).digest("hex") };
+}
 
 export async function openBook(page: Page, id: string) {
   await page.goto(`read/?b=${id}`);

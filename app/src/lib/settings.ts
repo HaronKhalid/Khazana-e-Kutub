@@ -17,8 +17,8 @@ export const DEFAULTS: Settings = {
   theme: "light",
   mode: "pages",
   pinned: false,
-  ur: { font: "nastaliq", size: 22, spacing: 1, margin: 1, align: "start" },
-  en: { font: "literata", size: 19, spacing: 1, margin: 1, align: "start" },
+  ur: { font: "nastaliq", size: 22, spacing: 1, margin: 1, align: "justify" },
+  en: { font: "literata", size: 19, spacing: 1, margin: 1, align: "justify" },
 };
 
 export const script = (dir: Dir): "ur" | "en" => (dir === "rtl" ? "ur" : "en");
