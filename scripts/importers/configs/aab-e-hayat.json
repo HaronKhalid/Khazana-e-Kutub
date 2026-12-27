@@ -1,0 +1,31 @@
+{
+  "root": "آب حیات",
+  "chapters": "toc",
+  "skip": [
+    "آب حیات/فہرست مطالب"
+  ],
+  "meta": {
+    "id": "aab-e-hayat",
+    "title": "آب حیات",
+    "title_roman": "Aab-e-Hayat",
+    "aliases": [],
+    "author": "محمد حسین آزاد",
+    "author_roman": "Muhammad Husain Azad",
+    "author_died": 1910,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1880,
+    "lang": "ur",
+    "categories": [
+      "literary-history",
+      "classic"
+    ],
+    "description": "",
+    "source_url": "https://ur.wikisource.org/wiki/%D8%A2%D8%A8_%D8%AD%DB%8C%D8%A7%D8%AA",
+    "source_edition": "Urdu Wikisource transcription, not proofread against a printed edition",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  }
+}

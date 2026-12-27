@@ -1,0 +1,42 @@
+{
+  "root": "مینا بازار",
+  "chapters": [
+    "/پہلا باب: دربار شاہجہانی",
+    "/دوسرا باب: مینا بازار کی تجویز",
+    "/تیسرا باب: اُس کی تعمیر و تزئین",
+    "/چوتھا باب: مخالفتیں اور اعتراضات",
+    "/پانچواں باب: مینا بازار کا افتتاح",
+    "/چھٹا باب: بادشاہ مینا بازار میں",
+    "/ساتواں باب: ایک شوخ ادا دُکاندارن",
+    "/آٹھواں باب: بندگی بیچارگی",
+    "/نواں باب: جمال آرا کا شوہر جمال خان",
+    "/دسواں باب: طلاقِ بائن",
+    "/گیارھواں باب: بادشاہ کو خبر",
+    "/بارھواں باب: سزائے موت",
+    "/تیرھواں باب: لائے اس بُت کو التجا کر کے",
+    "/چودھواں باب: انجامِ نیک"
+  ],
+  "meta": {
+    "id": "meena-bazaar",
+    "title": "مینا بازار",
+    "title_roman": "Meena Bazaar",
+    "aliases": [],
+    "author": "عبد الحلیم شرر",
+    "author_roman": "Abdul Halim Sharar",
+    "author_died": 1926,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1925,
+    "lang": "ur",
+    "categories": [
+      "novel"
+    ],
+    "description": "",
+    "source_url": "https://ur.wikisource.org/wiki/%D9%85%DB%8C%D9%86%D8%A7_%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1/%D9%BE%DB%81%D9%84%D8%A7_%D8%A8%D8%A7%D8%A8:_%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1_%D8%B4%D8%A7%DB%81%D8%AC%DB%81%D8%A7%D9%86%DB%8C",
+    "source_edition": "Urdu Wikisource transcription, not proofread against a printed edition",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "root": "بزم آخر",
+  "chapters": "toc",
+  "skip": [
+    "بزم آخر/پیش لفظ",
+    "بزم آخر/حواشی"
+  ],
+  "remove": [
+    "\\[\\s*[0-9۰-۹]+\\s*\\]"
+  ],
+  "meta": {
+    "id": "bazm-e-aakhir",
+    "title": "بزم آخر",
+    "title_roman": "Bazm-e-Aakhir",
+    "aliases": [],
+    "author": "منشی فیض الدین دہلوی",
+    "author_roman": "Munshi Faizuddin",
+    "author_died": null,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1885,
+    "lang": "ur",
+    "categories": [
+      "history",
+      "classic"
+    ],
+    "description": "",
+    "source_url": "https://ur.wikisource.org/wiki/%D8%A8%D8%B2%D9%85_%D8%A2%D8%AE%D8%B1",
+    "source_edition": "Urdu Wikisource transcription, not proofread against a printed edition",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  }
+}

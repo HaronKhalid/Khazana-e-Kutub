@@ -1,0 +1,130 @@
+{
+  "ebook": 935,
+  "body_start": "^CHAPTER I\\.$",
+  "remove": [
+    "\\{\\d+\\}"
+  ],
+  "chapters": [
+    {
+      "at": [
+        "CHAPTER I.",
+        "SELF-HELP—NATIONAL AND INDIVIDUAL."
+      ],
+      "title": "Self-Help: National And Individual"
+    },
+    {
+      "at": [
+        "CHAPTER II.",
+        "LEADERS OF INDUSTRY—INVENTORS AND PRODUCERS."
+      ],
+      "title": "Leaders Of Industry: Inventors And Producers"
+    },
+    {
+      "at": [
+        "CHAPTER III.",
+        "HE GREAT POTTERS—PALISSY, BÖTTGHER, WEDGWOOD."
+      ],
+      "title": "The Great Potters: Palissy, Böttgher, Wedgwood"
+    },
+    {
+      "at": [
+        "CHAPTER IV.",
+        "APPLICATION AND PERSEVERANCE."
+      ],
+      "title": "Application And Perseverance"
+    },
+    {
+      "at": [
+        "CHAPTER V.",
+        "HELPS AND OPPORTUNITIES—SCIENTIFIC PURSUITS."
+      ],
+      "title": "Helps And Opportunities: Scientific Pursuits"
+    },
+    {
+      "at": [
+        "CHAPTER VI.",
+        "WORKERS IN ART."
+      ],
+      "title": "Workers In Art"
+    },
+    {
+      "at": [
+        "CHAPTER VII.",
+        "INDUSTRY AND THE PEERAGE."
+      ],
+      "title": "Industry And The Peerage"
+    },
+    {
+      "at": [
+        "CHAPTER VIII.",
+        "ENERGY AND COURAGE."
+      ],
+      "title": "Energy And Courage"
+    },
+    {
+      "at": [
+        "CHAPTER IX.",
+        "MEN OF BUSINESS."
+      ],
+      "title": "Men Of Business"
+    },
+    {
+      "at": [
+        "CHAPTER X.",
+        "MONEY—ITS USE AND ABUSE."
+      ],
+      "title": "Money: Its Use And Abuse"
+    },
+    {
+      "at": [
+        "CHAPTER XI.",
+        "SELF-CULTURE—FACILITIES AND DIFFICULTIES."
+      ],
+      "title": "Self-Culture: Facilities And Difficulties"
+    },
+    {
+      "at": [
+        "CHAPTER XII.",
+        "EXAMPLE—MODELS."
+      ],
+      "title": "Example: Models"
+    },
+    {
+      "at": [
+        "CHAPTER XIII.",
+        "CHARACTER—THE TRUE GENTLEMAN."
+      ],
+      "title": "Character: The True Gentleman"
+    },
+    {
+      "at": [
+        "FOOTNOTES"
+      ],
+      "title": null
+    }
+  ],
+  "meta": {
+    "id": "self-help",
+    "title": "Self-Help",
+    "title_roman": "Self-Help",
+    "aliases": [],
+    "author": "Samuel Smiles",
+    "author_roman": "Samuel Smiles",
+    "author_died": 1904,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1859,
+    "lang": "en",
+    "categories": [
+      "self-help",
+      "classic"
+    ],
+    "description": "",
+    "source_url": "https://www.gutenberg.org/ebooks/935",
+    "source_edition": "Project Gutenberg eBook 935",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  }
+}

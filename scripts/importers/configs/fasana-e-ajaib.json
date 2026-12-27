@@ -1,0 +1,36 @@
+{
+  "root": "فسانۂ عجائب",
+  "chapters": "toc",
+  "skip": [
+    "فسانۂ عجائب/مقدمہ"
+  ],
+  "cut_at": [
+    "باز کتاب سازی",
+    "^حاشیہ$",
+    "^٭٭٭$"
+  ],
+  "meta": {
+    "id": "fasana-e-ajaib",
+    "title": "فسانۂ عجائب",
+    "title_roman": "Fasana-e-Ajaib",
+    "aliases": [],
+    "author": "رجب علی بیگ سرور",
+    "author_roman": "Rajab Ali Beg Suroor",
+    "author_died": 1869,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1843,
+    "lang": "ur",
+    "categories": [
+      "dastan",
+      "classic"
+    ],
+    "description": "",
+    "source_url": "https://ur.wikisource.org/wiki/%D9%81%D8%B3%D8%A7%D9%86%DB%82_%D8%B9%D8%AC%D8%A7%D8%A6%D8%A8",
+    "source_edition": "Urdu Wikisource transcription, not proofread against a printed edition",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  }
+}

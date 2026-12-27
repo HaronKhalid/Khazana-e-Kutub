@@ -1,0 +1,126 @@
+{
+  "ebook": 2274,
+  "body_start": "^PREFACE TO THIS EDITION$",
+  "chapters": [
+    {
+      "at": [
+        "PREFACE TO THIS EDITION"
+      ],
+      "title": "Preface to this edition"
+    },
+    {
+      "at": [
+        "CONTENTS"
+      ],
+      "title": null
+    },
+    {
+      "at": [
+        "I",
+        "THE DAILY MIRACLE"
+      ],
+      "title": "The Daily Miracle"
+    },
+    {
+      "at": [
+        "II",
+        "THE DESIRE TO EXCEED ONE'S PROGRAMME"
+      ],
+      "title": "The Desire to Exceed One's Programme"
+    },
+    {
+      "at": [
+        "III",
+        "PRECAUTIONS BEFORE BEGINNING"
+      ],
+      "title": "Precautions Before Beginning"
+    },
+    {
+      "at": [
+        "IV",
+        "THE CAUSE OF THE TROUBLES"
+      ],
+      "title": "The Cause of the Troubles"
+    },
+    {
+      "at": [
+        "V",
+        "TENNIS AND THE IMMORTAL SOUL"
+      ],
+      "title": "Tennis and the Immortal Soul"
+    },
+    {
+      "at": [
+        "VI",
+        "REMEMBER HUMAN NATURE"
+      ],
+      "title": "Remember Human Nature"
+    },
+    {
+      "at": [
+        "VII",
+        "CONTROLLING THE MIND"
+      ],
+      "title": "Controlling the Mind"
+    },
+    {
+      "at": [
+        "VIII",
+        "THE REFLECTIVE MOOD"
+      ],
+      "title": "The Reflective Mood"
+    },
+    {
+      "at": [
+        "IX",
+        "INTEREST IN THE ARTS"
+      ],
+      "title": "Interest in the Arts"
+    },
+    {
+      "at": [
+        "X",
+        "NOTHING IN LIFE IS HUMDRUM"
+      ],
+      "title": "Nothing in Life is Humdrum"
+    },
+    {
+      "at": [
+        "XI",
+        "SERIOUS READING"
+      ],
+      "title": "Serious Reading"
+    },
+    {
+      "at": [
+        "XII",
+        "DANGERS TO AVOID"
+      ],
+      "title": "Dangers to Avoid"
+    }
+  ],
+  "meta": {
+    "id": "how-to-live-on-24-hours-a-day",
+    "title": "How to Live on 24 Hours a Day",
+    "title_roman": "How to Live on 24 Hours a Day",
+    "aliases": [],
+    "author": "Arnold Bennett",
+    "author_roman": "Arnold Bennett",
+    "author_died": 1931,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1908,
+    "lang": "en",
+    "categories": [
+      "self-help",
+      "classic"
+    ],
+    "description": "A short book on making use of the hours outside work.",
+    "source_url": "https://www.gutenberg.org/ebooks/2274",
+    "source_edition": "Project Gutenberg eBook 2274; the printed edition is not stated",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  }
+}
