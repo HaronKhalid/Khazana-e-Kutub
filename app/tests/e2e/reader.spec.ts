@@ -288,6 +288,7 @@ test("continue on phone: a place in your own book waits for the same file", asyn
 
   // Applied once: opening it again asks nothing.
   await page.reload();
+  await expect(page.locator(".flow")).toContainText("Filler paragraph");
   await expect(page.locator(".message")).toHaveCount(0);
   await expect(page.locator("dialog")).toHaveCount(0);
   // Mistakes can only be reported in library books.

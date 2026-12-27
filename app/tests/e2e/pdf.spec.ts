@@ -135,7 +135,6 @@ test("a PDF opens, is drawn, and is stored once", async ({ page }) => {
   expect(await inked(page, 1)).toBeGreaterThan(100);
   // The text used a standard font, which came from this site.
   expect(seen.files.some((f) => /LiberationSans|Foxit/.test(f))).toBe(true);
-  await page.screenshot({ path: test.info().outputPath("pdf-open.png") });
 
   await page.goto("./");
   await upload(page, file, "again.pdf");

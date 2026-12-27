@@ -21,7 +21,7 @@ export function Library({ books, index }: { books: Book[]; index: string }) {
   // The filters live in the address, so Back returns to the same results.
   useEffect(() => {
     const params = new URLSearchParams(location.search);
-    setQuery(params.get("q") ?? "");
+    setQuery((typed) => params.get("q") ?? typed);
     setLanguage(params.get("lang") ?? "");
     setCategory(params.get("category") ?? "");
     setAuthor(params.get("author") ?? "");

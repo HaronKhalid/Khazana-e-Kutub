@@ -56,6 +56,8 @@ test("home: continue reading and the latest bookmark", async ({ page }) => {
 
 test("library: filters, typos, Urdu letter forms and no results", async ({ page }) => {
   await page.goto("library/");
+  // The built page is redrawn once its script runs: start typing after that.
+  await page.waitForLoadState("networkidle");
   const tiles = page.locator(".grid .tile");
   await expect(tiles).toHaveCount(2);
   // Arabic heh typed for the Urdu one, and one vowel where the title has two.
@@ -89,6 +91,7 @@ test("library: filters, typos, Urdu letter forms and no results", async ({ page 
 
 test("book page: facts, reading, chapter to continue from, offline", async ({ page }) => {
   await page.goto("library/");
+  await page.waitForLoadState("networkidle");
   await page.locator(".grid .tile", { hasText: "As a Man Thinketh" }).click();
   await expect(page).toHaveURL(new RegExp(`book/${EN}/$`));
   await expect(page.locator("h1")).toHaveText("As a Man Thinketh");
@@ -114,7 +117,8 @@ test("book page: facts, reading, chapter to continue from, offline", async ({ pa
 
 test("my books: empty state, dropping a file, and a full device", async ({ page }) => {
   await page.addInitScript(() => {
-    navigator.storage.estimate = async () => ({ quota: 13 * 1048576, usage: 1048576 });
+    // On the prototype: WebKit ignores a replacement put on the object itself.
+    StorageManager.prototype.estimate = async () => ({ quota: 13 * 1048576, usage: 1048576 });
   });
   await page.goto("my-books/");
   await expect(page.getByText("Yeh file sirf aap ke device par hai. Kahin upload nahi hoti.")).toBeVisible();
@@ -167,4 +171,19 @@ test("no page reports an error or contacts another site", async ({ page }) => {
     await page.waitForLoadState("networkidle");
   }
   expect(problems).toEqual([]);
+});
+
+test("words typed before the page's script arrives are not thrown away", async ({ page }) => {
+  let release!: () => void;
+  const held = new Promise<void>((done) => (release = done));
+  await page.route("**/_astro/*.js", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("library/", { waitUntil: "commit" });
+  const box = page.getByRole("searchbox");
+  await box.fill("namona");
+  release();
+  await expect(page.locator(".grid .tile")).toHaveCount(1);
+  await expect(box).toHaveValue("namona");
 });
