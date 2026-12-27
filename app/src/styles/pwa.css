@@ -1,0 +1,29 @@
+/* Offline, update and install notices, and the backup panel. */
+.kk-dock { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; pointer-events: none; }
+.kk-dock:empty { display: none; }
+.kk-dock > * { pointer-events: auto; margin: var(--s-2) var(--s-3) calc(var(--s-2) + env(safe-area-inset-bottom)); }
+
+.kk-banner { display: flex; align-items: center; gap: var(--s-3); margin: var(--s-3) var(--s-4); padding: var(--s-2) var(--s-4); min-height: var(--touch); border-radius: var(--r-3); background: var(--tint); color: var(--ink); font-size: var(--t-14); }
+.kk-banner[hidden] { display: none; }
+.kk-banner p { flex: 1; margin: 0; }
+
+.kk-update { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-1) var(--s-3); padding: var(--s-2) var(--s-4); border-radius: var(--r-3); background: var(--accent); color: var(--on-accent); }
+.kk-update p { flex: 1; margin: 0; font-weight: 700; font-size: var(--t-14); }
+.kk-update button { border: 0; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.kk-update button:focus-visible { outline-color: currentColor; }
+
+.kk-install { max-width: 520px; padding: var(--s-4) var(--s-5); border: 1px solid var(--line); border-radius: var(--r-3); background: var(--raised); color: var(--ink); box-shadow: 0 8px 30px rgb(0 0 0 / 0.18); max-height: 70dvh; overflow-y: auto; }
+.kk-dock > .kk-install { margin-inline: auto; width: calc(100% - 2 * var(--s-3)); }
+.kk-install h2 { margin: 0 0 var(--s-2); font-size: var(--t-16); }
+.kk-install p { margin: 0 0 var(--s-2); font-size: var(--t-14); color: var(--ink-2); }
+.kk-install button { border-radius: var(--r-full); padding-inline: var(--s-5); }
+
+/* The reader moves up to make room, and returns to the same sentence. */
+html.kk-reader-notice .reader { bottom: var(--kk-notice); height: auto; }
+/* Other pages can scroll their last lines out from under a notice. */
+html:not(.kk-reader-notice) body { padding-bottom: var(--kk-notice, 0); }
+
+.backup h2 { margin: 0 0 var(--s-2); font-size: var(--t-20); }
+.backup-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.backup .pill { border-radius: var(--r-full); padding-inline: var(--s-5); background: var(--raised); }
+.backup-status:empty { margin: 0; }
