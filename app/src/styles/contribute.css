@@ -1,0 +1,40 @@
+/* Contribute and takedown pages (design screens 16). */
+
+/* Room for two columns on a wide screen, whatever width the frame gives other pages. */
+.home:has(> .contribute) { max-width: 1200px; }
+
+.contribute { container-type: inline-size; line-height: 1.6; overflow-wrap: break-word; }
+[lang="ur"] .contribute { line-height: 1.9; }
+.contribute h1 { font-size: var(--t-26); line-height: 1.5; margin: var(--s-4) 0 var(--s-2); }
+.contribute h2 { font-size: var(--t-20); margin: var(--s-6) 0 var(--s-3); }
+.contribute-head p { color: var(--ink-2); margin: 0; }
+
+.contribute-columns { display: grid; grid-template-columns: minmax(0, 1fr); }
+.takedown > section { max-width: 667px; }
+@container (min-width: 840px) {
+  .contribute-columns { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); column-gap: var(--s-7); align-items: start; }
+}
+
+.contribute form { display: flex; flex-direction: column; }
+.contribute label { margin: var(--s-3) 0 var(--s-2); }
+.contribute input {
+  width: 100%; min-height: 48px; padding: var(--s-2) var(--s-4);
+  font: inherit; font-size: var(--t-16); color: var(--ink);
+  background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-full);
+}
+.contribute input[aria-invalid="true"] { border-color: var(--warn); }
+.field-error { color: var(--warn); margin: var(--s-2) 0 0; }
+.contribute .send { width: 100%; min-height: 50px; margin-top: var(--s-4); border-radius: var(--r-full); font-size: var(--t-16); }
+
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.checks li { display: flex; align-items: center; gap: var(--s-3); }
+.callout { background: var(--tint); border-radius: var(--r-2); padding: var(--s-4) var(--s-5); margin: var(--s-4) 0 0; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
+.steps li { display: flex; align-items: flex-start; gap: var(--s-4); }
+.step-number { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-full); background: var(--tint); font-weight: 700; }
+.steps h3 { font-size: var(--t-16); margin: 0; }
+.steps p { color: var(--ink-2); margin: var(--s-1) 0 0; }
+
+.contribute-links { display: flex; flex-direction: column; align-items: flex-start; margin: var(--s-4) 0 0; }
+.contribute-links a { display: inline-flex; align-items: center; min-height: var(--touch); color: var(--ink); text-underline-offset: 4px; }

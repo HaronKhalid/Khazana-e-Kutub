@@ -1,0 +1,28 @@
+name: Check pull request
+
+# Pull request code is untrusted: it runs with a read-only token and no secrets.
+# Do not change the trigger to pull_request_target.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  books:
+    name: Check books
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check every book
+        run: python3 scripts/validate_books.py
+      - name: Test the checker
+        if: ${{ !cancelled() }}
+        run: python3 -m unittest discover -s scripts/tests -v

@@ -1,0 +1,30 @@
+name: Suggest a book
+description: Kitab tajveez karein. Name a book you would like to read here.
+title: "Book suggestion: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only public-domain books, openly licensed books, or books with the author's written permission can be added.
+        Sirf woh kitabein shamil ho sakti hain jin ka copyright khatam ho chuka hai, jo open licence par hain, ya jin ke musannif ne likh kar ijazat di hai.
+        Please do not attach the book's file here. Kitab ki file yahan attach na karein.
+  - type: input
+    id: book
+    attributes:
+      label: Book name / Kitab ka naam
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author / Musannif
+  - type: input
+    id: source
+    attributes:
+      label: Where can it be found? / Kahan se milegi?
+      description: A link, if you know one.
+  - type: textarea
+    id: rights
+    attributes:
+      label: Why may it be shared? / Share karna kyun jaiz hai?
+      description: For example the year the author died, or the licence.

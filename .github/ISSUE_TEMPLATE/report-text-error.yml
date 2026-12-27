@@ -1,0 +1,33 @@
+name: Report a text error
+description: Ghalti batao. A mistake in the text of a library book.
+title: "Text error: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public. Do not paste text from your own private files.
+        Yeh safha sab dekh sakte hain. Apni zaati file ka text yahan na likhein.
+  - type: input
+    id: book
+    attributes:
+      label: Book / Kitab
+    validations:
+      required: true
+  - type: input
+    id: chapter
+    attributes:
+      label: Chapter / Baab
+    validations:
+      required: true
+  - type: textarea
+    id: passage
+    attributes:
+      label: The line with the mistake / Ghalti wali satar
+      description: A short passage is enough.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should it say? / Sahi kya hona chahiye?
+      description: If you checked a printed copy, say which edition.

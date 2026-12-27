@@ -1,0 +1,52 @@
+name: Rights complaint
+description: Copyright shikayat. Ask for a book or a part of it to be removed.
+title: "Rights complaint: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Do not post identity cards, contracts, addresses or phone numbers.
+        **Yeh safha sab dekh sakte hain.** Shanakhti card, muahiday, pata ya phone number yahan na likhein.
+  - type: input
+    id: book
+    attributes:
+      label: Which book or page? / Kaunsi kitab ya safha?
+      description: The name or a link.
+    validations:
+      required: true
+  - type: dropdown
+    id: relation
+    attributes:
+      label: Who are you? / Aap kaun hain?
+      options:
+        - The author / Musannif
+        - An heir of the author or translator / Waris
+        - The publisher / Nashir
+        - Someone acting for the rights holder / Numainda
+        - A reader who noticed a problem / Qari
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is the problem? / Masla kya hai?
+      description: Who holds the rights, and why should it not be here?
+    validations:
+      required: true
+  - type: dropdown
+    id: wanted
+    attributes:
+      label: What do you want? / Aap kya chahte hain?
+      options:
+        - Remove the book / Kitab hata dein
+        - Remove a part, such as a translation or introduction / Koi hissa hata dein
+        - Correct the credit or licence / Naam ya licence theek karein
+    validations:
+      required: true
+  - type: checkboxes
+    id: truth
+    attributes:
+      label: Confirmation / Tasdeeq
+      options:
+        - label: What I have written is true as far as I know. / Jo likha hai, mere ilm ke mutabiq sach hai.
+          required: true

@@ -6,3 +6,4 @@ playwright-report/
 .astro/
 *.log
 dist-*/
+__pycache__/
