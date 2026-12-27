@@ -22,7 +22,7 @@ function epub(first: string, extra: Record<string, string> = {}, lang = "en") {
 const BODY = '<h1 id="one">Part One</h1><p>A plain sentence in <em>the first</em> part.</p><h1 id="two">Part Two</h1><p>Words of the second part.</p>';
 
 async function upload(page: Page, buffer: Buffer, name = "book.epub") {
-  await page.locator('input[type="file"]').setInputFiles({ name, mimeType: "application/epub+zip", buffer });
+  await page.locator('input[type="file"][accept*=".epub"]').setInputFiles({ name, mimeType: "application/epub+zip", buffer });
 }
 
 function watch(page: Page) {

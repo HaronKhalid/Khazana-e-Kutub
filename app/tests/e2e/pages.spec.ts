@@ -9,6 +9,9 @@ const search = (page: Page) => page.getByRole("searchbox");
 const noSidewaysScroll = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
 
+// page.route cannot see requests made through the service worker.
+test.use({ serviceWorkers: "block" });
+
 test("home: shelves, search, theme and language, with nothing sideways", async ({ page }) => {
   await page.goto("./");
   await expect(page.locator(".continue")).toHaveCount(0);
@@ -137,7 +140,7 @@ test("my books: opening can be cancelled and leaves nothing behind", async ({ pa
     await route.continue();
   });
   await page.goto("my-books/");
-  await page.locator('input[type="file"]').setInputFiles({
+  await page.locator('input[type="file"][accept*=".epub"]').setInputFiles({
     name: "slow.epub", mimeType: "application/epub+zip", buffer: Buffer.from("PK not really"),
   });
   await expect(page.locator(".opening")).toContainText("slow.epub");

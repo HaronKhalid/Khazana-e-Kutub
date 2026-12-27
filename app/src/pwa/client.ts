@@ -157,6 +157,8 @@ function watch(worker: ServiceWorker | null) {
 
 async function register() {
   registration = await navigator.serviceWorker.register(`${base}sw.js`, { scope: base });
+  // Undefined where a browser or setting blocks service workers: the app works without one.
+  if (!registration) return;
   watch(registration.waiting);
   watch(registration.installing);
   registration.addEventListener("updatefound", () => watch(registration!.installing));
