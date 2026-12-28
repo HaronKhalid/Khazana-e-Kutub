@@ -1,5 +1,6 @@
 /** Shows the original pages of a PDF from the reader's own device. */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
+import { markOpened } from "../lib/continue";
 import { translator, uiLang } from "../lib/i18n";
 import { db, loadPosition, readSetting, savePosition, writeSetting } from "../lib/store";
 import { readerStrings } from "../lib/strings/reader";
@@ -101,8 +102,8 @@ export function PdfReader({ bookId }: { bookId: string }) {
     if (!pages?.count) return;
     setPage(pages.current());
     pages.update();
-    clearTimeout(r.timer);
-    r.timer = window.setTimeout(() => {
+    // Not restarted by each event, so a long glide is saved as it goes.
+    r.timer ||= window.setTimeout(() => {
       if (!flush()) return;
       if (++r.moves === 5) navigator.storage?.persist?.().catch(() => {});
       const stage = scrollerRef.current!;
@@ -267,6 +268,7 @@ export function PdfReader({ bookId }: { bookId: string }) {
         setName(fileName);
         document.title = `${fileName} · Khazana-e-Kutub`;
         r.textVersion = book.textVersion;
+        markOpened(bookId);
         const doc = await openPdf(file.data);
         if (closed) return void doc.close();
         r.doc = doc;

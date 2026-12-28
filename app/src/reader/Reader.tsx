@@ -1,5 +1,6 @@
 import type { ComponentChildren } from "preact";
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
+import { markOpened } from "../lib/continue";
 import { chapterProgress, translator, uiLang } from "../lib/i18n";
 import { chapterAtFraction, charsBefore, fractionAt, pointAtChars, relocate, snippetAt } from "../lib/position";
 import { reportUrl } from "../lib/report";
@@ -21,11 +22,12 @@ import { PlaceChoice, SharePanel, waitingKey } from "./handoff-ui";
 import { Back, ContentsIcon, PinIcon, Ribbon, SearchIcon } from "./icons";
 import { Paginator, type Point } from "./paginator";
 import { PanelBody, PanelTabs, type Hit, type Tab } from "./Panel";
+import { healChapterPlace, placeInChapter, takeAskedChapter } from "./resume";
 import { Sheet } from "./Sheet";
 
 type SheetName = "panel" | "aa" | "share" | "mark";
 type Target = Point | "end" | ((blocks: Block[]) => Point);
-type Place = { chapter: number; point: Point };
+type Place = { chapter: number; point: Target };
 type View = { chapter: number; page: number; pages: number; percent: number; fraction: number; marked: number[] };
 
 const EMPTY_VIEW: View = { chapter: 0, page: 0, pages: 1, percent: 0, fraction: 0, marked: [] };
@@ -72,6 +74,8 @@ export function Reader({ bookId }: { bookId: string }) {
   const [query, setQuery] = useState("");
   const [choice, setChoice] = useState<{ mine: SavedPlace; theirs: SavedPlace } | null>(null);
   const [waiting, setWaiting] = useState(false);
+  /** The chapter reopened part way through, while "Start of chapter" is offered. */
+  const [midway, setMidway] = useState<number | null>(null);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const flowRef = useRef<HTMLDivElement>(null);
@@ -90,8 +94,11 @@ export function Reader({ bookId }: { bookId: string }) {
     ready: false,
     dirty: false,
     token: 0,
-    saveTimer: 0,
     scrollTimer: 0,
+    /** Stage size at the last layout: scrolls seen at another size come from the resize, not the reader. */
+    laidOut: "",
+    /** Where scrolling stood when the chips were offered. */
+    chipAt: 0,
     scrollAt: -1,
     turns: 0,
     retry: null as null | (() => void),
@@ -116,7 +123,6 @@ export function Reader({ bookId }: { bookId: string }) {
   // ---------- Position ----------
 
   const flush = useCallback(() => {
-    clearTimeout(r.saveTimer);
     const { book, chapter, anchor, index } = r;
     if (!r.ready || !r.dirty || !book || !chapter) return;
     r.dirty = false;
@@ -132,10 +138,10 @@ export function Reader({ bookId }: { bookId: string }) {
     });
   }, []);
 
-  const scheduleSave = () => {
+  /** Written at once: a phone browser can kill the tab before any timer runs. */
+  const save = () => {
     r.dirty = true;
-    clearTimeout(r.saveTimer);
-    r.saveTimer = window.setTimeout(flush, 300);
+    flush();
   };
 
   // ---------- Layout ----------
@@ -173,6 +179,8 @@ export function Reader({ bookId }: { bookId: string }) {
     }
   };
 
+  const stageSize = () => `${stageRef.current!.clientWidth}x${stageRef.current!.clientHeight}`;
+
   const layout = () => {
     const { book, paginator, chapter } = r;
     const flow = flowRef.current;
@@ -195,12 +203,18 @@ export function Reader({ bookId }: { bookId: string }) {
       maxEm: rtl ? 28 : 33,
       minEm: rtl ? 20 : 23,
     });
+    r.laidOut = stageSize();
     // The anchor is not recalculated here, so repeated changes never drift.
     show(r.anchor);
   };
 
   const relayout = () => {
     if (!r.ready) return;
+    // A scroll not yet taken in is read before the text moves under it.
+    if (r.scrollTimer) {
+      if (stageSize() === r.laidOut) settleScroll();
+      else dropScroll();
+    }
     layout();
     refresh();
   };
@@ -242,6 +256,8 @@ export function Reader({ bookId }: { bookId: string }) {
     if (token !== r.token) return false;
 
     r.failed = false;
+    dropScroll();
+    setMidway(null);
     r.chapter = chapter;
     r.index = index;
     r.paginator!.page = 0;
@@ -266,7 +282,7 @@ export function Reader({ bookId }: { bookId: string }) {
     }
     r.ready = true;
     setStatus("ready");
-    if (userMove) scheduleSave();
+    if (userMove) save();
     refresh();
     done?.();
     if (index + 1 < book.chapters.length) loader.load(index + 1).catch(() => {});
@@ -278,7 +294,10 @@ export function Reader({ bookId }: { bookId: string }) {
   const counted = () => {
     r.turns++;
     if (r.turns === 5) navigator.storage?.persist?.().catch(() => {});
-    if (r.turns > 3) setBackTo(null);
+    if (r.turns > 3) {
+      setBackTo(null);
+      setMidway(null);
+    }
   };
 
   const turn = (step: 1 | -1) => {
@@ -307,29 +326,40 @@ export function Reader({ bookId }: { bookId: string }) {
     if (next < 0) void openChapter(r.index - 1, "end");
     else if (next >= paginator.pageCount) void openChapter(r.index + 1, { block: 0, offset: 0 });
     else {
+      // A chapter still on its way is not wanted any more.
+      r.token++;
       flowRef.current!.classList.add("slide");
       paginator.goToPage(next);
       r.anchor = paginator.firstVisible();
-      scheduleSave();
+      save();
       refresh();
     }
   };
 
   const onScroll = () => {
     if (!r.ready || r.paginator?.mode !== "scroll") return;
-    // Ignore the echo of our own restoring scroll.
-    if (Math.abs(stageRef.current!.scrollTop - r.scrollAt) < 2) return;
+    // Ignore the echo of our own restoring scroll, and the jolt of a resize not yet laid out.
+    if (Math.abs(stageRef.current!.scrollTop - r.scrollAt) < 2 || stageSize() !== r.laidOut) return;
     r.scrollAt = -1;
-    clearTimeout(r.scrollTimer);
-    r.scrollTimer = window.setTimeout(settleScroll, 200);
+    // Not restarted by each event, so a long glide is saved as it goes.
+    r.scrollTimer ||= window.setTimeout(settleScroll, 150);
   };
-  const settleScroll = () => {
+  const dropScroll = () => {
     clearTimeout(r.scrollTimer);
     r.scrollTimer = 0;
+  };
+  const settleScroll = () => {
+    dropScroll();
     if (!r.ready || r.paginator?.mode !== "scroll") return;
     r.anchor = r.paginator.firstVisible();
-    scheduleSave();
+    save();
     refresh();
+    const stage = stageRef.current!;
+    // Having read on for a while, the chips are no longer offered.
+    if (Math.abs(stage.scrollTop - r.chipAt) > stage.clientHeight * 2) {
+      setBackTo(null);
+      setMidway(null);
+    }
   };
 
   // ---------- Sheets and browser Back ----------
@@ -359,9 +389,39 @@ export function Reader({ bookId }: { bookId: string }) {
     closeSheet();
     setBars(false);
     if (!(await openChapter(chapter, target))) return false;
-    r.turns = 0;
-    setBackTo(remember ? from : null);
+    offerBack(remember ? from : null);
     return true;
+  };
+
+  const offerBack = (from: Place | null) => {
+    r.turns = 0;
+    r.chipAt = stageRef.current!.scrollTop;
+    setBackTo(from);
+  };
+
+  /** "Start of chapter" is offered only if the chapter did not open there anyway. */
+  const offerStart = () => {
+    const paginator = r.paginator!;
+    r.chipAt = stageRef.current!.scrollTop;
+    r.turns = 0;
+    setMidway((paginator.mode === "pages" ? paginator.page > 0 : r.chipAt > 4) ? r.index : null);
+  };
+
+  /** A chapter chosen by name, as opposed to turned to: back where it was left. */
+  const openRemembered = async (index: number, fromPanel = true) => {
+    const id = r.book?.chapters[index]?.id;
+    if (!id) return;
+    const here = r.ready && r.chapter?.id === id ? { ...r.anchor } : null;
+    const target = here ?? (await placeInChapter(bookId, id));
+    if (await (fromPanel ? jump(index, target) : openChapter(index, target))) offerStart();
+  };
+
+  const toStart = () => {
+    r.anchor = { block: 0, offset: 0 };
+    show(r.anchor);
+    setMidway(null);
+    save();
+    refresh();
   };
 
   /** Where a saved place is now: by its sentence, or failing that by how far into the book it was. */
@@ -436,8 +496,7 @@ export function Reader({ bookId }: { bookId: string }) {
     const { chapter, target } = locate(place);
     void openChapter(chapter, target, true, () => {
       finishIncoming();
-      r.turns = 0;
-      setBackTo(from);
+      offerBack(from);
     });
   };
 
@@ -504,20 +563,32 @@ export function Reader({ bookId }: { bookId: string }) {
     r.loader = chapterLoader(found);
     setBook(found);
     document.title = `${found.title} · Khazana-e-Kutub`;
+    markOpened(found.id);
     await reloadMarks().catch(() => {});
 
+    const asked = takeAskedChapter();
     r.incoming = linked ?? readSetting<SavedPlace>(waitingKey(found.id)) ?? null;
     const saved = await loadPosition(found.id);
+    if (saved) await healChapterPlace(saved);
+    // A chapter picked on the book page. A link's place, if any, comes first.
+    const wanted = r.incoming ? -1 : found.chapters.findIndex((c) => c.id === asked);
+    const target = wanted === -1 ? null : await placeInChapter(found.id, found.chapters[wanted]!.id);
     if (!saved) {
+      if (target) return void openChapter(wanted, target, true, () => { offerStart(); afterOpening(); });
       // Nothing to lose: go straight to the linked place, or the beginning.
       if (r.incoming) return takeIncoming();
       return void openChapter(0, { block: 0, offset: 0 }, true, afterOpening);
     }
-    const { chapter, target } = locate(saved);
-    r.index = chapter;
+    const last = locate(saved);
+    r.index = last.chapter;
     r.anchor = { block: saved.block, offset: saved.offset };
     r.hint = saved.fraction;
-    void openChapter(chapter, target, false, afterOpening);
+    if (!target) return void openChapter(last.chapter, last.target, false, afterOpening);
+    void openChapter(wanted, target, true, () => {
+      offerStart();
+      if (wanted !== last.chapter) offerBack({ chapter: last.chapter, point: last.target });
+      afterOpening();
+    });
   };
 
   const afterOpening = () => {
@@ -692,7 +763,7 @@ export function Reader({ bookId }: { bookId: string }) {
     <PanelBody
       tab={tab} book={book} lang={lang} t={t} current={view.chapter} marks={marks} load={(i) => r.loader!.load(i)}
       query={query} onQuery={setQuery} reportHref={reportHref()}
-      onChapter={(i) => void jump(i, { block: 0, offset: 0 })}
+      onChapter={(i) => void openRemembered(i)}
       onMark={goToSaved}
       onUnmark={(mark) => void db.bookmarks.delete(mark.id!).then(reloadMarks)}
       onShare={() => openSheet("share")}
@@ -723,10 +794,16 @@ export function Reader({ bookId }: { bookId: string }) {
       <Ribbon on={marked} />
     </button>
   );
-  const backChip = backTo && (
-    <button class="chip" dir="auto" onClick={() => void jump(backTo.chapter, backTo.point, false)}>
-      {t("backToWhere")}
-    </button>
+  const startChip = midway !== null && midway === view.chapter && !failed;
+  const chips = (backTo || startChip) && (
+    <div class="chips-row">
+      {startChip && <button class="chip" dir="auto" onClick={toStart}>{own("chapterStart")}</button>}
+      {backTo && (
+        <button class="chip" dir="auto" onClick={() => void jump(backTo.chapter, backTo.point, false)}>
+          {t("backToWhere")}
+        </button>
+      )}
+    </div>
   );
   const progress = book && (
     <>
@@ -784,10 +861,10 @@ export function Reader({ bookId }: { bookId: string }) {
             {book && status === "ready" && settings.mode === "scroll" && (
               <nav class="chapter-end" dir={uiDir}>
                 {view.chapter > 0 && (
-                  <button onClick={() => void openChapter(view.chapter - 1, { block: 0, offset: 0 })}>{t("prevChapter")}</button>
+                  <button onClick={() => void openRemembered(view.chapter - 1, false)}>{t("prevChapter")}</button>
                 )}
                 {view.chapter < book.chapters.length - 1 && (
-                  <button class="primary" onClick={() => void openChapter(view.chapter + 1, { block: 0, offset: 0 })}>
+                  <button class="primary" onClick={() => void openRemembered(view.chapter + 1, false)}>
                     {t("nextChapter")}
                   </button>
                 )}
@@ -801,7 +878,7 @@ export function Reader({ bookId }: { bookId: string }) {
         )}
         {!(chrome && wide) && book && (
           <div class="footer">
-            {backChip || (
+            {chips || (
               <div
                 class="footer-progress" role="progressbar" aria-label={chapterProgress(lang, view.percent, left)}
                 aria-valuemin={0} aria-valuemax={100} aria-valuenow={view.percent}
@@ -851,7 +928,7 @@ export function Reader({ bookId }: { bookId: string }) {
             </header>
             {wide ? (
               <footer class="bar bottom" dir={uiDir}>
-                {backChip}
+                {chips}
                 {progress}
               </footer>
             ) : (
@@ -859,7 +936,7 @@ export function Reader({ bookId }: { bookId: string }) {
                 <span class="handle" aria-hidden="true" />
                 <p class="sheet-title" lang={book.lang} dir="auto">{meta?.title}</p>
                 {book.author && <p class="sheet-author" lang={book.lang} dir="auto">{book.author}</p>}
-                {backChip}
+                {chips}
                 {progress}
                 <div class="tiles">
                   {tile(<ContentsIcon />, t("contents"), t("contents"), () => openPanel("contents"))}

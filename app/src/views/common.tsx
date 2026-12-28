@@ -1,5 +1,6 @@
 /** Shared by the pages around the readers. Safe to render while the site is built. */
 import { useEffect, useState } from "preact/hooks";
+import { hiddenTimes, openedTimes, readingList } from "../lib/continue";
 import { applyUiLang, setUiLang, uiLang, type UiLang } from "../lib/i18n";
 import { allPositions, db, type DeviceBook } from "../lib/store";
 import type { Book, Bookmark, Position } from "../lib/types";
@@ -31,7 +32,13 @@ export function switchLang() {
 }
 export const syncLang = () => applyUiLang(uiLang());
 
-export type Shelf = { own: DeviceBook[]; positions: Position[]; bookmarks: Bookmark[] };
+export type Shelf = {
+  own: DeviceBook[];
+  positions: Position[];
+  /** The positions on the "Continue reading" list, the book used last first. */
+  reading: Position[];
+  bookmarks: Bookmark[];
+};
 
 /** What this browser holds. Undefined until it has been read, so no empty state flashes. */
 export function useShelf(): Shelf | undefined {
@@ -43,7 +50,7 @@ export function useShelf(): Shelf | undefined {
         allPositions(),
         db.bookmarks.toArray().catch(() => []),
       ]);
-      setShelf({ own, positions, bookmarks: bookmarks.sort((a, b) => b.createdAt - a.createdAt) });
+      setShelf({ own, positions, reading: readingList(positions, openedTimes(), hiddenTimes()), bookmarks: bookmarks.sort((a, b) => b.createdAt - a.createdAt) });
     };
     const reload = () => void load();
     reload();
