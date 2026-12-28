@@ -1,0 +1,27 @@
+import { makeTranslator } from "../i18n";
+
+export const highlightStrings = makeTranslator({
+  highlights: ["Highlights", "ہائی لائٹ"],
+  highlight: ["Highlight", "ہائی لائٹ"],
+  selected: ["Selected words", "منتخب الفاظ"],
+  yellow: ["Yellow", "پیلا"],
+  green: ["Green", "سبز"],
+  blue: ["Blue", "نیلا"],
+  pink: ["Pink", "گلابی"],
+  addNote: ["Add note", "نوٹ لکھیں"],
+  copy: ["Copy", "کاپی"],
+  copied: ["Copied", "کاپی ہو گیا"],
+  copyFailed: ["Could not copy", "کاپی نہیں ہو سکا"],
+  notSaved: ["Could not save", "محفوظ نہیں ہو سکا"],
+  note: ["Note", "نوٹ"],
+  noteHint: ["Write your note", "اپنا نوٹ لکھیں"],
+  done: ["Done", "ٹھیک ہے"],
+  remove: ["Remove highlight", "ہائی لائٹ ہٹائیں"],
+  removeAsk: ["Remove this highlight and its note?", "یہ ہائی لائٹ اور اس کا نوٹ ہٹا دیں؟"],
+  removeYes: ["Yes, remove", "ہاں، ہٹا دیں"],
+  keep: ["Keep it", "رہنے دیں"],
+  none: ["No highlights yet", "ابھی کوئی ہائی لائٹ نہیں"],
+  noneHint: ["Select some words while reading, then pick a colour.", "پڑھتے ہوئے کچھ الفاظ منتخب کریں، پھر رنگ چنیں۔"],
+  copyAll: ["Copy all", "سب کاپی کریں"],
+  edit: ["Change or remove", "بدلیں یا ہٹائیں"],
+});

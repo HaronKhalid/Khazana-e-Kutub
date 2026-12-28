@@ -1,0 +1,71 @@
+/* Highlights. Light colours under dark ink (every light theme), deep ones under light ink. */
+:root { --hl-yellow: #FFE577; --hl-green: #BDEBA4; --hl-blue: #BCDDFF; --hl-pink: #FFC7DC; }
+:root[data-theme="sepia"] { --hl-yellow: #F1D169; --hl-green: #C4D88E; --hl-blue: #B7D4DC; --hl-pink: #F0BBB0; }
+:root[data-theme="night"], :root[data-theme="black"] { --hl-yellow: #5E4B08; --hl-green: #1E4F2C; --hl-blue: #1B4070; --hl-pink: #662647; }
+
+::highlight(hl-yellow) { background-color: var(--hl-yellow); color: var(--ink); }
+::highlight(hl-green) { background-color: var(--hl-green); color: var(--ink); }
+::highlight(hl-blue) { background-color: var(--hl-blue); color: var(--ink); }
+::highlight(hl-pink) { background-color: var(--hl-pink); color: var(--ink); }
+::highlight(hl-note) { text-decoration: underline dotted; }
+
+/* Older browsers: see-through boxes over the words. */
+.hl-layer { position: absolute; width: 0; height: 0; pointer-events: none; }
+.hl-layer.slide { transition: transform var(--turn) var(--ease); }
+.hl-box { position: absolute; opacity: 0.45; }
+.hl-box.hl-noted { border-bottom: 2px dotted var(--ink); }
+.hl-box.hl-yellow, .hl-dot .hl-yellow { background: var(--hl-yellow); }
+.hl-box.hl-green, .hl-dot .hl-green { background: var(--hl-green); }
+.hl-box.hl-blue, .hl-dot .hl-blue { background: var(--hl-blue); }
+.hl-box.hl-pink, .hl-dot .hl-pink { background: var(--hl-pink); }
+
+.hl-bar {
+  position: absolute; z-index: 3; bottom: calc(8px + env(safe-area-inset-bottom)); left: 0; right: 0; margin-inline: auto;
+  width: fit-content; max-width: calc(100% - 16px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 0 var(--s-1); padding: var(--s-1) var(--s-2); border: 1px solid var(--edge); border-radius: var(--r-3);
+  background: var(--raised); color: var(--ink); box-shadow: 0 6px 24px rgb(0 0 0 / 0.22);
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.hl-bar.top { bottom: auto; top: calc(8px + env(safe-area-inset-top)); }
+.hl-bar p { width: 100%; margin: 0; text-align: center; font-size: var(--t-14); color: var(--warn); }
+.hl-colours { display: flex; }
+/* Two even rows on a narrow phone: colours, then the words. */
+@media (max-width: 399px) { .hl-bar .hl-colours { width: 100%; justify-content: center; } }
+.reader .hl-bar button, .sheet .hl-dot { border: 0; }
+.reader button.hl-action { padding-inline: var(--s-3); font-weight: 700; }
+.hl-dot { width: var(--touch); padding: 0; }
+.reader .hl-bar .hl-dot { padding: 0; }
+.hl-dot i { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--edge); }
+.hl-dot[aria-pressed="true"] i { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* A stripe in the highlight's colour beside its words. */
+.hl-quote { display: block; margin: 0; padding-inline-start: var(--s-3); border-inline-start: 5px solid var(--hl-yellow); white-space: pre-line; overflow-wrap: anywhere; }
+.hl-quote.hl-green { border-color: var(--hl-green); }
+.hl-quote.hl-blue { border-color: var(--hl-blue); }
+.hl-quote.hl-pink { border-color: var(--hl-pink); }
+
+.hl-edit { display: flex; flex-direction: column; gap: var(--s-3); }
+.hl-edit .hl-quote { max-height: 9em; overflow-y: auto; flex: none; }
+.hl-edit .hl-colours { justify-content: center; gap: var(--s-2); }
+.hl-note-field { display: flex; flex-direction: column; gap: var(--s-1); }
+.hl-note-field textarea {
+  width: 100%; resize: vertical; padding: var(--s-3); font: inherit; font-size: 1rem; line-height: 1.7;
+  color: var(--ink); background: var(--page); border: 1px solid var(--edge); border-radius: var(--r-2);
+}
+.hl-buttons, .hl-ask { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-2); }
+.hl-ask p { width: 100%; margin: 0; }
+.sheet .hl-remove { color: var(--warn); font-weight: 700; }
+
+.hl-list .hl-quote { display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.hl-note-text { color: var(--ink-2); font-size: var(--t-14); line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; }
+.hl-copy { margin: 0; align-items: flex-end; }
+
+/* Four tabs must fit a small phone. */
+.marks-tabs { overflow-x: auto; }
+.marks-tabs button[role="tab"] { flex: 1 0 auto; min-width: 0; padding-inline: var(--s-2); }
+@media (max-width: 420px), (min-width: 900px) {
+  .marks-tabs { gap: 0; }
+  .sheet .marks-tabs button[role="tab"], .pinned .marks-tabs button[role="tab"] { font-size: var(--t-12); padding-inline: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .hl-layer.slide { transition: none; } }

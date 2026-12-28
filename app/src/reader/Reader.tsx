@@ -13,13 +13,17 @@ import { AaPanel } from "./AaPanel";
 import { base, chapterLoader, findBook } from "./content";
 import { renderBlocks } from "./dom";
 import { decodePlace, handoffUrl, samePlace, type Place as SavedPlace } from "./handoff";
+import { highlightStrings } from "../lib/strings/highlights";
+import type { Group } from "./highlights";
+import { HighlightList, HighlightSheet, SelectionBar } from "./HighlightUi";
+import { useHighlights } from "./useHighlights";
 import { PlaceChoice, SharePanel, waitingKey } from "./handoff-ui";
 import { Back, ContentsIcon, PinIcon, Ribbon, SearchIcon } from "./icons";
 import { Paginator, type Point } from "./paginator";
 import { PanelBody, PanelTabs, type Hit, type Tab } from "./Panel";
 import { Sheet } from "./Sheet";
 
-type SheetName = "panel" | "aa" | "share";
+type SheetName = "panel" | "aa" | "share" | "mark";
 type Target = Point | "end" | ((blocks: Block[]) => Point);
 type Place = { chapter: number; point: Point };
 type View = { chapter: number; page: number; pages: number; percent: number; fraction: number; marked: number[] };
@@ -103,6 +107,10 @@ export function Reader({ bookId }: { bookId: string }) {
   r.settings = settings;
   r.marks = marks;
 
+  const highlights = useHighlights(bookId, flowRef, () => r);
+  /** The highlight whose sheet is open; `write` puts the cursor in its note. */
+  const [editing, setEditing] = useState({ key: "", write: false });
+
   const typeOf = (b: Book) => r.settings[script(b.dir)];
 
   // ---------- Position ----------
@@ -136,6 +144,7 @@ export function Reader({ bookId }: { bookId: string }) {
     const { book, chapter, paginator, anchor, index } = r;
     // While the message is up, the header keeps naming the chapter that failed.
     if (!book || !chapter || !paginator || r.failed) return;
+    highlights.paint();
     const fraction = fractionAt(book.chapters, index, charsBefore(chapter.blocks, anchor.block, anchor.offset));
     const onScreen = (mark: Bookmark) => {
       if (mark.chapterId !== chapter.id) return false;
@@ -379,6 +388,23 @@ export function Reader({ bookId }: { bookId: string }) {
       CSS.highlights.set("found", new Highlight(range));
       setTimeout(() => CSS.highlights.delete("found"), 4000);
     });
+  };
+
+  const openHighlight = (key: string, write = false) => {
+    setEditing({ key, write });
+    setBars(false);
+    openSheet("mark");
+  };
+
+  const goToHighlight = (group: Group) => {
+    void highlights.find(group.rows[0]!, (i) => r.loader!.load(i)).then(
+      ({ chapter, target }) => jump(chapter, target),
+      (error) => {
+        console.error(error);
+        // The chapter did not load: opening it shows the usual message and retry.
+        void jump(Math.max(group.chapter, 0), { block: group.rows[0]!.block, offset: 0 });
+      },
+    );
   };
 
   const currentPlace = (): SavedPlace | null => {
@@ -627,6 +653,9 @@ export function Reader({ bookId }: { bookId: string }) {
     if (bars) return setBars(false);
     const box = surfaceRef.current!.getBoundingClientRect();
     const x = (event.clientX - box.left) / box.width;
+    // A highlight opens when tapped. The very edges still turn the page, however much is marked.
+    const marked = !(pages && (x < 0.12 || x > 0.88)) && highlights.hit(event.clientX, event.clientY);
+    if (marked) return openHighlight(marked);
     if (pages && x < 0.28) turn(rtl ? 1 : -1);
     else if (pages && x > 0.72) turn(rtl ? -1 : 1);
     else setBars(true);
@@ -668,6 +697,7 @@ export function Reader({ bookId }: { bookId: string }) {
       onUnmark={(mark) => void db.bookmarks.delete(mark.id!).then(reloadMarks)}
       onShare={() => openSheet("share")}
       onHit={goToHit}
+      highlights={<HighlightList highlights={highlights} book={book} lang={lang} onJump={goToHighlight} onEdit={openHighlight} />}
     />
   );
   const panelHead = (
@@ -841,11 +871,22 @@ export function Reader({ bookId }: { bookId: string }) {
             )}
           </>
         )}
+        {book && status === "ready" && !sheet && !choice && (
+          <SelectionBar
+            highlights={highlights} lang={lang} where={`${view.chapter}:${view.page}`}
+            onShow={() => setBars(false)} onNote={(key) => openHighlight(key, true)}
+          />
+        )}
       </main>
 
       {sheet === "panel" && !pinned && book && (
-        <Sheet class={`panel ${side}`} label={tab === "search" ? t("search") : t(tab)} closeLabel={t("close")} onClose={closeSheet} head={panelHead}>
+        <Sheet class={`panel ${side}`} label={tab === "highlights" ? highlightStrings(lang)("highlights") : t(tab)} closeLabel={t("close")} onClose={closeSheet} head={panelHead}>
           {panel}
+        </Sheet>
+      )}
+      {sheet === "mark" && book && editing.key && (
+        <Sheet class="mark-sheet" label={highlightStrings(lang)("highlight")} closeLabel={t("close")} onClose={closeSheet}>
+          <HighlightSheet key={editing.key} highlights={highlights} book={book} lang={lang} target={editing} onClose={closeSheet} />
         </Sheet>
       )}
       {sheet === "aa" && book && (

@@ -39,7 +39,7 @@ export function Backup() {
       const added = await restoreBackup(await file.text());
       applyTheme(loadSettings().theme);
       applyUiLang(uiLang());
-      setMessage(added.positions || added.bookmarks ? "restored" : "nothingNew");
+      setMessage(Object.values(added).some(Boolean) ? "restored" : "nothingNew");
       setChanged(true);
     } catch (error) {
       console.error(error);

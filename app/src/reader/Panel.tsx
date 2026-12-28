@@ -1,15 +1,16 @@
-/** The one panel with Contents, Bookmarks and Search. */
+/** The one panel with Contents, Bookmarks, Highlights and Search. */
 import type { ComponentChildren } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { translator, UiLang } from "../lib/i18n";
 import { findMatches } from "../lib/normalise";
+import { highlightStrings } from "../lib/strings/highlights";
 import { num, readerStrings } from "../lib/strings/reader";
 import type { Book, Bookmark, Chapter } from "../lib/types";
 import { Logo } from "../ui/Logo";
 import { FlagIcon, PhoneIcon, Ribbon, SearchIcon } from "./icons";
 
-export type Tab = "contents" | "bookmarks" | "search";
-export const TABS: Tab[] = ["contents", "bookmarks", "search"];
+export type Tab = "contents" | "bookmarks" | "highlights" | "search";
+export const TABS: Tab[] = ["contents", "bookmarks", "highlights", "search"];
 export type Hit = { chapter: number; block: number; start: number; end: number; before: string; match: string; after: string };
 
 /** A rough reading speed, in characters a minute. */
@@ -18,10 +19,10 @@ const PACE = { rtl: 800, ltr: 1100 };
 export function PanelTabs(props: { tab: Tab; lang: UiLang; t: ReturnType<typeof translator>; onTab: (tab: Tab) => void }) {
   const { tab, lang, t, onTab } = props;
   return (
-    <div class="tabs" role="tablist">
+    <div class="tabs marks-tabs" role="tablist">
       {TABS.map((name) => (
         <button role="tab" key={name} aria-selected={tab === name} onClick={() => onTab(name)}>
-          {name === "search" ? readerStrings(lang)("search") : t(name)}
+          {name === "search" ? readerStrings(lang)("search") : name === "highlights" ? highlightStrings(lang)("highlights") : t(name)}
         </button>
       ))}
     </div>
@@ -44,12 +45,14 @@ export function PanelBody(props: {
   onUnmark: (mark: Bookmark) => void;
   onShare: () => void;
   onHit: (hit: Hit) => void;
+  highlights: ComponentChildren;
 }): ComponentChildren {
   const { tab, book, lang, t } = props;
   const own = readerStrings(lang);
   const chapterName = (index: number) => `${own("chapter")} ${num(lang, index + 1)}`;
 
   if (tab === "search") return <Search {...props} chapterName={chapterName} />;
+  if (tab === "highlights") return props.highlights;
 
   if (tab === "bookmarks") {
     if (!props.marks.length) {

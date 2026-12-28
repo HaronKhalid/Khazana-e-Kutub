@@ -1,14 +1,15 @@
 /**
- * "Backup download" and "Restore backup": positions, bookmarks and settings as
- * one JSON file. A file is checked completely before anything is written, and
+ * "Backup download" and "Restore backup": positions, bookmarks, highlights,
+ * the place in each chapter and settings as one JSON file. A file is checked completely before anything is written, and
  * restoring only ever adds or moves forward in time.
  */
 import { FONTS, SIZES, THEMES, type Settings } from "./settings";
+import { MAX_NOTE, MAX_PASSAGE } from "../reader/highlights";
 import { allPositions, db, loadPosition, readSetting, savePosition, writeSetting } from "./store";
-import type { Bookmark, Position } from "./types";
+import { HIGHLIGHT_COLOURS, type Bookmark, type Highlight, type Position } from "./types";
 
 export const APP = "khazana-e-kutub";
-export const MAX_BYTES = 5 * 1024 * 1024;
+export const MAX_BYTES = 20 * 1024 * 1024;
 
 export type BackupSettings = { settings?: Partial<Settings>; lang?: "en" | "ur" };
 export type BackupData = {
@@ -17,6 +18,9 @@ export type BackupData = {
   createdAt: number;
   positions: Position[];
   bookmarks: Omit<Bookmark, "id">[];
+  /** Not in files from older versions of the app: read as empty. */
+  highlights: Omit<Highlight, "id">[];
+  chapterPlaces: Position[];
   settings: BackupSettings;
 };
 
@@ -42,12 +46,16 @@ const oneOf = <T>(value: unknown, allowed: readonly T[], what: string): T =>
 
 const TIME = 8.64e15;
 
-function place(value: unknown) {
-  const p = object(value, "entry");
+function ofBook(p: Raw) {
   const bookId = text(p.bookId, 200, "bookId");
   if (!/^(device:)?[a-z0-9-]+$/.test(bookId)) fail("bookId is not valid");
+  return bookId;
+}
+
+function place(value: unknown) {
+  const p = object(value, "entry");
   return {
-    bookId,
+    bookId: ofBook(p),
     chapterId: text(p.chapterId, 500, "chapterId"),
     block: number(p.block, 1e7, "block"),
     offset: number(p.offset, 1e7, "offset"),
@@ -64,6 +72,31 @@ export const toBookmark = (value: unknown): Omit<Bookmark, "id"> => ({
   ...place(value),
   createdAt: number((value as Raw).createdAt, TIME, "createdAt"),
 });
+
+export function toHighlight(value: unknown): Omit<Highlight, "id"> {
+  const h = object(value, "highlight");
+  const start = number(h.start, 1e7, "start");
+  const end = number(h.end, 1e7, "end");
+  if (end <= start) fail("highlight is empty");
+  return {
+    bookId: ofBook(h),
+    chapterId: text(h.chapterId, 500, "chapterId"),
+    block: number(h.block, 1e7, "block"),
+    start,
+    end,
+    text: text(h.text, MAX_PASSAGE, "text"),
+    colour: oneOf(h.colour, HIGHLIGHT_COLOURS, "colour"),
+    note: text(h.note, MAX_NOTE, "note"),
+    fraction: number(h.fraction, 1, "fraction"),
+    textVersion: text(h.textVersion, 200, "textVersion"),
+    createdAt: number(h.createdAt, TIME, "createdAt"),
+    updatedAt: number(h.updatedAt, TIME, "updatedAt"),
+  };
+}
+
+/** A list that older files do not have. */
+const optional = (value: unknown, what: string): unknown[] =>
+  value === undefined ? [] : Array.isArray(value) ? value : fail(`${what} is not a list`);
 
 function type(value: unknown, script: "ur" | "en"): Settings["ur"] {
   const t = object(value, script);
@@ -115,6 +148,8 @@ export function parseBackup(source: string): BackupData {
     createdAt: number(b.createdAt, TIME, "createdAt"),
     positions: (b.positions as unknown[]).map(toPosition),
     bookmarks: (b.bookmarks as unknown[]).map(toBookmark),
+    highlights: optional(b.highlights, "highlights").map(toHighlight),
+    chapterPlaces: optional(b.chapterPlaces, "chapterPlaces").map(toPosition),
     settings: settings(b.settings),
   };
 }
@@ -126,6 +161,11 @@ export type BackupStore = {
   putPosition(position: Position): Promise<void>;
   bookmarks(): Promise<Bookmark[]>;
   addBookmarks(list: Omit<Bookmark, "id">[]): Promise<void>;
+  highlights(): Promise<Highlight[]>;
+  /** Adds those without an id and replaces those with one. */
+  putHighlights(list: Highlight[]): Promise<void>;
+  chapterPlaces(): Promise<Position[]>;
+  putChapterPlaces(list: Position[]): Promise<void>;
   read(key: string): unknown;
   write(key: string, value: unknown): void;
 };
@@ -141,6 +181,14 @@ const browserStore: BackupStore = {
   bookmarks: () => db.bookmarks.toArray(),
   async addBookmarks(list) {
     await db.bookmarks.bulkAdd(list.map((mark) => ({ ...mark })));
+  },
+  highlights: () => db.highlights.toArray(),
+  async putHighlights(list) {
+    await db.highlights.bulkPut(list.map((row) => ({ ...row })));
+  },
+  chapterPlaces: () => db.chapterPlaces.toArray(),
+  async putChapterPlaces(list) {
+    await db.chapterPlaces.bulkPut(list);
   },
   read: readSetting,
   write: writeSetting,
@@ -172,6 +220,8 @@ export async function makeBackup(store: BackupStore = browserStore, now = Date.n
     createdAt: now,
     positions: usable(await store.positions(), toPosition),
     bookmarks: usable(await store.bookmarks(), toBookmark),
+    highlights: usable(await store.highlights(), toHighlight),
+    chapterPlaces: usable(await store.chapterPlaces(), toPosition),
     settings: kept,
   };
 }
@@ -184,12 +234,33 @@ export function newBookmarks(existing: Omit<Bookmark, "id">[], incoming: Omit<Bo
   return incoming.filter((mark) => !seen.has(spot(mark)) && !!seen.add(spot(mark)));
 }
 
+const passage = (h: Omit<Highlight, "id">) => JSON.stringify([h.bookId, h.chapterId, h.block, h.start, h.end]);
+
+/** Highlights to write: the new ones, and those changed later than the copy here. */
+export function newerHighlights(existing: Highlight[], incoming: Omit<Highlight, "id">[]): Highlight[] {
+  const here = new Map(existing.map((h) => [passage(h), h]));
+  const out = new Map<string, Highlight>();
+  for (const row of incoming) {
+    const key = passage(row);
+    const current = out.get(key) ?? here.get(key);
+    if (current && current.updatedAt >= row.updatedAt) continue;
+    const id = here.get(key)?.id;
+    // The one here keeps its place in its group.
+    out.set(key, id === undefined ? { ...row } : { ...row, id, createdAt: current!.createdAt });
+  }
+  return [...out.values()];
+}
+
+const chapterKey = (p: Position) => JSON.stringify([p.bookId, p.chapterId]);
+
 /** Throws BackupError, having changed nothing, if the file is not a good backup. */
 export async function restoreBackup(source: string, store: BackupStore = browserStore) {
   const backup = parseBackup(source);
   // Bookmarks first: if the database fails, nothing else has been touched.
   const marks = newBookmarks(await store.bookmarks(), backup.bookmarks);
   if (marks.length) await store.addBookmarks(marks);
+  const highlights = newerHighlights(await store.highlights(), backup.highlights);
+  if (highlights.length) await store.putHighlights(highlights);
 
   let positions = 0;
   for (const incoming of backup.positions) {
@@ -198,6 +269,16 @@ export async function restoreBackup(source: string, store: BackupStore = browser
     await store.putPosition(incoming);
     positions++;
   }
+
+  // After the positions: saving one also records its chapter's place.
+  const kept = new Map((await store.chapterPlaces()).map((p) => [chapterKey(p), p]));
+  const places = new Map<string, Position>();
+  for (const incoming of backup.chapterPlaces) {
+    const key = chapterKey(incoming);
+    const current = places.get(key) ?? kept.get(key);
+    if (!current || current.updatedAt < incoming.updatedAt) places.set(key, incoming);
+  }
+  if (places.size) await store.putChapterPlaces([...places.values()]);
 
   const { lang, settings: reading } = backup.settings;
   if (reading) {
@@ -210,5 +291,5 @@ export async function restoreBackup(source: string, store: BackupStore = browser
     });
   }
   if (lang) store.write("lang", lang);
-  return { positions, bookmarks: marks.length };
+  return { positions, bookmarks: marks.length, highlights: highlights.length, chapterPlaces: places.size };
 }

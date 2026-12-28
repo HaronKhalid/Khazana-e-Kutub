@@ -18,8 +18,8 @@ export const strings = {
   gotIt: ["Got it", "سمجھ گیا"],
   backupTitle: ["Backup", "بیک اپ"],
   backupAbout: [
-    "Your places, bookmarks and settings, as one file. Your books are not in it, and it is not sent anywhere.",
-    "آپ کے مقام، نشانات اور ترتیبات، ایک فائل میں۔ کتابیں اس میں شامل نہیں، اور یہ کہیں بھیجی نہیں جاتی۔",
+    "Your places, bookmarks, highlights, notes and settings, as one file. Your books are not in it, and it is not sent anywhere.",
+    "آپ کے مقام، نشانات، ہائی لائٹ، نوٹ اور ترتیبات، ایک فائل میں۔ کتابیں اس میں شامل نہیں، اور یہ کہیں بھیجی نہیں جاتی۔",
   ],
   download: ["Backup download", "بیک اپ ڈاؤن لوڈ کریں"],
   restore: ["Restore backup", "بیک اپ بحال کریں"],
