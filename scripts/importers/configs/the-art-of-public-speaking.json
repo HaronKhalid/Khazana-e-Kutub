@@ -1,0 +1,252 @@
+{
+  "ebook": 16317,
+  "body_start": "^CHAPTER I$",
+  "body_end": "^APPENDICES$",
+  "remove": [
+    "(?ms)^ *FOOTNOTES:.*?(?=^ *CHAPTER [IVXL]+ *$|^APPENDICES)",
+    "\\[\\d+\\]",
+    "(?<![\\[\\w])=(?=\\S)|(?<=[^\\s\\[])=(?![\\w\\]])"
+  ],
+  "chapters": [
+    {
+      "at": [
+        "CHAPTER I",
+        "ACQUIRING CONFIDENCE BEFORE AN AUDIENCE"
+      ],
+      "title": "Acquiring Confidence Before an Audience"
+    },
+    {
+      "at": [
+        "CHAPTER II",
+        "THE SIN OF MONOTONY"
+      ],
+      "title": "The Sin of Monotony"
+    },
+    {
+      "at": [
+        "CHAPTER III",
+        "EFFICIENCY THROUGH EMPHASIS AND SUBORDINATION"
+      ],
+      "title": "Efficiency Through Emphasis and Subordination"
+    },
+    {
+      "at": [
+        "CHAPTER IV",
+        "EFFICIENCY THROUGH CHANGE OF PITCH"
+      ],
+      "title": "Efficiency Through Change of Pitch"
+    },
+    {
+      "at": [
+        "CHAPTER V",
+        "EFFICIENCY THROUGH CHANGE OF PACE"
+      ],
+      "title": "Efficiency Through Change of Pace"
+    },
+    {
+      "at": [
+        "CHAPTER VI",
+        "PAUSE AND POWER"
+      ],
+      "title": "Pause and Power"
+    },
+    {
+      "at": [
+        "CHAPTER VII",
+        "EFFICIENCY THROUGH INFLECTION"
+      ],
+      "title": "Efficiency Through Inflection"
+    },
+    {
+      "at": [
+        "CHAPTER VIII",
+        "CONCENTRATION IN DELIVERY"
+      ],
+      "title": "Concentration in Delivery"
+    },
+    {
+      "at": [
+        "CHAPTER IX",
+        "FORCE"
+      ],
+      "title": "Force"
+    },
+    {
+      "at": [
+        "CHAPTER X",
+        "FEELING AND ENTHUSIASM"
+      ],
+      "title": "Feeling and Enthusiasm"
+    },
+    {
+      "at": [
+        "CHAPTER XI",
+        "FLUENCY THROUGH PREPARATION"
+      ],
+      "title": "Fluency Through Preparation"
+    },
+    {
+      "at": [
+        "CHAPTER XII",
+        "THE VOICE"
+      ],
+      "title": "The Voice"
+    },
+    {
+      "at": [
+        "CHAPTER XIII",
+        "VOICE CHARM"
+      ],
+      "title": "Voice Charm"
+    },
+    {
+      "at": [
+        "CHAPTER XIV",
+        "DISTINCTNESS AND PRECISION OF UTTERANCE"
+      ],
+      "title": "Distinctness and Precision of Utterance"
+    },
+    {
+      "at": [
+        "CHAPTER XV",
+        "THE TRUTH ABOUT GESTURE"
+      ],
+      "title": "The Truth About Gesture"
+    },
+    {
+      "at": [
+        "CHAPTER XVI",
+        "METHODS OF DELIVERY"
+      ],
+      "title": "Methods of Delivery"
+    },
+    {
+      "at": [
+        "CHAPTER XVII",
+        "THOUGHT AND RESERVE POWER"
+      ],
+      "title": "Thought and Reserve Power"
+    },
+    {
+      "at": [
+        "CHAPTER XVIII",
+        "SUBJECT AND PREPARATION"
+      ],
+      "title": "Subject and Preparation"
+    },
+    {
+      "at": [
+        "CHAPTER XIX",
+        "INFLUENCING BY EXPOSITION"
+      ],
+      "title": "Influencing by Exposition"
+    },
+    {
+      "at": [
+        "CHAPTER XX",
+        "INFLUENCING BY DESCRIPTION"
+      ],
+      "title": "Influencing by Description"
+    },
+    {
+      "at": [
+        "CHAPTER XXI",
+        "INFLUENCING BY NARRATION"
+      ],
+      "title": "Influencing by Narration"
+    },
+    {
+      "at": [
+        "CHAPTER XXII",
+        "INFLUENCING BY SUGGESTION"
+      ],
+      "title": "Influencing by Suggestion"
+    },
+    {
+      "at": [
+        "CHAPTER XXIII",
+        "INFLUENCING BY ARGUMENT"
+      ],
+      "title": "Influencing by Argument"
+    },
+    {
+      "at": [
+        "CHAPTER XXIV",
+        "INFLUENCING BY PERSUASION"
+      ],
+      "title": "Influencing by Persuasion"
+    },
+    {
+      "at": [
+        "CHAPTER XXV",
+        "INFLUENCING THE CROWD"
+      ],
+      "title": "Influencing the Crowd"
+    },
+    {
+      "at": [
+        "CHAPTER XXVI",
+        "RIDING THE WINGED HORSE"
+      ],
+      "title": "Riding the Winged Horse"
+    },
+    {
+      "at": [
+        "CHAPTER XXVII",
+        "GROWING A VOCABULARY"
+      ],
+      "title": "Growing a Vocabulary"
+    },
+    {
+      "at": [
+        "CHAPTER XXVIII",
+        "MEMORY TRAINING"
+      ],
+      "title": "Memory Training"
+    },
+    {
+      "at": [
+        "CHAPTER XXIX",
+        "RIGHT THINKING AND PERSONALITY"
+      ],
+      "title": "Right Thinking and Personality"
+    },
+    {
+      "at": [
+        "CHAPTER XXX",
+        "AFTER-DINNER AND OTHER OCCASIONAL SPEAKING"
+      ],
+      "title": "After-dinner and Other Occasional Speaking"
+    },
+    {
+      "at": [
+        "CHAPTER XXXI",
+        "MAKING CONVERSATION EFFECTIVE"
+      ],
+      "title": "Making Conversation Effective"
+    }
+  ],
+  "meta": {
+    "id": "the-art-of-public-speaking",
+    "title": "The Art of Public Speaking",
+    "title_roman": "The Art of Public Speaking",
+    "aliases": [],
+    "author": "Dale Carnegie and J. Berg Esenwein",
+    "author_roman": "Dale Carnegie and J. Berg Esenwein",
+    "author_died": 1955,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1915,
+    "lang": "en",
+    "categories": [
+      "self-help"
+    ],
+    "description": "A 1915 course on speaking with confidence, by J. Berg Esenwein and Dale Carnegie.",
+    "source_url": "https://www.gutenberg.org/ebooks/16317",
+    "source_edition": "The Home Correspondence School, 1915, without its appendices and index",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  }
+}

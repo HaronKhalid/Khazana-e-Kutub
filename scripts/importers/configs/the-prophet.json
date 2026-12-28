@@ -1,0 +1,142 @@
+{
+  "ebook": 58585,
+  "body_start": "^Almustafa, the chosen",
+  "chapters": [
+    {
+      "from": "Almustafa, the chosen and the",
+      "title": "The Coming of the Ship"
+    },
+    {
+      "from": "Then said Almitra, Speak to us of",
+      "title": "On Love"
+    },
+    {
+      "from": "Then Almitra spoke again and said,",
+      "title": "On Marriage"
+    },
+    {
+      "from": "And a woman who held a babe",
+      "title": "On Children"
+    },
+    {
+      "from": "Then said a rich man, Speak to us of",
+      "title": "On Giving"
+    },
+    {
+      "from": "Then an old man, a keeper of an",
+      "title": "On Eating and Drinking"
+    },
+    {
+      "from": "Then a ploughman said, Speak",
+      "title": "On Work"
+    },
+    {
+      "from": "Then a woman said, Speak to us of",
+      "title": "On Joy and Sorrow"
+    },
+    {
+      "from": "Then a mason came forth and said,",
+      "title": "On Houses"
+    },
+    {
+      "from": "And the weaver said, Speak to us of",
+      "title": "On Clothes"
+    },
+    {
+      "from": "And a merchant said, Speak to us of",
+      "title": "On Buying and Selling"
+    },
+    {
+      "from": "Then one of the judges of the city",
+      "title": "On Crime and Punishment"
+    },
+    {
+      "from": "Then a lawyer said, But what of our",
+      "title": "On Laws"
+    },
+    {
+      "from": "And an orator said, Speak to us of",
+      "title": "On Freedom"
+    },
+    {
+      "from": "And the priestess spoke again",
+      "title": "On Reason and Passion"
+    },
+    {
+      "from": "And a woman spoke, saying, Tell us",
+      "title": "On Pain"
+    },
+    {
+      "from": "And a man said, Speak to us of",
+      "title": "On Self-Knowledge"
+    },
+    {
+      "from": "Then said a teacher, Speak to us of",
+      "title": "On Teaching"
+    },
+    {
+      "from": "And a youth said, Speak to us of",
+      "title": "On Friendship"
+    },
+    {
+      "from": "And then a scholar said, Speak of _Talking_.",
+      "title": "On Talking"
+    },
+    {
+      "from": "And an astronomer said, Master, what of _Time_?",
+      "title": "On Time"
+    },
+    {
+      "from": "And one of the elders of the city",
+      "title": "On Good and Evil"
+    },
+    {
+      "from": "Then a priestess said, Speak to us",
+      "title": "On Prayer"
+    },
+    {
+      "from": "Then a hermit, who visited the city",
+      "title": "On Pleasure"
+    },
+    {
+      "from": "And a poet said, Speak to us of",
+      "title": "On Beauty"
+    },
+    {
+      "from": "And an old priest said, Speak to us",
+      "title": "On Religion"
+    },
+    {
+      "from": "Then Almitra spoke, saying, We would ask now of _Death_.",
+      "title": "On Death"
+    },
+    {
+      "from": "And now it was evening.",
+      "title": "The Farewell"
+    }
+  ],
+  "meta": {
+    "id": "the-prophet",
+    "title": "The Prophet",
+    "title_roman": "The Prophet",
+    "aliases": [],
+    "author": "Kahlil Gibran",
+    "author_roman": "Kahlil Gibran",
+    "author_died": 1931,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1923,
+    "lang": "en",
+    "categories": [
+      "poetry",
+      "classic"
+    ],
+    "description": "A departing prophet answers the people's questions about love, work, children and the rest of life.",
+    "source_url": "https://www.gutenberg.org/ebooks/58585",
+    "source_edition": "Alfred A. Knopf, New York, 1923; section titles from its contents page",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  }
+}

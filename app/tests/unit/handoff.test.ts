@@ -8,8 +8,8 @@ const place = { chapterId: "03", block: 4, offset: 12, snippet: text.slice(12, 5
 
 describe("continue on phone links", () => {
   it("carries the place in the fragment and only the book id in the query", () => {
-    const url = new URL(handoffUrl("https://example.test/app/read/", "urdu-namoona", place));
-    expect(url.search).toBe("?b=urdu-namoona");
+    const url = new URL(handoffUrl("https://example.test/app/read/", "bazm-e-aakhir", place));
+    expect(url.search).toBe("?b=bazm-e-aakhir");
     expect(decodePlace(url.hash)).toEqual({ ...place, snippet: place.snippet.slice(0, 24) });
   });
 

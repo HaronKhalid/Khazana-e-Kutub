@@ -21,7 +21,6 @@ const strings = {
   removeBookOnly: ["Delete book, keep bookmarks", "کتاب حذف کریں، نشانات رکھیں"],
   removeAll: ["Delete book, bookmarks and position", "کتاب، نشانات اور مقام حذف کریں"],
   cancel: ["Cancel", "منسوخ"],
-  sample: ["Sample text", "نمونہ متن"],
   interfaceLanguage: ["اردو", "English"],
   contents: ["Contents", "فہرست"],
   bookmarks: ["Bookmarks", "نشانات"],

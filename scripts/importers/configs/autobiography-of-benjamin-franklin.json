@@ -1,0 +1,177 @@
+{
+  "ebook": 20203,
+  "body_start": "^I$",
+  "body_end": "^APPENDIX$",
+  "remove": [
+    "\\[\\d+\\]",
+    "\\[Transcriber's note:[^\\]]*\\]",
+    "(?m)^ *[+|].*$"
+  ],
+  "chapters": [
+    {
+      "at": [
+        "I",
+        "ANCESTRY AND EARLY YOUTH IN",
+        "BOSTON"
+      ],
+      "title": "Ancestry and Early Youth in Boston"
+    },
+    {
+      "at": [
+        "II",
+        "BEGINNING LIFE AS A PRINTER"
+      ],
+      "title": "Beginning Life As a Printer"
+    },
+    {
+      "at": [
+        "III",
+        "ARRIVAL IN PHILADELPHIA"
+      ],
+      "title": "Arrival in Philadelphia"
+    },
+    {
+      "at": [
+        "IV",
+        "FIRST VISIT TO BOSTON"
+      ],
+      "title": "First Visit to Boston"
+    },
+    {
+      "at": [
+        "V",
+        "EARLY FRIENDS IN PHILADELPHIA"
+      ],
+      "title": "Early Friends in Philadelphia"
+    },
+    {
+      "at": [
+        "VI",
+        "FIRST VISIT TO LONDON"
+      ],
+      "title": "First Visit to London"
+    },
+    {
+      "at": [
+        "VII",
+        "BEGINNING BUSINESS IN",
+        "PHILADELPHIA"
+      ],
+      "title": "Beginning Business in Philadelphia"
+    },
+    {
+      "at": [
+        "VIII",
+        "BUSINESS SUCCESS AND FIRST",
+        "PUBLIC SERVICE"
+      ],
+      "title": "Business Success and First Public Service"
+    },
+    {
+      "at": [
+        "IX",
+        "PLAN FOR ATTAINING MORAL",
+        "PERFECTION"
+      ],
+      "title": "Plan for Attaining Moral Perfection"
+    },
+    {
+      "at": [
+        "X",
+        "POOR RICHARD'S ALMANAC AND",
+        "OTHER ACTIVITIES"
+      ],
+      "title": "Poor Richard's Almanac and Other Activities"
+    },
+    {
+      "at": [
+        "XI",
+        "INTEREST IN PUBLIC AFFAIRS"
+      ],
+      "title": "Interest in Public Affairs"
+    },
+    {
+      "at": [
+        "XII",
+        "DEFENSE OF THE PROVINCE"
+      ],
+      "title": "Defense of the Province"
+    },
+    {
+      "at": [
+        "XIII",
+        "PUBLIC SERVICES AND DUTIES"
+      ],
+      "title": "Public Services and Duties"
+    },
+    {
+      "at": [
+        "XIV",
+        "ALBANY PLAN OF UNION"
+      ],
+      "title": "Albany Plan of Union"
+    },
+    {
+      "at": [
+        "XV",
+        "QUARRELS WITH THE PROPRIETARY",
+        "GOVERNORS"
+      ],
+      "title": "Quarrels with the Proprietary Governors"
+    },
+    {
+      "at": [
+        "XVI",
+        "BRADDOCK'S EXPEDITION"
+      ],
+      "title": "Braddock's Expedition"
+    },
+    {
+      "at": [
+        "XVII",
+        "FRANKLIN'S DEFENSE OF THE",
+        "FRONTIER"
+      ],
+      "title": "Franklin's Defense of the Frontier"
+    },
+    {
+      "at": [
+        "XVIII",
+        "SCIENTIFIC EXPERIMENTS"
+      ],
+      "title": "Scientific Experiments"
+    },
+    {
+      "at": [
+        "XIX",
+        "AGENT OF PENNSYLVANIA IN",
+        "LONDON"
+      ],
+      "title": "Agent of Pennsylvania in London"
+    }
+  ],
+  "meta": {
+    "id": "autobiography-of-benjamin-franklin",
+    "title": "The Autobiography of Benjamin Franklin",
+    "title_roman": "The Autobiography of Benjamin Franklin",
+    "aliases": [],
+    "author": "Benjamin Franklin",
+    "author_roman": "Benjamin Franklin",
+    "author_died": 1790,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1793,
+    "lang": "en",
+    "categories": [
+      "biography",
+      "classic"
+    ],
+    "description": "Franklin's own account of his life as a printer, writer and citizen.",
+    "source_url": "https://www.gutenberg.org/ebooks/20203",
+    "source_edition": "Henry Holt, 1916, edited by F. W. Pine; the text of the autobiography only",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  }
+}

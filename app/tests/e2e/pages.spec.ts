@@ -1,5 +1,14 @@
 import { expect, test, type Page } from "@playwright/test";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { openBook, openChapter } from "./helpers";
+
+/** Every book in the library, so adding one does not break these tests. */
+const BOOKS = readdirSync("../books").flatMap((author) =>
+  readdirSync(`../books/${author}`)
+    .map((book) => `../books/${author}/${book}/book.json`)
+    .filter((file) => existsSync(file))
+    .map((file) => JSON.parse(readFileSync(file, "utf8")) as { lang: string; author: string }),
+);
 
 const EN = "as-a-man-thinketh";
 const wide = (page: Page) => page.viewportSize()!.width >= 900;
@@ -16,7 +25,8 @@ test("home: shelves, search, theme and language, with nothing sideways", async (
   await page.goto("./");
   await expect(page.locator(".continue")).toHaveCount(0);
   await expect(page.locator(".marked")).toHaveCount(0);
-  await expect(page.locator(".shelf-section h2")).toHaveText(["Improve yourself", "Samples"]);
+  const shelves = page.locator(".shelf-section h2");
+  await expect(shelves.filter({ hasText: "Improve yourself" })).toHaveCount(1);
   await expect(page.locator(".cover[data-spine='left']").first()).toBeVisible();
   expect(await noSidewaysScroll(page)).toBe(true);
 
@@ -28,7 +38,7 @@ test("home: shelves, search, theme and language, with nothing sideways", async (
   }
   await page.getByRole("button", { name: "اردو" }).click();
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.locator(".shelf-section h2").first()).toHaveText("خود کو بہتر بنائیں");
+  await expect(shelves.filter({ hasText: "خود کو بہتر بنائیں" })).toHaveCount(1);
   expect(await noSidewaysScroll(page)).toBe(true);
   await page.getByRole("button", { name: "English" }).click();
 
@@ -59,33 +69,34 @@ test("library: filters, typos, Urdu letter forms and no results", async ({ page 
   // The built page is redrawn once its script runs: start typing after that.
   await page.waitForLoadState("networkidle");
   const tiles = page.locator(".grid .tile");
-  await expect(tiles).toHaveCount(2);
+  const first = tiles.first();
+  await expect(tiles).toHaveCount(BOOKS.length);
   // Arabic heh typed for the Urdu one, and one vowel where the title has two.
-  for (const query of ["نمونه", "namona"]) {
+  for (const query of ["بزم اخر", "bazm e akhir"]) {
     await search(page).fill(query);
-    await expect(tiles).toHaveCount(1);
-    await expect(tiles).toContainText("نمونہ متن");
+    await expect(first).toContainText("بزم آخر");
   }
   await search(page).fill("thinkith");
-  await expect(tiles).toContainText("As a Man Thinketh");
+  await expect(first).toContainText("As a Man Thinketh");
 
-  await search(page).fill("xyz");
+  await search(page).fill("xyzzyq");
   await expect(tiles).toHaveCount(0);
   await expect(page.getByText("No book found")).toBeVisible();
   await expect(page.getByRole("link", { name: "Suggest a book" })).toHaveAttribute("href", /contribute\/$/);
   await page.getByRole("button", { name: "Clear search" }).click();
-  await expect(tiles).toHaveCount(2);
+  await expect(tiles).toHaveCount(BOOKS.length);
 
   await page.getByRole("button", { name: "Urdu", exact: true }).click();
-  await expect(tiles).toHaveCount(1);
+  await expect(tiles).toHaveCount(BOOKS.filter((b) => b.lang === "ur").length);
   await page.getByRole("button", { name: "All", exact: true }).click();
-  await page.getByLabel("Category", { exact: true }).selectOption("classic");
-  await expect(tiles).toContainText("As a Man Thinketh");
+  await page.getByLabel("Category", { exact: true }).selectOption("self-help");
+  await expect(tiles.filter({ hasText: "As a Man Thinketh" })).toHaveCount(1);
+  const chosen = await tiles.count();
   await page.reload();
-  await expect(tiles).toHaveCount(1);
+  await expect(tiles).toHaveCount(chosen);
   await page.getByLabel("Category", { exact: true }).selectOption("");
   await page.getByLabel("Author", { exact: true }).selectOption("James Allen");
-  await expect(tiles).toHaveCount(1);
+  await expect(tiles).toHaveCount(BOOKS.filter((b) => b.author === "James Allen").length);
   expect(await noSidewaysScroll(page)).toBe(true);
 });
 
@@ -182,8 +193,8 @@ test("words typed before the page's script arrives are not thrown away", async (
   });
   await page.goto("library/", { waitUntil: "commit" });
   const box = page.getByRole("searchbox");
-  await box.fill("namona");
+  await box.fill("bazm");
   release();
   await expect(page.locator(".grid .tile")).toHaveCount(1);
-  await expect(box).toHaveValue("namona");
+  await expect(box).toHaveValue("bazm");
 });

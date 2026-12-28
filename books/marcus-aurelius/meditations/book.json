@@ -1,0 +1,24 @@
+{
+  "id": "meditations",
+  "title": "Meditations",
+  "title_roman": "Meditations",
+  "aliases": [],
+  "author": "Marcus Aurelius",
+  "author_roman": "Marcus Aurelius",
+  "author_died": 180,
+  "translator": "George Long",
+  "translator_died": 1879,
+  "first_published": 1862,
+  "lang": "en",
+  "categories": [
+    "philosophy",
+    "classic"
+  ],
+  "description": "The private notes of the Roman emperor Marcus Aurelius on how to live, in George Long's translation.",
+  "source_url": "https://www.gutenberg.org/ebooks/15877",
+  "source_edition": "Project Gutenberg eBook 15877",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

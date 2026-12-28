@@ -111,6 +111,8 @@ def to_blocks(wikitext, config=None, unknown=None):
         else:
             # Leading list, indent and table marks are wiki layout, not text.
             line = escape_line(emphasis(re.sub(r"^(?:[*#:;]+|----+)\s*", "", line)))
+            # Cells of a table that was typed without its opening mark.
+            line = re.sub(r"\s*\|+\s*", " · ", line).strip(" ·")
             if not line:
                 continue
             if in_poem:

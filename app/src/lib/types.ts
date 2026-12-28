@@ -11,7 +11,6 @@ export type Book = {
   author: string;
   chapters: ChapterMeta[];
   textVersion: string;
-  sample?: boolean;
   source?: { url: string; edition: string; rights: string; proofread: boolean };
   /** Library books only, from book.json. */
   titleRoman?: string;

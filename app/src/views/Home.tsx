@@ -17,8 +17,7 @@ export function shelves(books: Book[]) {
     const category = book.categories?.[0] ?? "other";
     found.set(category, [...(found.get(category) ?? []), book]);
   }
-  // Sample text goes last.
-  return [...found].sort(([a], [b]) => Number(a === "sample") - Number(b === "sample") || a.localeCompare(b));
+  return [...found].sort(([a], [b]) => a.localeCompare(b));
 }
 
 function Body({ books }: { books: Book[] }) {

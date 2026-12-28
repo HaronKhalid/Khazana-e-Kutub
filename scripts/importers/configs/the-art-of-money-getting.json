@@ -1,0 +1,161 @@
+{
+  "ebook": 8581,
+  "body_start": "^\\s*THE\\ ART\\ OF\\ MONEY\\ GETTING\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "THE ART OF MONEY GETTING"
+      ],
+      "title": "The Art of Money Getting"
+    },
+    {
+      "at": [
+        "DON'T MISTAKE YOUR VOCATION"
+      ],
+      "title": "Don't Mistake Your Vocation"
+    },
+    {
+      "at": [
+        "SELECT THE RIGHT LOCATION"
+      ],
+      "title": "Select the Right Location"
+    },
+    {
+      "at": [
+        "AVOID DEBT"
+      ],
+      "title": "Avoid Debt"
+    },
+    {
+      "at": [
+        "PERSEVERE"
+      ],
+      "title": "Persevere"
+    },
+    {
+      "at": [
+        "WHATEVER YOU DO, DO IT WITH ALL YOUR MIGHT"
+      ],
+      "title": "Whatever You Do, Do It with All Your Might"
+    },
+    {
+      "at": [
+        "DEPEND UPON YOUR OWN PERSONAL EXERTIONS."
+      ],
+      "title": "Depend Upon Your Own Personal Exertions"
+    },
+    {
+      "at": [
+        "USE THE BEST TOOLS"
+      ],
+      "title": "Use the Best Tools"
+    },
+    {
+      "at": [
+        "DON'T GET ABOVE YOUR BUSINESS"
+      ],
+      "title": "Don't Get Above Your Business"
+    },
+    {
+      "at": [
+        "LEARN SOMETHING USEFUL"
+      ],
+      "title": "Learn Something Useful"
+    },
+    {
+      "at": [
+        "LET HOPE PREDOMINATE, BUT BE NOT TOO VISIONARY"
+      ],
+      "title": "Let Hope Predominate, But Be Not Too Visionary"
+    },
+    {
+      "at": [
+        "DO NOT SCATTER YOUR POWERS"
+      ],
+      "title": "Do Not Scatter Your Powers"
+    },
+    {
+      "at": [
+        "BE SYSTEMATIC"
+      ],
+      "title": "Be Systematic"
+    },
+    {
+      "at": [
+        "READ THE NEWSPAPERS"
+      ],
+      "title": "Read the Newspapers"
+    },
+    {
+      "at": [
+        "BEWARE OF \"OUTSIDE OPERATIONS\""
+      ],
+      "title": "Beware of \"outside Operations\""
+    },
+    {
+      "at": [
+        "DON'T INDORSE WITHOUT SECURITY"
+      ],
+      "title": "Don't Indorse Without Security"
+    },
+    {
+      "at": [
+        "ADVERTISE YOUR BUSINESS"
+      ],
+      "title": "Advertise Your Business"
+    },
+    {
+      "at": [
+        "\"DON'T READ THE OTHER SIDE\""
+      ],
+      "title": "\"don't Read the Other Side\""
+    },
+    {
+      "at": [
+        "BE POLITE AND KIND TO YOUR CUSTOMERS"
+      ],
+      "title": "Be Polite and Kind to Your Customers"
+    },
+    {
+      "at": [
+        "BE CHARITABLE"
+      ],
+      "title": "Be Charitable"
+    },
+    {
+      "at": [
+        "DON'T BLAB"
+      ],
+      "title": "Don't Blab"
+    },
+    {
+      "at": [
+        "PRESERVE YOUR INTEGRITY"
+      ],
+      "title": "Preserve Your Integrity"
+    }
+  ],
+  "meta": {
+    "id": "the-art-of-money-getting",
+    "title": "The Art of Money Getting",
+    "title_roman": "The Art of Money Getting",
+    "aliases": [],
+    "author": "P. T. Barnum",
+    "author_roman": "P. T. Barnum",
+    "author_died": 1891,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1880,
+    "lang": "en",
+    "categories": [
+      "self-help"
+    ],
+    "description": "The showman P. T. Barnum's rules for earning money and keeping it.",
+    "source_url": "https://www.gutenberg.org/ebooks/8581",
+    "source_edition": "Project Gutenberg transcription",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "ebook": 34258,
+  "body_start": "^\\s*When going down the Tigris",
+  "chapters": [
+    {
+      "from": "When going down the Tigris and Euphrates rivers many years ago with a",
+      "title": "Acres of Diamonds"
+    }
+  ],
+  "meta": {
+    "id": "acres-of-diamonds",
+    "title": "Acres of Diamonds",
+    "title_roman": "Acres of Diamonds",
+    "aliases": [],
+    "author": "Russell H. Conwell",
+    "author_roman": "Russell H. Conwell",
+    "author_died": 1925,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1915,
+    "lang": "en",
+    "categories": [
+      "self-help"
+    ],
+    "description": "A famous lecture on finding opportunity where you already are.",
+    "source_url": "https://www.gutenberg.org/ebooks/34258",
+    "source_edition": "Harper & Brothers, 1915",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  }
+}

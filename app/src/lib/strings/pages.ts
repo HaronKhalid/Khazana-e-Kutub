@@ -18,7 +18,6 @@ const strings = {
   fromBookmarks: ["From your bookmarks", "آپ کی نشانی سے"],
   chapter: ["Chapter {n}", "باب {n}"],
   seeAll: ["See all", "سب دیکھیں"],
-  sample: ["Sample text", "نمونہ متن"],
   all: ["All", "تمام"],
   language: ["Language", "زبان"],
   urdu: ["Urdu", "اردو"],
@@ -115,6 +114,12 @@ export const percent = (lang: UiLang, fraction: number) =>
 
 const categories: Record<string, [string, string]> = {
   novel: ["Novels", "ناول"],
+  dastan: ["Dastans", "داستانیں"],
+  stories: ["Stories", "کہانیاں"],
+  "literary-history": ["Literary history", "ادبی تاریخ"],
+  memoir: ["Memoirs", "آپ بیتی"],
+  travel: ["Travel", "سفرنامے"],
+  philosophy: ["Philosophy", "فلسفہ"],
   tales: ["Tales", "داستانیں"],
   poetry: ["Poetry", "شاعری"],
   prose: ["Prose", "نثر"],
@@ -122,7 +127,6 @@ const categories: Record<string, [string, string]> = {
   classic: ["Classics", "کلاسیک"],
   biography: ["Lives", "سوانح"],
   history: ["History", "تاریخ"],
-  sample: ["Samples", "نمونے"],
   other: ["More books", "مزید کتابیں"],
 };
 export const categoryName = (lang: UiLang, id: string) => categories[id]?.[lang === "ur" ? 1 : 0] ?? id;

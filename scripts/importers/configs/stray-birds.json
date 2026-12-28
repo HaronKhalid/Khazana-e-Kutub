@@ -1,0 +1,34 @@
+{
+  "ebook": 6524,
+  "body_start": "^\\s*1\\s*$",
+  "chapters": [
+    {
+      "from": "1",
+      "title": "Stray Birds"
+    }
+  ],
+  "meta": {
+    "id": "stray-birds",
+    "title": "Stray Birds",
+    "title_roman": "Stray Birds",
+    "aliases": [],
+    "author": "Rabindranath Tagore",
+    "author_roman": "Rabindranath Tagore",
+    "author_died": 1941,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1916,
+    "lang": "en",
+    "categories": [
+      "poetry",
+      "classic"
+    ],
+    "description": "Short sayings and poems by Tagore, in his own English.",
+    "source_url": "https://www.gutenberg.org/ebooks/6524",
+    "source_edition": "The Macmillan Company, New York, 1916",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  }
+}

@@ -2,7 +2,7 @@
   "ebook": 935,
   "body_start": "^CHAPTER I\\.$",
   "remove": [
-    "\\{\\d+\\}"
+    "[ \\t]*\\{\\d+[a-z]?\\}"
   ],
   "chapters": [
     {
@@ -119,7 +119,7 @@
       "self-help",
       "classic"
     ],
-    "description": "",
+    "description": "Samuel Smiles on character and perseverance, told through the lives of inventors, artists and workers.",
     "source_url": "https://www.gutenberg.org/ebooks/935",
     "source_edition": "Project Gutenberg eBook 935",
     "rights": "public-domain",

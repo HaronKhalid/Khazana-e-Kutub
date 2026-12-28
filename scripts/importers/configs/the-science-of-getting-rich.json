@@ -1,0 +1,132 @@
+{
+  "ebook": 59844,
+  "body_start": "^\\s*CHAPTER\\ I\\.\\ THE\\ RIGHT\\ TO\\ BE\\ RICH\\.\\s*$",
+  "body_end": "^\\s*FURTHER\\ AIDS\\ TOWARD\\ GETTING\\ RICH\\ RIGHT\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "CHAPTER I. THE RIGHT TO BE RICH."
+      ],
+      "title": "The Right to Be Rich"
+    },
+    {
+      "at": [
+        "CHAPTER II. THERE IS A SCIENCE OF GETTING RICH."
+      ],
+      "title": "There Is a Science of Getting Rich"
+    },
+    {
+      "at": [
+        "CHAPTER III. IS OPPORTUNITY MONOPOLIZED?"
+      ],
+      "title": "Is Opportunity Monopolized?"
+    },
+    {
+      "at": [
+        "CHAPTER IV. THE FIRST PRINCIPLE IN THE SCIENCE OF GETTING RICH."
+      ],
+      "title": "The First Principle in the Science of Getting Rich"
+    },
+    {
+      "at": [
+        "CHAPTER V. INCREASING LIFE."
+      ],
+      "title": "Increasing Life"
+    },
+    {
+      "at": [
+        "CHAPTER VI. HOW RICHES COME TO YOU."
+      ],
+      "title": "How Riches Come to You"
+    },
+    {
+      "at": [
+        "CHAPTER VII. GRATITUDE."
+      ],
+      "title": "Gratitude"
+    },
+    {
+      "at": [
+        "CHAPTER VIII. THINKING IN THE CERTAIN WAY."
+      ],
+      "title": "Thinking in the Certain Way"
+    },
+    {
+      "at": [
+        "CHAPTER IX. HOW TO USE THE WILL."
+      ],
+      "title": "How to Use the Will"
+    },
+    {
+      "at": [
+        "CHAPTER X. FURTHER USE OF THE WILL."
+      ],
+      "title": "Further Use of the Will"
+    },
+    {
+      "at": [
+        "CHAPTER XI. ACTING IN THE CERTAIN WAY."
+      ],
+      "title": "Acting in the Certain Way"
+    },
+    {
+      "at": [
+        "CHAPTER XII. EFFICIENT ACTION."
+      ],
+      "title": "Efficient Action"
+    },
+    {
+      "at": [
+        "CHAPTER XIII. GETTING INTO THE RIGHT BUSINESS."
+      ],
+      "title": "Getting Into the Right Business"
+    },
+    {
+      "at": [
+        "CHAPTER XIV. THE IMPRESSION OF INCREASE."
+      ],
+      "title": "The Impression of Increase"
+    },
+    {
+      "at": [
+        "CHAPTER XV. THE ADVANCING MAN."
+      ],
+      "title": "The Advancing Man"
+    },
+    {
+      "at": [
+        "CHAPTER XVI. SOME CAUTIONS, AND CONCLUDING OBSERVATIONS."
+      ],
+      "title": "Some Cautions, and Concluding Observations"
+    },
+    {
+      "at": [
+        "CHAPTER XVII. SUMMARY OF THE SCIENCE OF GETTING RICH."
+      ],
+      "title": "Summary of the Science of Getting Rich"
+    }
+  ],
+  "meta": {
+    "id": "the-science-of-getting-rich",
+    "title": "The Science of Getting Rich",
+    "title_roman": "The Science of Getting Rich",
+    "aliases": [],
+    "author": "W. D. Wattles",
+    "author_roman": "W. D. Wattles",
+    "author_died": 1911,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1910,
+    "lang": "en",
+    "categories": [
+      "self-help"
+    ],
+    "description": "A short, plain book on the habits of thought and work its author held to lead to wealth.",
+    "source_url": "https://www.gutenberg.org/ebooks/59844",
+    "source_edition": "Elizabeth Towne, 1910",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  }
+}

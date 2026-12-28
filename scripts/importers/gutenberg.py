@@ -9,6 +9,8 @@ Config keys (besides "meta", the book.json fields):
   remove      regexes removed from the whole text (for footnote markers)
   chapters    in order: {"at": [heading line, ...], "title": chapter title}
               The listed heading lines are matched whole and left out of the text.
+              Where the file has no headings, {"from": first line, "title": ...}
+              starts a chapter at that line and keeps it.
               A title of null drops that section (a contents list, an index).
 
 The Project Gutenberg header, licence and name are removed, which its terms
@@ -69,10 +71,19 @@ def split(text, config):
     lines = body_of(text)
     joined = "\n".join(lines)
     # Illustration and note markers from the transcription, possibly nested once.
+    # A picture can have a chapter heading inside its brackets: the heading is kept.
+    joined = re.sub(r"\[_?Copyright[^\[\]]*\]", "", joined)
+    headings = lambda found: "\n".join(
+        line for line in found.group(0).split("\n") if re.match(r"\s*chapter [ivxlc]+", line, re.I))
     for _ in range(2):
-        joined = re.sub(r"\[(?:Illustration|Picture)(?::[^\[\]]*)?\]", "", joined)
+        joined = re.sub(r"\[(?:Illustration|Picture)(?::[^\[\]]*)?\]", headings, joined)
     for pattern in config.get("remove", []):
         joined = re.sub(pattern, "", joined)
+    # Transcribers' ways of typing Greek words and money: "[[Greek: logos]]", "10_l._".
+    joined = re.sub(r"\[\[Greek:\s*(.*?)\]\]", r"\1", joined, flags=re.S)
+    joined = re.sub(r"(\d)_([lsd])\._", r"\1\2.", joined)
+    # Long and short vowel marks typed as "[=o]" and "[)o]".
+    joined = re.sub(r"\[([=)])([aeiou])\]", lambda m: m[2] + ("\u0304" if m[1] == "=" else "\u0306"), joined)
     lines = joined.split("\n")
 
     def find(pattern, start):
@@ -85,6 +96,11 @@ def split(text, config):
     end = find(config["body_end"], position) if config.get("body_end") else len(lines)
     marks = []
     for chapter in config["chapters"]:
+        if "from" in chapter:
+            position = find(rf"^\s*{re.escape(chapter['from'])}\s*$", position)
+            marks.append((position, position, chapter["title"]))
+            position += 1
+            continue
         first = None
         for heading in chapter["at"]:
             position = find(rf"^\s*{re.escape(heading)}\s*$", position)

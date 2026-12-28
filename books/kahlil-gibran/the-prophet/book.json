@@ -1,0 +1,24 @@
+{
+  "id": "the-prophet",
+  "title": "The Prophet",
+  "title_roman": "The Prophet",
+  "aliases": [],
+  "author": "Kahlil Gibran",
+  "author_roman": "Kahlil Gibran",
+  "author_died": 1931,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1923,
+  "lang": "en",
+  "categories": [
+    "poetry",
+    "classic"
+  ],
+  "description": "A departing prophet answers the people's questions about love, work, children and the rest of life.",
+  "source_url": "https://www.gutenberg.org/ebooks/58585",
+  "source_edition": "Alfred A. Knopf, New York, 1923; section titles from its contents page",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

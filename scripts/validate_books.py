@@ -21,7 +21,6 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 DEFAULT_ROOT = Path(__file__).resolve().parent.parent / "books"
-SAMPLES = "_samples"
 
 # Calendar years that must have passed, counted back from the current year.
 PAKISTAN_YEARS = 51  # since the author's (and translator's) death
@@ -64,7 +63,6 @@ FIELDS = {
     "rights_evidence": ("text?", True),
     "proofread": ("bool", True),
     "text_version": ("int", True),
-    "sample": ("bool", False),
 }
 
 
@@ -315,7 +313,7 @@ def check_rights(path: Path, meta: dict, year: int, report: Report) -> None:
                      "in rights_evidence; without one this book cannot be added")
 
 
-def check_meta(folder: Path, year: int, report: Report, ids: dict[str, str], sample: bool) -> None:
+def check_meta(folder: Path, year: int, report: Report, ids: dict[str, str]) -> None:
     path = folder / "book.json"
     if path.is_symlink():
         report.error(path, "book.json must be a normal file", "replace the shortcut with a real file")
@@ -396,19 +394,14 @@ def check_meta(folder: Path, year: int, report: Report, ids: dict[str, str], sam
     if meta.get("translator") is None and meta.get("translator_died") is not None:
         report.error(path, '"translator_died" is given but "translator" is null', "add the translator's name")
 
-    if sample and meta.get("sample") is not True:
-        report.error(path, f'books in {SAMPLES} must have "sample": true', "add it, or move the book out")
-    if not sample and meta.get("sample"):
-        report.error(path, f'"sample" is only for books in {SAMPLES}', 'remove the "sample" line')
-
     rights = meta.get("rights")
     if isinstance(rights, str) and rights not in RIGHTS:
         report.error(path, f'"rights" is "{rights[:40]}"', f"use one of: {', '.join(RIGHTS)}")
-    elif good and not (sample and rights == "cc0"):
+    elif good:
         check_rights(path, meta, year, report)
 
 
-def check_book(folder: Path, year: int, report: Report, ids: dict[str, str], sample: bool) -> None:
+def check_book(folder: Path, year: int, report: Report, ids: dict[str, str]) -> None:
     report.books += 1
     total = 0
     for entry in sorted(folder.iterdir()):
@@ -420,7 +413,7 @@ def check_book(folder: Path, year: int, report: Report, ids: dict[str, str], sam
             report.error(entry, "unexpected file in the book folder",
                          "keep only book.json and the chapters folder")
     if (folder / "book.json").is_file() or (folder / "book.json").is_symlink():
-        check_meta(folder, year, report, ids, sample)
+        check_meta(folder, year, report, ids)
     else:
         report.error(folder, "there is no book.json", "add one; CONTRIBUTING.md has an example")
     total += check_chapters(folder, report)
@@ -452,7 +445,7 @@ def validate(root: Path, year: int | None = None) -> Report:
     fix = "put books in books/author-name/book-name/"
     ids: dict[str, str] = {}
     for author in folders(root, report, fix):
-        if author.name != SAMPLES and not SLUG.fullmatch(author.name):
+        if not SLUG.fullmatch(author.name):
             report.error(author, "author folder name has other characters",
                          'use small English letters, numbers and hyphens, such as "mirza-hadi-ruswa"')
         if (author / "book.json").exists():
@@ -462,7 +455,7 @@ def validate(root: Path, year: int | None = None) -> Report:
         if not books:
             report.error(author, "there is no book folder here", fix)
         for folder in books:
-            check_book(folder, year, report, ids, author.name == SAMPLES)
+            check_book(folder, year, report, ids)
     if not report.books and not report.errors:
         report.error(root, "no books were found", fix)
     return report

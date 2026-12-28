@@ -32,7 +32,7 @@ export const contributeStrings = {
     "GitHub is where our books are kept. You only need an email address.",
     "GitHub وہ جگہ ہے جہاں ہماری کتابیں رکھی ہیں۔ صرف ای میل چاہیے۔",
   ],
-  step3: ["Copy the sample folder", "نمونے کا فولڈر نقل کریں"],
+  step3: ["Copy an existing book's folder", "کسی موجود کتاب کا فولڈر نقل کریں"],
   step3Text: [
     "Each chapter is a plain text file. Write the book's name, author and source in a separate file.",
     "ہر باب ایک سادہ متن کی فائل ہے۔ کتاب کا نام، مصنف اور ماخذ ایک الگ فائل میں لکھیں۔",

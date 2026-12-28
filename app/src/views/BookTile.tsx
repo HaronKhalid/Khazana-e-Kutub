@@ -10,7 +10,6 @@ export function BookTile({ book, lang }: { book: Book; lang: UiLang }) {
       <Cover title={book.title} author={book.author} lang={book.lang} />
       <span class="tile-title"><bdi lang={book.lang}>{book.title}</bdi></span>
       <span class="tile-author"><bdi lang={book.lang}>{book.author}</bdi></span>
-      {book.sample && <span class="tile-author">{pageText(lang)("sample")}</span>}
     </a>
   );
 }

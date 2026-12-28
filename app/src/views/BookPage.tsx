@@ -76,7 +76,6 @@ export function BookPage({ book }: { book: Book }) {
           <h1><bdi {...own}>{book.title}</bdi></h1>
           {book.titleRoman && book.titleRoman !== book.title && <p class="roman"><bdi lang="en">{book.titleRoman}</bdi></p>}
           <p class="author"><bdi lang={book.lang}>{book.author}</bdi></p>
-          {book.sample && <p class="meta">{t("sample")}</p>}
           {book.description && <p class="description" {...own}>{book.description}</p>}
           <div class="actions">
             <a class="button primary" href={readHref(book.id)}>

@@ -1,0 +1,152 @@
+{
+  "ebook": 1570,
+  "body_start": "^\\s*LESSON\\ I\\.\\ CONCENTRATION\\ FINDS\\ THE\\ WAY\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "LESSON I. CONCENTRATION FINDS THE WAY"
+      ],
+      "title": "Concentration Finds the Way"
+    },
+    {
+      "at": [
+        "LESSON II.  THE SELF-MASTERY: SELF-DIRECTION POWER OF",
+        "CONCENTRATION"
+      ],
+      "title": "The Self-mastery: Self-direction Power of Concentration"
+    },
+    {
+      "at": [
+        "LESSON III. HOW TO GAIN WHAT YOU WANT THROUGH CONCENTRATION"
+      ],
+      "title": "How to Gain What You Want Through Concentration"
+    },
+    {
+      "at": [
+        "LESSON IV. CONCENTRATION, THE SILENT FORCE THAT PRODUCES RESULTS",
+        "IN ALL BUSINESS"
+      ],
+      "title": "Concentration, the Silent Force That Produces Results in All Business"
+    },
+    {
+      "at": [
+        "LESSON V. HOW CONCENTRATED THOUGHT LINKS ALL HUMANITY TOGETHER"
+      ],
+      "title": "How Concentrated Thought Links All Humanity Together"
+    },
+    {
+      "at": [
+        "LESSON VI. THE TRAINING OF THE WILL TO DO"
+      ],
+      "title": "The Training of the Will to Do"
+    },
+    {
+      "at": [
+        "LESSON VII. THE CONCENTRATED MENTAL DEMAND"
+      ],
+      "title": "The Concentrated Mental Demand"
+    },
+    {
+      "at": [
+        "LESSON VIII. CONCENTRATION GIVES MENTAL POISE"
+      ],
+      "title": "Concentration Gives Mental Poise"
+    },
+    {
+      "at": [
+        "LESSON IX. CONCENTRATION CAN OVERCOME BAD HABITS"
+      ],
+      "title": "Concentration Can Overcome Bad Habits"
+    },
+    {
+      "at": [
+        "LESSON X. BUSINESS RESULTS THROUGH CONCENTRATION"
+      ],
+      "title": "Business Results Through Concentration"
+    },
+    {
+      "at": [
+        "LESSON XI. CONCENTRATE ON COURAGE"
+      ],
+      "title": "Concentrate on Courage"
+    },
+    {
+      "at": [
+        "LESSON XII. CONCENTRATE ON WEALTH"
+      ],
+      "title": "Concentrate on Wealth"
+    },
+    {
+      "at": [
+        "LESSON XIII. YOU CAN CONCENTRATE, BUT WILL YOU?"
+      ],
+      "title": "You Can Concentrate, But Will You?"
+    },
+    {
+      "at": [
+        "LESSON XIV. THE ART OF CONCENTRATING BY MEANS OF PRACTICAL",
+        "EXERCISES"
+      ],
+      "title": "The Art of Concentrating by Means of Practical Exercises"
+    },
+    {
+      "at": [
+        "LESSON XV. CONCENTRATE SO YOU WILL NOT FORGET"
+      ],
+      "title": "Concentrate So You Will Not Forget"
+    },
+    {
+      "at": [
+        "LESSON XVI. HOW CONCENTRATION CAN FULFILL YOUR DESIRE"
+      ],
+      "title": "How Concentration Can Fulfill Your Desire"
+    },
+    {
+      "at": [
+        "LESSON XVII. IDEALS DEVELOPED BY CONCENTRATION"
+      ],
+      "title": "Ideals Developed by Concentration"
+    },
+    {
+      "at": [
+        "LESSON XVIII. MENTAL CONTROL THROUGH CREATION"
+      ],
+      "title": "Mental Control Through Creation"
+    },
+    {
+      "at": [
+        "LESSON XIX. A CONCENTRATED WILL DEVELOPMENT"
+      ],
+      "title": "A Concentrated Will Development"
+    },
+    {
+      "at": [
+        "LESSON XX. CONCENTRATION REVIEWED"
+      ],
+      "title": "Concentration Reviewed"
+    }
+  ],
+  "meta": {
+    "id": "the-power-of-concentration",
+    "title": "The Power of Concentration",
+    "title_roman": "The Power of Concentration",
+    "aliases": [],
+    "author": "William Walker Atkinson",
+    "author_roman": "William Walker Atkinson",
+    "author_died": 1932,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1918,
+    "lang": "en",
+    "categories": [
+      "self-help"
+    ],
+    "description": "Twenty short lessons, with exercises, on learning to keep the mind on one thing.",
+    "source_url": "https://www.gutenberg.org/ebooks/1570",
+    "source_edition": "Project Gutenberg transcription",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  }
+}

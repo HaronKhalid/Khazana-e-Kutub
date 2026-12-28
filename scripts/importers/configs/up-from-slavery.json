@@ -1,0 +1,149 @@
+{
+  "ebook": 2376,
+  "body_start": "^Chapter I\\.$",
+  "chapters": [
+    {
+      "at": [
+        "Chapter I.",
+        "A Slave Among Slaves"
+      ],
+      "title": "A Slave Among Slaves"
+    },
+    {
+      "at": [
+        "Chapter II.",
+        "Boyhood Days"
+      ],
+      "title": "Boyhood Days"
+    },
+    {
+      "at": [
+        "Chapter III.",
+        "The Struggle For An Education"
+      ],
+      "title": "The Struggle for an Education"
+    },
+    {
+      "at": [
+        "Chapter IV.",
+        "Helping Others"
+      ],
+      "title": "Helping Others"
+    },
+    {
+      "at": [
+        "Chapter V.",
+        "The Reconstruction Period"
+      ],
+      "title": "The Reconstruction Period"
+    },
+    {
+      "at": [
+        "Chapter VI.",
+        "Black Race And Red Race"
+      ],
+      "title": "Black Race and Red Race"
+    },
+    {
+      "at": [
+        "Chapter VII.",
+        "Early Days At Tuskegee"
+      ],
+      "title": "Early Days at Tuskegee"
+    },
+    {
+      "at": [
+        "Chapter VIII.",
+        "Teaching School In A Stable And A Hen-House"
+      ],
+      "title": "Teaching School in a Stable and a Hen-house"
+    },
+    {
+      "at": [
+        "Chapter IX.",
+        "Anxious Days And Sleepless Nights"
+      ],
+      "title": "Anxious Days and Sleepless Nights"
+    },
+    {
+      "at": [
+        "Chapter X.",
+        "A Harder Task Than Making Bricks Without Straw"
+      ],
+      "title": "A Harder Task Than Making Bricks Without Straw"
+    },
+    {
+      "at": [
+        "Chapter XI.",
+        "Making Their Beds Before They Could Lie On Them"
+      ],
+      "title": "Making Their Beds Before They Could Lie on Them"
+    },
+    {
+      "at": [
+        "Chapter XII.",
+        "Raising Money"
+      ],
+      "title": "Raising Money"
+    },
+    {
+      "at": [
+        "Chapter XIII.",
+        "Two Thousand Miles For A Five-Minute Speech"
+      ],
+      "title": "Two Thousand Miles for a Five-minute Speech"
+    },
+    {
+      "at": [
+        "Chapter XIV.",
+        "The Atlanta Exposition Address"
+      ],
+      "title": "The Atlanta Exposition Address"
+    },
+    {
+      "at": [
+        "Chapter XV.",
+        "The Secret Of Success In Public Speaking"
+      ],
+      "title": "The Secret of Success in Public Speaking"
+    },
+    {
+      "at": [
+        "Chapter XVI.",
+        "Europe"
+      ],
+      "title": "Europe"
+    },
+    {
+      "at": [
+        "Chapter XVII.",
+        "Last Words"
+      ],
+      "title": "Last Words"
+    }
+  ],
+  "meta": {
+    "id": "up-from-slavery",
+    "title": "Up from Slavery",
+    "title_roman": "Up from Slavery",
+    "aliases": [],
+    "author": "Booker T. Washington",
+    "author_roman": "Booker T. Washington",
+    "author_died": 1915,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1901,
+    "lang": "en",
+    "categories": [
+      "biography",
+      "classic"
+    ],
+    "description": "Booker T. Washington's life, from birth in slavery to founding the Tuskegee school.",
+    "source_url": "https://www.gutenberg.org/ebooks/2376",
+    "source_edition": "Project Gutenberg transcription",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  }
+}

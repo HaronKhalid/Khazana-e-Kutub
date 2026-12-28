@@ -5,7 +5,7 @@ import ts from "typescript";
 import { onScreen, openBook, savedPosition } from "./helpers";
 
 const BOOK = "as-a-man-thinketh";
-const OTHER = "urdu-namoona";
+const OTHER = "bazm-e-aakhir";
 
 /** The real lib/offline.ts, run in the page without depending on any button. */
 function offlineModule() {

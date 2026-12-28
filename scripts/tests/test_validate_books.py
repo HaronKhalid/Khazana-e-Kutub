@@ -104,7 +104,6 @@ class GoodBooks(Base):
     def test_repository_books_pass(self):
         report = validate_books.validate(SCRIPTS.parent / "books", YEAR)
         self.assertEqual(report.errors, [])
-        self.assertTrue((SCRIPTS.parent / "books" / "_samples" / "urdu-namoona" / "book.json").is_file())
 
     def test_system_files_are_ignored(self):
         path = self.book()
@@ -154,7 +153,6 @@ class Schema(Base):
             ({"source_url": "the internet"}, "not a web address"),
             ({"source_url": "javascript:alert(1)"}, "not a web address"),
             ({"source_url": "http://[bad"}, "not a web address"),
-            ({"sample": True}, "only for books in _samples"),
             ({"description": "Hello <b>there</b>"}, "HTML is not allowed"),
             ({"id": "Blue Teapot"}, '"id" may only use'),
             ({"id": "red-teapot"}, "but the folder is"),
@@ -169,10 +167,6 @@ class Schema(Base):
         self.book()
         self.book(author="b-nobody")
         self.assertFails("already used by books/a-nobody/blue-teapot/book.json")
-
-    def test_sample_needs_its_flag(self):
-        self.book(author="_samples")
-        self.assertFails('must have "sample": true')
 
     def test_bad_json(self):
         self.book(b'{\n  "id": "blue-teapot"\n  "title": "x"\n}')

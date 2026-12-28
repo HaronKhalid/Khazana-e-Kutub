@@ -6,7 +6,9 @@ import { auditPages, onScreen, openBook, openChapter, ownBook, savedPosition, se
 test.use({ serviceWorkers: "block" });
 
 const EN = "as-a-man-thinketh";
-const UR = "urdu-namoona";
+const UR = "bazm-e-aakhir";
+/** A chapter of it that runs over several screens. */
+const LONG = 3;
 const DEFAULT = { theme: "light", mode: "pages" };
 
 async function readToMiddle(page: import("@playwright/test").Page) {
@@ -69,9 +71,10 @@ test("a corrected earlier paragraph does not move the reader", async ({ page }) 
 });
 
 test("Urdu runs right to left, by key, tap and swipe", async ({ page }, info) => {
-  // The sample chapters are short: keep them longer than one screen on desktop.
+  // Keep the chapter longer than one screen on desktop.
   if (info.project.name.includes("desktop")) await page.setViewportSize({ width: 1440, height: 560 });
   await openBook(page, UR);
+  await openChapter(page, LONG);
   const flow = page.locator(".flow");
   await expect(flow).toHaveAttribute("dir", "rtl");
   const shift = () => flow.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
@@ -133,7 +136,7 @@ test("English stays left to right inside the Urdu interface", async ({ page }) =
 
 for (const [name, id, chapter, key] of [
   ["English", EN, 1, "en"],
-  ["Urdu", UR, 0, "ur"],
+  ["Urdu", UR, LONG, "ur"],
 ] as const) {
   for (const size of key === "ur" ? [18, 22, 36] : [15, 30]) {
     test(`every word of ${name} is on exactly one page at ${size}px`, async ({ page }, info) => {
@@ -202,6 +205,8 @@ test("pinned contents sit beside the text and leave the keyboard working", async
   await page.setViewportSize({ width: 1440, height: 560 });
   await openBook(page, UR);
   await setSettings(page, { ...DEFAULT, pinned: true });
+  await page.locator("aside.pinned .list button").nth(LONG).click();
+  await page.waitForTimeout(400);
   const aside = (await page.locator("aside.pinned").boundingBox())!;
   expect(aside.x, "on the right for Urdu").toBeGreaterThan(700);
   await page.keyboard.press("t");

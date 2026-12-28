@@ -1,0 +1,117 @@
+{
+  "ebook": 2944,
+  "body_start": "^I\\.$",
+  "chapters": [
+    {
+      "at": [
+        "I.",
+        "HISTORY"
+      ],
+      "title": "History"
+    },
+    {
+      "at": [
+        "II.",
+        "SELF-RELIANCE"
+      ],
+      "title": "Self-reliance"
+    },
+    {
+      "at": [
+        "III.",
+        "COMPENSATION"
+      ],
+      "title": "Compensation"
+    },
+    {
+      "at": [
+        "IV.",
+        "SPIRITUAL LAWS"
+      ],
+      "title": "Spiritual Laws"
+    },
+    {
+      "at": [
+        "V.",
+        "LOVE"
+      ],
+      "title": "Love"
+    },
+    {
+      "at": [
+        "VI.",
+        "FRIENDSHIP"
+      ],
+      "title": "Friendship"
+    },
+    {
+      "at": [
+        "VII.",
+        "PRUDENCE"
+      ],
+      "title": "Prudence"
+    },
+    {
+      "at": [
+        "VIII.",
+        "HEROISM"
+      ],
+      "title": "Heroism"
+    },
+    {
+      "at": [
+        "IX.",
+        "THE OVER-SOUL"
+      ],
+      "title": "The Over-soul"
+    },
+    {
+      "at": [
+        "X.",
+        "CIRCLES"
+      ],
+      "title": "Circles"
+    },
+    {
+      "at": [
+        "XI.",
+        "INTELLECT"
+      ],
+      "title": "Intellect"
+    },
+    {
+      "at": [
+        "XII.",
+        "ART"
+      ],
+      "title": "Art"
+    }
+  ],
+  "meta": {
+    "id": "essays-first-series",
+    "title": "Essays: First Series",
+    "title_roman": "Essays: First Series",
+    "aliases": [],
+    "author": "Ralph Waldo Emerson",
+    "author_roman": "Ralph Waldo Emerson",
+    "author_died": 1882,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1841,
+    "lang": "en",
+    "categories": [
+      "philosophy",
+      "classic"
+    ],
+    "description": "Emerson's essays, among them Self-Reliance, Friendship and Compensation.",
+    "source_url": "https://www.gutenberg.org/ebooks/2944",
+    "source_edition": "Project Gutenberg transcription",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "remove": [
+    "(?im)^\\s*next volume\\s*$"
+  ]
+}

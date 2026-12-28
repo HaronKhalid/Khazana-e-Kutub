@@ -1,0 +1,24 @@
+{
+  "id": "nau-tarz-e-murassa",
+  "title": "نو طرز مرصع",
+  "title_roman": "Nau Tarz-e-Murassa",
+  "aliases": [],
+  "author": "محمد حسین عطا خاں تحسین",
+  "author_roman": "Tahsin",
+  "author_died": null,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1775,
+  "lang": "ur",
+  "categories": [
+    "dastan",
+    "classic"
+  ],
+  "description": "چار درویشوں کا قصہ، رنگین اور مقفیٰ نثر میں؛ اردو کی ابتدائی داستانوں میں سے ایک۔",
+  "source_url": "https://ur.wikisource.org/wiki/%D9%86%D9%88_%D8%B7%D8%B1%D8%B2_%D9%85%D8%B1%D8%B5%D8%B9",
+  "source_edition": "Urdu Wikisource transcription, not proofread against a printed edition",
+  "rights": "public-domain",
+  "rights_evidence": "The year of the author's death was not found. The work was completed in 1775 (Urdu Wikipedia, citing Nurul Hasan Hashmi), so the author died long before 1975. first_published holds the year of completion. Added with the owner's approval, 28 December 2026.",
+  "proofread": false,
+  "text_version": 1
+}

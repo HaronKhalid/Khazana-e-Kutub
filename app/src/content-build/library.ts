@@ -30,7 +30,6 @@ export function library(): LibraryBook[] {
           title: meta.title,
           author: meta.author,
           textVersion: String(meta.text_version),
-          sample: meta.sample || undefined,
           titleRoman: meta.title_roman || undefined,
           authorRoman: meta.author_roman || undefined,
           aliases: meta.aliases ?? [],

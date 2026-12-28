@@ -1,0 +1,23 @@
+{
+  "id": "the-art-of-public-speaking",
+  "title": "The Art of Public Speaking",
+  "title_roman": "The Art of Public Speaking",
+  "aliases": [],
+  "author": "Dale Carnegie and J. Berg Esenwein",
+  "author_roman": "Dale Carnegie and J. Berg Esenwein",
+  "author_died": 1955,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1915,
+  "lang": "en",
+  "categories": [
+    "self-help"
+  ],
+  "description": "A 1915 course on speaking with confidence, by J. Berg Esenwein and Dale Carnegie.",
+  "source_url": "https://www.gutenberg.org/ebooks/16317",
+  "source_edition": "The Home Correspondence School, 1915, without its appendices and index",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

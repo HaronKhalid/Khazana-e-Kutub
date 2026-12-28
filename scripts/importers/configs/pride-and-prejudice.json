@@ -1,0 +1,397 @@
+{
+  "ebook": 1342,
+  "body_start": "^\\s*Chapter I\\.\\]",
+  "chapters": [
+    {
+      "at": [
+        "Chapter I.]"
+      ],
+      "title": "Chapter 1"
+    },
+    {
+      "at": [
+        "CHAPTER II."
+      ],
+      "title": "Chapter 2"
+    },
+    {
+      "at": [
+        "CHAPTER III."
+      ],
+      "title": "Chapter 3"
+    },
+    {
+      "at": [
+        "CHAPTER IV."
+      ],
+      "title": "Chapter 4"
+    },
+    {
+      "at": [
+        "CHAPTER V."
+      ],
+      "title": "Chapter 5"
+    },
+    {
+      "at": [
+        "CHAPTER VI."
+      ],
+      "title": "Chapter 6"
+    },
+    {
+      "at": [
+        "CHAPTER VII."
+      ],
+      "title": "Chapter 7"
+    },
+    {
+      "at": [
+        "CHAPTER VIII."
+      ],
+      "title": "Chapter 8"
+    },
+    {
+      "at": [
+        "CHAPTER IX."
+      ],
+      "title": "Chapter 9"
+    },
+    {
+      "at": [
+        "CHAPTER X."
+      ],
+      "title": "Chapter 10"
+    },
+    {
+      "at": [
+        "CHAPTER XI."
+      ],
+      "title": "Chapter 11"
+    },
+    {
+      "at": [
+        "CHAPTER XII."
+      ],
+      "title": "Chapter 12"
+    },
+    {
+      "at": [
+        "CHAPTER XIII"
+      ],
+      "title": "Chapter 13"
+    },
+    {
+      "at": [
+        "CHAPTER XIV"
+      ],
+      "title": "Chapter 14"
+    },
+    {
+      "at": [
+        "CHAPTER XV."
+      ],
+      "title": "Chapter 15"
+    },
+    {
+      "at": [
+        "CHAPTER XVI."
+      ],
+      "title": "Chapter 16"
+    },
+    {
+      "at": [
+        "CHAPTER XVII."
+      ],
+      "title": "Chapter 17"
+    },
+    {
+      "at": [
+        "CHAPTER XVIII."
+      ],
+      "title": "Chapter 18"
+    },
+    {
+      "at": [
+        "CHAPTER XIX."
+      ],
+      "title": "Chapter 19"
+    },
+    {
+      "at": [
+        "CHAPTER XX."
+      ],
+      "title": "Chapter 20"
+    },
+    {
+      "at": [
+        "CHAPTER XXI."
+      ],
+      "title": "Chapter 21"
+    },
+    {
+      "at": [
+        "CHAPTER XXII."
+      ],
+      "title": "Chapter 22"
+    },
+    {
+      "at": [
+        "CHAPTER XXIII."
+      ],
+      "title": "Chapter 23"
+    },
+    {
+      "at": [
+        "CHAPTER XXIV."
+      ],
+      "title": "Chapter 24"
+    },
+    {
+      "at": [
+        "CHAPTER XXV."
+      ],
+      "title": "Chapter 25"
+    },
+    {
+      "at": [
+        "CHAPTER XXVI."
+      ],
+      "title": "Chapter 26"
+    },
+    {
+      "at": [
+        "CHAPTER XXVII."
+      ],
+      "title": "Chapter 27"
+    },
+    {
+      "at": [
+        "CHAPTER XXVIII."
+      ],
+      "title": "Chapter 28"
+    },
+    {
+      "at": [
+        "CHAPTER XXIX."
+      ],
+      "title": "Chapter 29"
+    },
+    {
+      "at": [
+        "CHAPTER XXX."
+      ],
+      "title": "Chapter 30"
+    },
+    {
+      "at": [
+        "CHAPTER XXXI."
+      ],
+      "title": "Chapter 31"
+    },
+    {
+      "at": [
+        "CHAPTER XXXII."
+      ],
+      "title": "Chapter 32"
+    },
+    {
+      "at": [
+        "CHAPTER XXXIII."
+      ],
+      "title": "Chapter 33"
+    },
+    {
+      "at": [
+        "CHAPTER XXXIV."
+      ],
+      "title": "Chapter 34"
+    },
+    {
+      "at": [
+        "CHAPTER XXXV."
+      ],
+      "title": "Chapter 35"
+    },
+    {
+      "at": [
+        "CHAPTER XXXVI."
+      ],
+      "title": "Chapter 36"
+    },
+    {
+      "at": [
+        "CHAPTER XXXVII."
+      ],
+      "title": "Chapter 37"
+    },
+    {
+      "at": [
+        "CHAPTER XXXVIII."
+      ],
+      "title": "Chapter 38"
+    },
+    {
+      "at": [
+        "CHAPTER XXXIX."
+      ],
+      "title": "Chapter 39"
+    },
+    {
+      "at": [
+        "CHAPTER XL."
+      ],
+      "title": "Chapter 40"
+    },
+    {
+      "at": [
+        "CHAPTER XLI."
+      ],
+      "title": "Chapter 41"
+    },
+    {
+      "at": [
+        "CHAPTER XLII."
+      ],
+      "title": "Chapter 42"
+    },
+    {
+      "at": [
+        "CHAPTER XLIII."
+      ],
+      "title": "Chapter 43"
+    },
+    {
+      "at": [
+        "CHAPTER XLIV."
+      ],
+      "title": "Chapter 44"
+    },
+    {
+      "at": [
+        "CHAPTER XLV."
+      ],
+      "title": "Chapter 45"
+    },
+    {
+      "at": [
+        "Chapter XLVI."
+      ],
+      "title": "Chapter 46"
+    },
+    {
+      "at": [
+        "CHAPTER XLVII."
+      ],
+      "title": "Chapter 47"
+    },
+    {
+      "at": [
+        "CHAPTER XLVIII."
+      ],
+      "title": "Chapter 48"
+    },
+    {
+      "at": [
+        "CHAPTER XLIX."
+      ],
+      "title": "Chapter 49"
+    },
+    {
+      "at": [
+        "CHAPTER L."
+      ],
+      "title": "Chapter 50"
+    },
+    {
+      "at": [
+        "CHAPTER LI."
+      ],
+      "title": "Chapter 51"
+    },
+    {
+      "at": [
+        "CHAPTER LII."
+      ],
+      "title": "Chapter 52"
+    },
+    {
+      "at": [
+        "CHAPTER LIII."
+      ],
+      "title": "Chapter 53"
+    },
+    {
+      "at": [
+        "CHAPTER LIV."
+      ],
+      "title": "Chapter 54"
+    },
+    {
+      "at": [
+        "CHAPTER LV."
+      ],
+      "title": "Chapter 55"
+    },
+    {
+      "at": [
+        "CHAPTER LVI."
+      ],
+      "title": "Chapter 56"
+    },
+    {
+      "at": [
+        "CHAPTER LVII."
+      ],
+      "title": "Chapter 57"
+    },
+    {
+      "at": [
+        "CHAPTER LVIII."
+      ],
+      "title": "Chapter 58"
+    },
+    {
+      "at": [
+        "CHAPTER LIX."
+      ],
+      "title": "Chapter 59"
+    },
+    {
+      "at": [
+        "CHAPTER LX."
+      ],
+      "title": "Chapter 60"
+    },
+    {
+      "at": [
+        "CHAPTER LXI."
+      ],
+      "title": "Chapter 61"
+    }
+  ],
+  "meta": {
+    "id": "pride-and-prejudice",
+    "title": "Pride and Prejudice",
+    "title_roman": "Pride and Prejudice",
+    "aliases": [],
+    "author": "Jane Austen",
+    "author_roman": "Jane Austen",
+    "author_died": 1817,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1813,
+    "lang": "en",
+    "categories": [
+      "novel",
+      "classic"
+    ],
+    "description": "Jane Austen's novel about Elizabeth Bennet, her sisters and Mr. Darcy.",
+    "source_url": "https://www.gutenberg.org/ebooks/1342",
+    "source_edition": "Illustrated edition, George Allen, 1894, without its pictures",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "body_end": "^\\s*CHISWICK PRESS"
+}
