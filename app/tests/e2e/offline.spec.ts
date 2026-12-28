@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync, writeFileSync } from "node:fs";
 import { zipSync, strToU8 } from "fflate";
 import ts from "typescript";
-import { onScreen, openBook, savedPosition } from "./helpers";
+import { onScreen, openBook, savedPosition, setSettings } from "./helpers";
 
 const BOOK = "as-a-man-thinketh";
 const OTHER = "bazm-e-aakhir";
@@ -333,4 +333,20 @@ test("a library book offers to report a mistake, as a filled-in issue", async ({
   await page.keyboard.press("t");
   const link = page.getByRole("link", { name: "Report a mistake" });
   await expect(link).toHaveAttribute("href", /^https:\/\/github\.com\/HaronKhalid\/Khazana-e-Kutub\/issues\/new\?template=report-text-error\.yml&.*passage=/);
+});
+
+test("an optional font that was chosen still works with the network off", async ({ page, context }) => {
+  await installed(page);
+  await save(page, OTHER);
+  await openBook(page, OTHER);
+  await setSettings(page, { theme: "light", mode: "pages", ur: { font: "amiri" } });
+  const kept = () =>
+    page.evaluate(async () => (await (await caches.open("kk-files")).keys()).map((r) => r.url).filter((u) => u.includes("/amiri-")).length);
+  await expect.poll(kept).toBeGreaterThanOrEqual(2);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator(".message")).toHaveCount(0);
+  await expect
+    .poll(() => page.evaluate(() => [...document.fonts].some((f) => f.family.includes("Amiri") && f.status === "loaded")))
+    .toBe(true);
 });

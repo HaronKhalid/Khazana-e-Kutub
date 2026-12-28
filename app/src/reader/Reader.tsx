@@ -4,14 +4,16 @@ import { chapterProgress, translator, uiLang } from "../lib/i18n";
 import { chapterAtFraction, charsBefore, fractionAt, pointAtChars, relocate, snippetAt } from "../lib/position";
 import { reportUrl } from "../lib/report";
 import {
-  familyOf, LINE_HEIGHTS, loadSettings, MARGINS, saveSettings, script, type Settings,
+  loadSettings, MARGINS, saveSettings, script, textLook, type Settings,
 } from "../lib/settings";
+import { ensureFont } from "../lib/fonts";
 import { db, loadPosition, readSetting, savePosition, writeSetting } from "../lib/store";
 import { num, pagesLeft, percentText, readerStrings } from "../lib/strings/reader";
 import type { Block, Book, Bookmark, Chapter } from "../lib/types";
 import { AaPanel } from "./AaPanel";
 import { base, chapterLoader, findBook } from "./content";
 import { renderBlocks } from "./dom";
+import { FocusChip, ReadingGuide, useFocusMode } from "./focus";
 import { decodePlace, handoffUrl, samePlace, type Place as SavedPlace } from "./handoff";
 import { PlaceChoice, SharePanel, waitingKey } from "./handoff-ui";
 import { Back, ContentsIcon, PinIcon, Ribbon, SearchIcon } from "./icons";
@@ -25,7 +27,6 @@ type Place = { chapter: number; point: Point };
 type View = { chapter: number; page: number; pages: number; percent: number; fraction: number; marked: number[] };
 
 const EMPTY_VIEW: View = { chapter: 0, page: 0, pages: 1, percent: 0, fraction: 0, marked: [] };
-const SAMPLE = { ur: "اردو متن ہے", en: "Sample text" };
 /** A place from a link, waiting for this file to be opened on this device. */
 
 /** One segment for each chapter, sized by its length. Very long books get one bar. */
@@ -174,14 +175,18 @@ export function Reader({ bookId }: { bookId: string }) {
     flow.dir = book.dir;
     flow.lang = book.lang;
     flow.dataset.align = type.align;
-    flow.style.fontFamily = `${familyOf(type)}, ${rtl ? '"Noto Naskh Arabic", serif' : "serif"}`;
-    flow.style.fontSize = `${type.size}px`;
-    flow.style.lineHeight = String(LINE_HEIGHTS[type.font][type.spacing]);
+    flow.dataset.para = type.para;
+    const { family, size: fontPx, lineHeight } = textLook(type, script(book.dir));
+    flow.style.fontFamily = family;
+    flow.style.fontSize = `${fontPx}px`;
+    flow.style.lineHeight = String(lineHeight);
     paginator.layout({
       mode: r.settings.mode,
       dir: book.dir,
       margin: MARGINS[type.margin]!,
-      fontPx: type.size,
+      fontPx,
+      // Three lines stay clear under the reading guide.
+      band: r.settings.focus && r.settings.guide ? Math.round(fontPx * lineHeight * 3) : 0,
       // Comfortable measure: about 66 characters for English, a little less for Urdu.
       maxEm: rtl ? 28 : 33,
       minEm: rtl ? 20 : 23,
@@ -197,11 +202,7 @@ export function Reader({ bookId }: { bookId: string }) {
   };
 
   const fontsReady = (b: Book) => {
-    const type = typeOf(b);
-    const sample = SAMPLE[script(b.dir)];
-    const wanted = Promise.all(
-      ["400", "700"].map((weight) => document.fonts.load(`${weight} ${type.size}px ${familyOf(type)}`, sample)),
-    ).catch(() => undefined);
+    const wanted = ensureFont(typeOf(b), script(b.dir));
     // On a very slow connection, show fallback text; layout runs again when the font lands.
     return Promise.race([wanted, new Promise((done) => setTimeout(done, 4000))]);
   };
@@ -289,7 +290,8 @@ export function Reader({ bookId }: { bookId: string }) {
       const atEnd = stage.scrollTop + stage.clientHeight >= stage.scrollHeight - 2;
       if (step === 1 && atEnd) void openChapter(r.index + 1, { block: 0, offset: 0 });
       else if (step === -1 && stage.scrollTop <= 1) void openChapter(r.index - 1, "end");
-      else stage.scrollBy({ top: step * (stage.clientHeight - 60) });
+      // Under the reading guide, move on by the lines that were clear.
+      else stage.scrollBy({ top: step * (Number(stage.dataset.band) || stage.clientHeight - 60) });
       return;
     }
     const next = paginator.page + step;
@@ -528,6 +530,9 @@ export function Reader({ bookId }: { bookId: string }) {
         r.selected = selection.toString().trim();
       }
     };
+    // A page brought back by Back or Forward: settings may have changed on another screen since.
+    const onShow = (event: PageTransitionEvent) => event.persisted && setSettings(loadSettings());
+    addEventListener("pageshow", onShow);
     const media = matchMedia("(min-width: 900px)");
     const onMedia = () => setWide(media.matches);
     let frame = 0;
@@ -549,6 +554,7 @@ export function Reader({ bookId }: { bookId: string }) {
     media.addEventListener("change", onMedia);
     return () => {
       observer.disconnect();
+      removeEventListener("pageshow", onShow);
       removeEventListener("popstate", onPop);
       removeEventListener("hashchange", onHash);
       document.removeEventListener("selectionchange", onSelection);
@@ -588,7 +594,8 @@ export function Reader({ bookId }: { bookId: string }) {
         "/": () => openPanel("search"),
         t: () => openPanel("contents"),
         b: () => void toggleBookmark(),
-        Escape: () => setBars(false),
+        // In focused reading there is nothing else on screen, so Escape also brings the controls.
+        Escape: () => setBars(settings.focus && !bars),
       };
       if (!onControl) actions[" "] = () => turn(event.shiftKey ? -1 : 1);
       const action = actions[event.key];
@@ -641,6 +648,12 @@ export function Reader({ bookId }: { bookId: string }) {
   };
 
   // ---------- View ----------
+
+  const focused = settings.focus && !!book && status === "ready";
+  useFocusMode(focused, () => setBars(true));
+  const focusChip = settings.focus && (
+    <FocusChip lang={lang} onLeave={() => setSettings({ ...settings, focus: false })} />
+  );
 
   const pinned = wide && settings.pinned && !!book;
   const meta = book?.chapters[view.chapter];
@@ -727,7 +740,7 @@ export function Reader({ bookId }: { bookId: string }) {
 
   return (
     <div
-      class={`reader${chrome ? " chrome" : ""}${wide && !pinned && sheet === "panel" ? " panel-open" : ""}`}
+      class={`reader${chrome ? " chrome" : ""}${focused ? " focus" : ""}${wide && !pinned && sheet === "panel" ? " panel-open" : ""}`}
       dir={book?.dir ?? "ltr"}
     >
       {pinned && (
@@ -766,7 +779,11 @@ export function Reader({ bookId }: { bookId: string }) {
           </div>
         </div>
 
-        {!chrome && book && status === "ready" && (
+        {focused && settings.guide && settings.mode === "scroll" && !chrome && !sheet && !choice && (
+          <ReadingGuide stage={stageRef} />
+        )}
+
+        {!chrome && !focused && book && status === "ready" && (
           <div class="running-title" lang={book.lang} dir="auto">{meta?.title}</div>
         )}
         {!(chrome && wide) && book && (
@@ -822,6 +839,7 @@ export function Reader({ bookId }: { bookId: string }) {
             {wide ? (
               <footer class="bar bottom" dir={uiDir}>
                 {backChip}
+                {focusChip}
                 {progress}
               </footer>
             ) : (
@@ -830,6 +848,7 @@ export function Reader({ bookId }: { bookId: string }) {
                 <p class="sheet-title" lang={book.lang} dir="auto">{meta?.title}</p>
                 {book.author && <p class="sheet-author" lang={book.lang} dir="auto">{book.author}</p>}
                 {backChip}
+                {focusChip}
                 {progress}
                 <div class="tiles">
                   {tile(<ContentsIcon />, t("contents"), t("contents"), () => openPanel("contents"))}

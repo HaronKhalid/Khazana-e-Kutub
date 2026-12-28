@@ -1,9 +1,10 @@
 /** App frame around every page except the readers: header and navigation. */
-import type { ComponentChildren } from "preact";
+import type { ComponentChildren, FunctionComponent } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { translator, type UiLang } from "../lib/i18n";
-import { loadSettings, saveSettings, THEMES, type Theme } from "../lib/settings";
+import { loadSettings, saveSettings, THEMES, type Settings, type Theme } from "../lib/settings";
 import { pageText, percent } from "../lib/strings/pages";
+import { typeStrings } from "../lib/strings/type";
 import type { Book, Position } from "../lib/types";
 import { findBook } from "../reader/content";
 import { Cover } from "../ui/Cover";
@@ -78,6 +79,16 @@ function LangButton({ lang }: { lang: UiLang }) {
   );
 }
 
+function SettingsButton({ lang, onClick, text }: { lang: UiLang; onClick: () => void; text?: boolean }) {
+  const label = typeStrings(lang)("appearance");
+  return (
+    <button class="appearance-button" aria-haspopup="dialog" aria-label={label} title={label} onClick={onClick}>
+      <span class="aa" aria-hidden="true">Aa</span>
+      {text && <span aria-hidden="true">{label}</span>}
+    </button>
+  );
+}
+
 export function Shell(props: {
   current: Section;
   /** Replaces the search field at the top of wide screens. */
@@ -91,6 +102,9 @@ export function Shell(props: {
   const opener = useOpener(input);
   const [theme, setTheme] = useState<Theme>(() => loadSettings().theme);
   const [over, setOver] = useState(false);
+  // The settings, with every reading font's details, are only fetched when asked for.
+  const [Appearance, setAppearance] = useState<FunctionComponent<{ lang: UiLang; onClose: () => void; onChange: (next: Settings) => void }> | null>(null);
+  const openAppearance = () => void import("../views/Appearance").then((m) => setAppearance(() => m.default), console.error);
 
   useEffect(() => {
     const onShow = () => setTheme(loadSettings().theme);
@@ -131,7 +145,10 @@ export function Shell(props: {
         <a class="skip" href="#main">{t("skip")}</a>
         <header class="top-bar">
           <Brand lang={lang} />
-          <LangButton lang={lang} />
+          <span class="top-actions">
+            <SettingsButton lang={lang} onClick={openAppearance} />
+            <LangButton lang={lang} />
+          </span>
         </header>
 
         <div class="side">
@@ -151,6 +168,7 @@ export function Shell(props: {
                 />
               ))}
             </div>
+            <SettingsButton lang={lang} onClick={openAppearance} text />
             <LangButton lang={lang} />
           </div>
         </div>
@@ -180,6 +198,8 @@ export function Shell(props: {
 
         <nav class="bottom-nav" aria-label={t("mainNav")}><ul>{links(["home", "library", "my-books"])}</ul></nav>
       </div>
+      {/* Outside .shell, so its button styles do not reach into the panel. */}
+      {Appearance && <Appearance lang={lang} onClose={() => setAppearance(null)} onChange={(next) => setTheme(next.theme)} />}
     </OpenerContext.Provider>
   );
 }

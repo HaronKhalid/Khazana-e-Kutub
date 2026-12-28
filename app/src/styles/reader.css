@@ -21,6 +21,7 @@
 .flow .block-p { margin-bottom: 0; text-indent: 1.6em; }
 .flow .block:first-child, .flow .block:not(.block-p) + .block-p, .flow .block.align-center, .flow .block.align-end { text-indent: 0; }
 .flow .block-p + .block:not(.block-p) { margin-top: 0.75em; }
+.flow[data-para="space"] .block-p { text-indent: 0; margin-bottom: 0.9em; }
 /* A drop cap, only where a chapter opens with an English paragraph. */
 .flow:lang(en) > .block-p:first-child::first-letter { float: left; font-size: 3.1em; line-height: 0.95; padding-right: 0.08em; color: var(--accent); }
 .flow[data-align="justify"] .block-p, .flow[data-align="justify"] .block-quote { text-align: justify; }
@@ -85,7 +86,7 @@
 
 /* Phone surfaces in the navy of the logo, whatever the reading theme. */
 @media (max-width: 899px) {
-  .navy, dialog.sheet.panel, dialog.sheet.aa-sheet {
+  :root:not([data-theme="bw"]) :is(.navy, dialog.sheet.panel, dialog.sheet.aa-sheet) {
     --page: var(--navy-raised); --raised: var(--navy); --ink: var(--navy-ink); --ink-2: var(--navy-ink-2);
     --line: #2A3A59; --tint: #1F3050; --accent: var(--navy-ink); --on-accent: var(--navy); --gold: #DDB253; --mark: #6A5415;
     color-scheme: dark;
@@ -164,8 +165,8 @@ dialog.sheet.panel { inset: 0; max-width: none; width: 100%; height: 100dvh; max
 
 /* ---------- Text settings ---------- */
 .aa-panel { display: flex; flex-direction: column; gap: var(--s-3); }
-.themes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.themes button { flex-direction: column; border: 0; border-radius: var(--r-2); color: var(--ink-2); font-size: var(--t-12); }
+.themes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.themes button { flex-direction: column; justify-content: flex-start; min-width: 0; padding-inline: 2px; line-height: 1.6; border: 0; border-radius: var(--r-2); color: var(--ink-2); font-size: var(--t-12); }
 .themes button[aria-pressed="true"] { color: var(--ink); font-weight: 700; }
 .swatch { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--ink-2); }
 .themes [aria-pressed="true"] .swatch { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -173,6 +174,7 @@ dialog.sheet.panel { inset: 0; max-width: none; width: 100%; height: 100dvh; max
 .swatch-sepia { background: #F5E8CD; }
 .swatch-night { background: #0D1626; }
 .swatch-black { background: #000000; }
+.swatch-bw { background: linear-gradient(135deg, #fff 50%, #000 50%); }
 .stepper { display: flex; align-items: center; justify-content: space-between; border-radius: var(--r-full); background: var(--tint); }
 .stepper button { border: 0; font-size: var(--t-20); padding-inline: var(--s-4); }
 .stepper output { font-weight: 700; }
@@ -181,7 +183,6 @@ dialog.sheet.panel { inset: 0; max-width: none; width: 100%; height: 100dvh; max
 .options { display: flex; padding: 2px; border-radius: var(--r-full); background: var(--tint); }
 .sheet .options button { flex: 1; min-width: 0; padding-inline: var(--s-1); border: 0; color: var(--ink-2); }
 .sheet .options button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 700; }
-.options [data-value="nastaliq"] { font-family: var(--font-nastaliq); line-height: 1.8; padding-block: 0; }
 
 /* ---------- Continue on phone ---------- */
 .share { display: flex; flex-direction: column; align-items: center; gap: var(--s-3); text-align: center; }
@@ -239,3 +240,36 @@ aside.pinned { width: 362px; flex: none; display: flex; flex-direction: column; 
   .slide { transition: none; }
   dialog.sheet[open], .bar.bottom.navy { animation: none; }
 }
+
+/* ---------- Font list ---------- */
+.fonts { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: var(--s-2); margin-top: var(--s-1); }
+.sheet .fonts button { min-width: 0; min-height: 52px; padding: var(--s-1) var(--s-2); border: 1px solid var(--line); border-radius: var(--r-2); }
+.sheet .fonts button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.font-name { max-width: 100%; height: auto; overflow: visible; fill: currentColor; stroke: none; }
+.sheet svg.font-name { stroke: none; fill: currentColor; }
+.font-text { font-size: var(--t-20); line-height: 1.8; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.own-fonts { list-style: none; margin: var(--s-2) 0 0; padding: 0; }
+.own-fonts li { display: flex; align-items: center; gap: var(--s-2); }
+.own-fonts bdi { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: var(--t-14); }
+.add-font .button { border-radius: var(--r-full); cursor: pointer; }
+.add-font:focus-within .button { outline: 3px solid var(--accent); outline-offset: 2px; }
+.add-font { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-1); margin-top: var(--s-2); }
+.hint { margin: 0; font-size: var(--t-14); color: var(--ink-2); }
+.font-error { margin: 0; font-size: var(--t-14); color: var(--warn); font-weight: 700; }
+
+/* ---------- Focused reading ---------- */
+@media (max-width: 899px) {
+  .reader.focus .surface { top: calc(16px + env(safe-area-inset-top)); }
+}
+.reader.focus .footer-progress { display: none; }
+.reading-guide { pointer-events: none; }
+.reading-guide i { position: absolute; left: 0; right: 0; background: var(--page); opacity: 0.74; }
+.reading-guide i:first-child { top: 0; }
+
+/* ---------- Reading settings outside a book ---------- */
+dialog.sheet.appearance .sheet-body { display: flex; flex-direction: column; gap: var(--s-3); padding-top: 0; }
+dialog.sheet.appearance .sheet-body > * { flex: none; }
+.preview { position: sticky; top: 0; z-index: 1; background: var(--raised); }
+.preview-text { max-height: 24dvh; overflow: hidden; padding-block: var(--s-3); border: 1px solid var(--line); border-radius: var(--r-2); background: var(--page); color: var(--ink); }
+@media (max-height: 560px) { .preview { position: static; } }
+.bar.bottom .chip { margin: 0 var(--s-1) var(--s-1); }

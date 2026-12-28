@@ -1,5 +1,6 @@
 import { render } from "preact";
 import { applyUiLang, uiLang } from "../lib/i18n";
+import "../lib/reading-fonts";
 import { applyTheme, loadSettings } from "../lib/settings";
 import { db, restoreSettings } from "../lib/store";
 import { Reader } from "./Reader";

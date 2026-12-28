@@ -3,7 +3,7 @@
  * one JSON file. A file is checked completely before anything is written, and
  * restoring only ever adds or moves forward in time.
  */
-import { FONTS, SIZES, THEMES, type Settings } from "./settings";
+import { FONTS, JAMEEL, OWN_FONT, SIZES, THEMES, type Settings } from "./settings";
 import { allPositions, db, loadPosition, readSetting, savePosition, writeSetting } from "./store";
 import type { Bookmark, Position } from "./types";
 
@@ -68,7 +68,10 @@ export const toBookmark = (value: unknown): Omit<Bookmark, "id"> => ({
 function type(value: unknown, script: "ur" | "en"): Settings["ur"] {
   const t = object(value, script);
   const out: Partial<Settings["ur"]> = {};
-  if (t.font !== undefined) out.font = oneOf(t.font, FONTS[script].map((f) => f.id), "font");
+  if (t.font !== undefined) {
+    // A reader's own font may not be on the restoring device; the usual face is used there.
+    out.font = typeof t.font === "string" && OWN_FONT.test(t.font) ? t.font : oneOf(t.font, [JAMEEL.id, ...FONTS[script].map((f) => f.id)], "font");
+  }
   if (t.size !== undefined) {
     out.size = number(t.size, SIZES[script].max, "size");
     if (out.size < SIZES[script].min) fail("size is too small");
@@ -76,6 +79,7 @@ function type(value: unknown, script: "ur" | "en"): Settings["ur"] {
   if (t.spacing !== undefined) out.spacing = oneOf(t.spacing, [0, 1, 2] as const, "spacing");
   if (t.margin !== undefined) out.margin = oneOf(t.margin, [0, 1, 2] as const, "margin");
   if (t.align !== undefined) out.align = oneOf(t.align, ["start", "justify"] as const, "align");
+  if (t.para !== undefined) out.para = oneOf(t.para, ["indent", "space"] as const, "para");
   return out as Settings["ur"];
 }
 
@@ -89,6 +93,8 @@ function settings(value: unknown): BackupSettings {
     if (v.theme !== undefined) reading.theme = oneOf(v.theme, THEMES, "theme");
     if (v.mode !== undefined) reading.mode = oneOf(v.mode, ["pages", "scroll"] as const, "mode");
     if (v.pinned !== undefined) reading.pinned = oneOf(v.pinned, [true, false], "pinned");
+    if (v.focus !== undefined) reading.focus = oneOf(v.focus, [true, false], "focus");
+    if (v.guide !== undefined) reading.guide = oneOf(v.guide, [true, false], "guide");
     if (v.ur !== undefined) reading.ur = type(v.ur, "ur");
     if (v.en !== undefined) reading.en = type(v.en, "en");
     out.settings = reading;

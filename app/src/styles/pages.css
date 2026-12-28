@@ -18,7 +18,15 @@
 .brand { display: flex; align-items: center; gap: var(--s-2); min-height: var(--touch); color: inherit; text-decoration: none; font-family: var(--font-literata); font-weight: 700; font-size: var(--t-16); }
 .brand span:lang(ur), html[lang="ur"] .brand span { font-family: var(--font-nastaliq); font-weight: 400; font-size: var(--t-20); line-height: 2.2; }
 .top-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: calc(var(--s-3) + env(safe-area-inset-top)) var(--s-4) var(--s-3); }
+.top-actions { display: flex; align-items: center; gap: var(--s-2); flex: none; }
+.shell .appearance-button { min-width: var(--touch); padding-inline: var(--s-3); }
 .side, .toolbar { display: none; }
+/* The smallest phones: keep the name on one line beside the two buttons. */
+@media (max-width: 374px) {
+  .top-bar { gap: var(--s-2); padding-inline: var(--s-3); }
+  .top-bar .brand { font-size: var(--t-14); gap: var(--s-1); white-space: nowrap; }
+  .shell .top-bar button { padding-inline: var(--s-2); }
+}
 
 .bottom-nav { position: fixed; z-index: 3; inset: auto 0 0 0; background: var(--ground); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
 .bottom-nav ul { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 640px; margin: 0 auto !important; }
@@ -174,6 +182,8 @@ dialog.sheet.ask .primary { background: var(--accent); }
   .dot-sepia::before { background: #f5e8cd; }
   .dot-night::before { background: #0d1626; }
   .dot-black::before { background: #000000; }
+  .dot-bw::before { background: linear-gradient(135deg, #fff 50%, #000 50%); }
+  .shell .side .appearance-button { background: transparent; border-color: transparent; color: var(--ink-2); padding-inline: var(--s-3); }
   .shell .side .lang-button { background: transparent; border-color: transparent; color: var(--ink-2); padding-inline: var(--s-3); }
 
   .shell main { width: 100%; padding: 0 var(--s-5) var(--s-7); }

@@ -6,11 +6,21 @@
 import type { Dir } from "../lib/types";
 
 export type Point = { block: number; offset: number };
-export type Layout = { mode: "pages" | "scroll"; dir: Dir; margin: number; fontPx: number; maxEm: number; minEm: number };
+export type Layout = {
+  mode: "pages" | "scroll";
+  dir: Dir;
+  margin: number;
+  fontPx: number;
+  maxEm: number; minEm: number;
+  /** Scroll mode with the reading guide: the height of its clear band, in pixels. */
+  band?: number;
+};
 
 export class Paginator {
   page = 0;
   columns = 1;
+  /** Where the reading guide's clear band starts below the top of the stage; 0 without it. */
+  private guideTop = 0;
   private width = 0;
   private stride = 0;
   private columnStride = 0;
@@ -64,6 +74,11 @@ export class Paginator {
       this.stage.style.clipPath = "";
     }
     this.stage.scrollLeft = 0;
+    const band = mode === "scroll" ? (options.band ?? 0) : 0;
+    this.guideTop = band ? Math.max(0, Math.round((this.stage.clientHeight - band) / 2)) : 0;
+    this.stage.dataset.band = String(band);
+    this.stage.dataset.eye = String(this.guideTop);
+    this.stage.dispatchEvent(new Event("relaid"));
   }
 
   private element(block: number) {
@@ -165,13 +180,14 @@ export class Paginator {
     let rect: DOMRect | undefined;
     for (let i = point.offset; i < length && !rect; i++) rect = this.charRect(nodes, i);
     rect ??= element.getBoundingClientRect();
-    this.stage.scrollTop += rect.top - this.stage.getBoundingClientRect().top - 4;
+    this.stage.scrollTop += rect.top - this.stage.getBoundingClientRect().top - 4 - this.guideTop;
   }
 
   /** The first character the reader can see. */
   firstVisible(): Point {
     const origin = this.flow.getBoundingClientRect();
-    const top = this.stage.getBoundingClientRect().top;
+    // Under the guide the reader is at the clear band, except before the page has scrolled that far.
+    const top = this.stage.getBoundingClientRect().top + Math.min(this.guideTop, this.stage.scrollTop);
     const reached =
       this.mode === "pages"
         ? (rect: DOMRect) => this.columnOf(rect, origin) >= this.page * this.columns

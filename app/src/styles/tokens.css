@@ -106,3 +106,28 @@
   --mark: #6A5415;
   --warn: #F0A092;
 }
+
+/* Black ink on white paper, no colour anywhere. */
+:root[data-theme="bw"] {
+  color-scheme: light;
+  --page: #FFFFFF;
+  --ground: #FFFFFF;
+  --raised: #FFFFFF;
+  --ink: #000000;
+  --ink-2: #000000;
+  --line: #BDBDBD;
+  --edge: #000000;
+  --accent: #000000;
+  --on-accent: #FFFFFF;
+  --gold: #000000;
+  --tint: #EBEBEB;
+  --mark: #D4D4D4;
+  --warn: #000000;
+  --navy: #FFFFFF;
+  --navy-raised: #FFFFFF;
+  --navy-ink: #000000;
+  --navy-ink-2: #000000;
+}
+[data-theme="bw"] :is(.cover, .logo, .flow img) { filter: grayscale(1); }
+[data-theme="bw"] :is(dialog.sheet, .bar, .marked, aside.pinned) { border: 1px solid #000; }
+[data-theme="bw"] .primary { background: #000; color: #fff; }
