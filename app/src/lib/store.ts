@@ -5,7 +5,7 @@
  */
 import Dexie, { type Table } from "dexie";
 import { newer } from "./position";
-import type { Book, Bookmark, Chapter, Position } from "./types";
+import type { Book, Bookmark, Chapter, Highlight, OwnFont, Position } from "./types";
 
 export type DeviceBook = Book & { addedAt: number; size: number; format?: "epub" | "pdf"; fileName?: string };
 export type Resource = { bookId: string; key: string; type: string; data: ArrayBuffer };
@@ -18,6 +18,10 @@ class Store extends Dexie {
   positions!: Table<Position, string>;
   bookmarks!: Table<Bookmark, number>;
   settings!: Table<{ key: string; value: unknown }, string>;
+  highlights!: Table<Highlight, number>;
+  /** The last place read in each chapter, so returning to one does not restart it. */
+  chapterPlaces!: Table<Position, [string, string]>;
+  fonts!: Table<OwnFont, string>;
 
   constructor() {
     super("khazana");
@@ -29,6 +33,11 @@ class Store extends Dexie {
       positions: "bookId, updatedAt",
       bookmarks: "++id, bookId",
       settings: "key",
+    });
+    this.version(2).stores({
+      highlights: "++id, bookId, [bookId+chapterId]",
+      chapterPlaces: "[bookId+chapterId], bookId",
+      fonts: "id",
     });
   }
 }
@@ -56,7 +65,11 @@ function setLocal(key: string, value: unknown) {
 export function savePosition(position: Position) {
   setLocal(POSITION_KEY + position.bookId, position);
   db.positions.put(position).catch((error) => console.error("Position not saved to database", error));
+  db.chapterPlaces.put(position).catch(() => {});
 }
+
+export const loadChapterPlace = (bookId: string, chapterId: string): Promise<Position | undefined> =>
+  db.chapterPlaces.get([bookId, chapterId]).catch(() => undefined);
 
 export async function loadPosition(bookId: string): Promise<Position | undefined> {
   const stored = await db.positions.get(bookId).catch(() => undefined);
@@ -93,7 +106,7 @@ export async function restoreSettings(keys: string[]) {
 }
 
 export async function deleteDeviceBook(bookId: string, alsoMarks: boolean) {
-  await db.transaction("rw", [db.books, db.files, db.chapters, db.resources, db.positions, db.bookmarks], async () => {
+  await db.transaction("rw", [db.books, db.files, db.chapters, db.resources, db.positions, db.bookmarks, db.highlights, db.chapterPlaces], async () => {
     await db.books.delete(bookId);
     await db.files.delete(bookId);
     await db.chapters.where("bookId").equals(bookId).delete();
@@ -101,6 +114,8 @@ export async function deleteDeviceBook(bookId: string, alsoMarks: boolean) {
     if (alsoMarks) {
       await db.positions.delete(bookId);
       await db.bookmarks.where("bookId").equals(bookId).delete();
+      await db.highlights.where("bookId").equals(bookId).delete();
+      await db.chapterPlaces.where("bookId").equals(bookId).delete();
     }
   });
   if (alsoMarks) {
