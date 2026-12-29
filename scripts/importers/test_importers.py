@@ -82,6 +82,31 @@ class Gutenberg(unittest.TestCase):
         ])
 
 
+class Scans(unittest.TestCase):
+    def test_pages_join_into_paragraphs_and_chapters(self):
+        pages = [
+            "<noinclude>running head</noinclude>start of a",
+            "paragraph{{nop}}\n{{center|Part two}}\nmore words",
+        ]
+        blocks = wikisource.to_blocks(wikisource.join_pages(pages))
+        self.assertEqual(blocks, ["start of a paragraph", "Part two", "more words"])
+        config = {"front": "Start", "headings": [{"at": "^Part two$", "title": "Two"}]}
+        self.assertEqual(wikisource.split_blocks(blocks, config),
+                         [("Start", ["start of a paragraph"]), ("Two", ["more words"])])
+        with self.assertRaises(ImportFailed):
+            wikisource.split_blocks(blocks, {"headings": [{"at": "absent", "title": "x"}]})
+
+    def test_long_titles_are_asked_for_in_small_groups(self):
+        titles = ["\u0627" * 100] * 30
+        groups = list(wikisource.batches(titles))
+        self.assertGreater(len(groups), 1)
+        self.assertEqual([t for g in groups for t in g], titles)
+
+    def test_italics_on_part_of_a_word_are_dropped(self):
+        self.assertEqual(gutenberg.emphasis("_Un_important, try_inger_, a _whole_ word"),
+                         "Unimportant, tryinger, a *whole* word")
+
+
 class Writing(unittest.TestCase):
     def test_rights_filter(self):
         self.assertEqual(rights_problems(meta(), 2026), [])

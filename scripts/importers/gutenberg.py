@@ -38,7 +38,11 @@ def body_of(text):
 
 def emphasis(text):
     text = text.replace("*", "∗").replace("<", "‹").replace(">", "›")
-    return re.sub(r"(?<!\w)_(?=\S)(.+?)(?<=\S)_(?!\w)", r"*\1*", text, flags=re.S)
+    # Italics on part of a word ("_Un_important") cannot be shown, so they are dropped.
+    part = r"_([A-Za-z'’]{1,20})_"
+    text = re.sub(rf"(?<=[A-Za-z0-9\-]){part}|{part}(?=[A-Za-z])", lambda m: m[1] or m[2], text)
+    text = re.sub(r"(?<!\w)_(?=\S)(.+?)(?<=\S)_(?!\w)", r"*\1*", text, flags=re.S)
+    return text.replace("_", "")
 
 
 def paragraph(lines):
