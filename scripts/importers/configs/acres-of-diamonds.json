@@ -1,5 +1,8 @@
 {
   "ebook": 34258,
+  "remove": [
+    "(?s)\\n(?:[ \\t]*\\*){3,}\\s*Transcriber's Note:.*"
+  ],
   "body_start": "^\\s*When going down the Tigris",
   "chapters": [
     {
@@ -28,6 +31,6 @@
     "rights": "public-domain",
     "rights_evidence": null,
     "proofread": false,
-    "text_version": 1
+    "text_version": 2
   }
 }

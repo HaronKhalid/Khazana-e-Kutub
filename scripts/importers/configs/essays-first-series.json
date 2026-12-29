@@ -109,9 +109,11 @@
     "rights": "public-domain",
     "rights_evidence": null,
     "proofread": false,
-    "text_version": 1
+    "text_version": 2
   },
   "remove": [
-    "(?im)^\\s*next volume\\s*$"
+    "(?im)^\\s*next volume\\s*$",
+    "(?m)^[ \\t]+\\[\\d+\\] .*(\\n[ \\t]+\\S.*)*$",
+    "\\[\\d+\\]"
   ]
 }
