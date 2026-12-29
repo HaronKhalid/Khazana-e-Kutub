@@ -104,6 +104,22 @@ function Drawing({ kind, art }: { kind: (typeof DRAWINGS)[number]; art: string }
   );
 }
 
+/**
+ * About how wide the longest word is, in ems of the cover's bold serif or of
+ * Nastaliq. The title is sized from it so that no word is ever broken in two.
+ */
+export function longestWord(title: string, rtl: boolean): number {
+  const width = (char: string) => {
+    if (/\p{M}/u.test(char)) return 0;
+    if (rtl) return 0.5;
+    if (/[MWm]/.test(char)) return 1;
+    if (/[fijlrtI.,:;'’!()]/.test(char)) return 0.44;
+    if (/[\p{Lu}w]/u.test(char)) return 0.84;
+    return 0.66;
+  };
+  return Math.max(1, ...title.split(/[\s-]+/).map((word) => [...word].reduce((sum, c) => sum + width(c), 0)));
+}
+
 /** Decorative: whatever shows a cover also says the title as text, or passes `label`. */
 export function Cover(props: { title: string; author: string; lang: string; label?: string }) {
   const { drawing, colour } = coverLook(props.title, props.author, props.lang);
@@ -113,7 +129,7 @@ export function Cover(props: { title: string; author: string; lang: string; labe
       class={`cover cover-${drawing}${props.title.length > 28 ? " cover-long" : ""}`}
       data-spine={rtl ? "right" : "left"}
       data-colour={colour.name}
-      style={{ backgroundColor: colour.back, color: colour.ink }}
+      style={{ backgroundColor: colour.back, color: colour.ink, "--word": longestWord(props.title, rtl).toFixed(2) }}
       {...(props.label ? { role: "img", "aria-label": props.label } : { "aria-hidden": "true" })}
     >
       <Drawing kind={drawing} art={colour.art} />

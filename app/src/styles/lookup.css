@@ -27,7 +27,10 @@ dialog.sheet.lookup-sheet { overflow-wrap: anywhere; }
 .lookup-urdu { margin-top: var(--s-3); }
 .lookup-urdu ul { display: grid; gap: var(--s-2); margin: var(--s-2) 0 0; padding: 0; list-style: none; }
 .lookup-urdu li { display: flex; align-items: center; gap: var(--s-3); }
-.lookup-urdu button { font-size: var(--t-16); }
+/* The word is never broken: the line beside it wraps instead. */
+.lookup-urdu button { flex: none; max-width: 60%; font-size: var(--t-16); }
+.lookup-urdu small { min-width: 0; }
+.lookup-input::placeholder { font-size: var(--t-14); }
 .lookup-urdu small { color: var(--ink-2); font-size: var(--t-14); }
 .lookup-also { margin-top: var(--s-4); }
 .lookup-none { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); }
@@ -39,6 +42,7 @@ dialog.sheet.lookup-sheet { overflow-wrap: anywhere; }
 .lookup-yours ul { display: flex; flex-wrap: wrap; gap: var(--s-2); max-height: 200px; margin: var(--s-3) 0; padding: 0; overflow-y: auto; list-style: none; }
 .lookup-yours li { display: flex; max-width: 100%; border-radius: var(--r-full); background: var(--tint); }
 .lookup-yours li button { min-width: 0; border: 0; }
+.lookup-yours li button.icon { flex: none; min-width: var(--touch); }
 .lookup-yours li svg { width: 16px; height: 16px; color: var(--ink-2); }
 .lookup-sheet .lookup-clear { border: 0; color: var(--ink-2); font-weight: 700; }
 .lookup-keep { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); margin-top: var(--s-4); }

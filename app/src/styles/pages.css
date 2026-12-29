@@ -62,11 +62,13 @@
 .cover-moon .cover-text { top: auto; bottom: 8%; }
 .cover-stars .cover-text, .cover-arches .cover-text { top: 50%; translate: 0 -50%; max-height: 56%; }
 .cover-arches .cover-text { top: 58%; left: 18%; right: 18%; }
-.cover-title { font-family: var(--font-literata); font-weight: 700; font-size: 12.5cqw; line-height: 1.2; overflow-wrap: break-word; }
+.cover-arches { --room: 64cqw; }
+/* --word is the longest word's width in ems: a long one shrinks the whole title rather than break. */
+.cover-title { font-family: var(--font-literata); font-weight: 700; font-size: min(var(--size, 12.5cqw), var(--room, 80cqw) / var(--word, 1)); line-height: 1.2; overflow-wrap: break-word; }
 .cover-author { font-family: var(--font-ui); font-size: 7cqw; line-height: 1.4; }
-.cover-long .cover-title { font-size: 10cqw; }
-.cover-text:lang(ur) .cover-title { font-family: var(--font-nastaliq); font-weight: 400; font-size: 14cqw; line-height: 2.1; }
-.cover-long .cover-text:lang(ur) .cover-title { font-size: 11cqw; }
+.cover-long .cover-title { --size: 10cqw; }
+.cover-text:lang(ur) .cover-title { font-family: var(--font-nastaliq); font-weight: 400; --size: 14cqw; line-height: 2.1; }
+.cover-long .cover-text:lang(ur) .cover-title { --size: 11cqw; }
 .cover-text:lang(ur) .cover-author { font-family: var(--font-ui-ur); }
 
 /* ---------- Book tiles ---------- */
@@ -97,7 +99,9 @@
 .resume-row .cover { flex: none; width: 52px; }
 .resume-row .cover-text { display: none; }
 .resume-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--s-1); }
-.resume-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 700; font-size: var(--t-14); line-height: 1.9; text-align: left; }
+/* Two lines before a title is cut short. */
+.resume-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font-weight: 700; font-size: var(--t-14); line-height: 1.5; text-align: left; }
+.resume-title:lang(ur) { line-height: 1.9; }
 html[dir="rtl"] .resume-title { text-align: right; }
 .resume-row .unlist { flex: none; align-self: flex-start; color: var(--ink-2); }
 .continue-title { font-family: var(--font-literata); font-size: var(--t-20); font-weight: 700; overflow-wrap: anywhere; }
@@ -114,7 +118,7 @@ html[dir="rtl"] .resume-title { text-align: right; }
 svg.ribbon { width: 16px; height: 16px; fill: var(--gold); stroke: var(--gold); }
 .shelf-section { margin-top: var(--s-6); }
 .shelf-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
-.shelf-head a { display: inline-flex; align-items: center; min-height: var(--touch); color: var(--ink-2); font-size: var(--t-14); text-decoration: none; }
+.shelf-head a { display: inline-flex; align-items: center; justify-content: flex-end; flex: none; min-width: var(--touch); min-height: var(--touch); color: var(--ink-2); font-size: var(--t-14); text-decoration: none; }
 .row-shelf { display: flex; gap: var(--s-4); overflow-x: auto; padding: var(--s-2) var(--s-1) var(--s-4) !important; scroll-snap-type: x proximity; }
 .row-shelf li { flex: 0 0 clamp(112px, 30vw, 132px); scroll-snap-align: start; }
 .home-more { display: flex; flex-direction: column; align-items: center; gap: var(--s-3); margin-top: var(--s-6); }
@@ -177,6 +181,54 @@ svg.ribbon { width: 16px; height: 16px; fill: var(--gold); stroke: var(--gold); 
 dialog.sheet.ask .sheet-body button { width: 100%; border-radius: var(--r-full); }
 dialog.sheet.ask .primary { background: var(--accent); }
 
+/* ---------- Phones: smaller boxes, so more of the library fits a screen ---------- */
+/* A cover too small for a readable author name leaves it to the line under it. */
+@container (max-width: 110px) { .cover-author { display: none; } }
+@media (max-width: 599px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4) var(--s-3); }
+  .tile .cover { margin-bottom: var(--s-2); box-shadow: 0 3px 10px rgb(0 0 0 / 0.14); }
+  .tile-title { font-size: 0.8125rem; line-height: 1.4; }
+  .row-shelf { gap: var(--s-3); }
+  .row-shelf li { flex-basis: clamp(92px, 27vw, 132px); }
+  .filters { margin-bottom: var(--s-4); }
+  .filters .chips { width: 100%; }
+  .filters select { flex: 1 1 130px; min-width: 0; padding-inline: var(--s-3); }
+  .book-cover { padding-block: var(--s-4); }
+  .book-cover .cover { width: clamp(128px, 40vw, 180px); }
+  .continue { grid-template-columns: clamp(72px, 24vw, 96px) minmax(0, 1fr); gap: var(--s-3); padding: var(--s-3); }
+  .marked { padding: var(--s-4); }
+  .empty { padding-block: var(--s-5); }
+}
+/* A narrow phone gives the name the whole row, and puts "Read" under it. */
+@media (max-width: 479px) {
+  .own-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--s-3); row-gap: var(--s-2); }
+  .own-list .badge { width: 40px; height: 56px; grid-row: 1 / 3; align-self: start; }
+  .own-list .button { grid-column: 2; grid-row: 2; justify-self: start; }
+  .own-list li > button.icon { grid-column: 3; grid-row: 1; align-self: start; }
+}
+
+/* ---------- Tablets and up: the cover beside the facts ---------- */
+@media (min-width: 600px) {
+  .book-page { display: grid; grid-template-columns: minmax(180px, 30%) minmax(0, 1fr); column-gap: var(--s-5); align-items: start; }
+  .book-page .back { grid-column: 1 / -1; justify-self: start; }
+  .book-cover { padding: var(--s-5) var(--s-4); }
+  .book-cover .cover { width: min(180px, 100%); }
+  .book-info h1 { margin-top: 0 !important; }
+  .book-info .actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .save-error { width: 100%; }
+}
+
+/* A phone on its side: the bars give height back to the page. */
+@media (max-width: 899px) and (max-height: 500px) {
+  .top-bar { padding-block: var(--s-1); padding-top: calc(var(--s-1) + env(safe-area-inset-top)); }
+  .bottom-nav a { flex-direction: row; gap: var(--s-2); min-height: 48px; }
+  .shell main { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .continue > .cover, .continue > .continue-cover .cover { max-width: 80px; }
+  .continue-body { flex-direction: row; align-items: center; }
+  .continue-body .passage { flex: 1; min-width: 0; }
+  .continue-body .button { flex: none; }
+}
+
 /* ---------- Wide screens: navigation at the side ---------- */
 @media (min-width: 900px) {
   .shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); }
@@ -191,7 +243,8 @@ dialog.sheet.ask .primary { background: var(--accent); }
   .reading-now .cover-text { display: none; }
   .reading-now a > span:last-child { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--s-1); }
   .reading-now .meta { font-size: var(--t-12); }
-  .reading-now bdi { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.9; text-align: left; }
+  .reading-now bdi { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; line-height: 1.5; text-align: left; }
+  .reading-now bdi:lang(ur) { line-height: 1.9; }
   html[dir="rtl"] .reading-now bdi { text-align: right; }
   .side-foot { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); }
   .theme-dots { display: flex; }
@@ -220,11 +273,10 @@ dialog.sheet.ask .primary { background: var(--accent); }
   .continue-body { grid-column: 2; align-items: flex-start; }
   .row-shelf li { flex-basis: 130px; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
-  .book-page { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: var(--s-6); align-items: start; }
-  .book-page .back { grid-column: 1 / -1; justify-self: start; }
-  .book-info h1 { margin-top: 0 !important; }
-  .book-info .actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
-  .save-error { width: 100%; }
+  .book-page { grid-template-columns: 300px minmax(0, 1fr); column-gap: var(--s-6); }
   .own-columns { grid-template-columns: minmax(0, 1fr) 280px; }
   .drop-hint { display: block; }
+}
+@media (min-width: 1360px) {
+  .shell main { max-width: 1200px; }
 }
