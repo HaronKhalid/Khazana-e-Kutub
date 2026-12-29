@@ -1,11 +1,11 @@
-import { useContext } from "preact/hooks";
+import { useContext, useState } from "preact/hooks";
 import { Shell } from "../components/Shell";
-import { categoryName, pageText, percent } from "../lib/strings/pages";
-import type { Book, Bookmark, Position } from "../lib/types";
-import { Cover } from "../ui/Cover";
+import { categoryName, pageText } from "../lib/strings/pages";
+import type { Book } from "../lib/types";
 import { Logo } from "../ui/Logo";
 import { BookTile } from "./BookTile";
-import { base, chapterNumber, libraryHref, readHref, useShelf, useUiLang } from "./common";
+import { base, libraryHref, readHref, useShelf, useUiLang } from "./common";
+import { inProgress, LatestCard, MoreReading, Removed, type Reading } from "./ContinueReading";
 import { BookIcon, RibbonIcon, UploadIcon } from "./icons";
 import { OpenerContext } from "./opener";
 import { SearchField } from "./SearchField";
@@ -28,43 +28,18 @@ function Body({ books }: { books: Book[] }) {
 
   const all: Book[] = [...books, ...(shelf?.own ?? [])];
   const find = (id: string) => all.find((b) => b.id === id);
-  const latest = <T extends Position | Bookmark>(list: T[] = []) => {
-    for (const item of list) {
-      const book = find(item.bookId);
-      if (book) return { item, book };
-    }
-  };
-  const current = latest(shelf?.positions);
-  const marked = latest(shelf?.bookmarks.filter((b) => b.snippet));
-  const chapter = current && chapterNumber(current.book, current.item.chapterId);
+  const [removed, setRemoved] = useState<Reading | null>(null);
+  const [current, ...others] = inProgress(shelf?.reading ?? [], find);
+  const mark = shelf?.bookmarks.find((b) => b.snippet && find(b.bookId));
+  const marked = mark && { item: mark, book: find(mark.bookId)! };
 
   return (
     <div class="home">
       <h1 class="visually-hidden">{t("home")}</h1>
+      <Removed item={removed} lang={lang} onUndo={() => setRemoved(null)} />
       {(current || marked) && (
         <div class="lead">
-          {current && (
-            <section class="continue">
-              <Cover title={current.book.title} author={current.book.author} lang={current.book.lang} />
-              <div class="continue-head">
-                <h2>{t("continueReading")}</h2>
-                <p class="continue-title"><bdi lang={current.book.lang}>{current.book.title}</bdi></p>
-                <p class="meta">
-                  {chapter && `${t("chapter", { n: chapter })}${lang === "ur" ? "، " : ", "}`}
-                  {percent(lang, current.item.fraction)}
-                </p>
-                <span class="bar-line" aria-hidden="true">
-                  <span style={{ width: `${current.item.fraction * 100}%` }} />
-                </span>
-              </div>
-              <div class="continue-body">
-                {current.item.snippet && (
-                  <p class="passage" lang={current.book.lang} dir={current.book.dir}>{current.item.snippet.trim()}…</p>
-                )}
-                <a class="button primary" href={readHref(current.book.id)}>{t("resumeHere")}</a>
-              </div>
-            </section>
-          )}
+          {current && <LatestCard item={current} lang={lang} onRemoved={setRemoved} />}
           {marked && (
             <a class="marked" href={readHref(marked.book.id)}>
               <Logo size={150} />
@@ -76,6 +51,7 @@ function Body({ books }: { books: Book[] }) {
               </span>
             </a>
           )}
+          <MoreReading items={others} lang={lang} onRemoved={setRemoved} />
         </div>
       )}
 

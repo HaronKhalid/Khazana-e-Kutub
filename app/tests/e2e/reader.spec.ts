@@ -47,7 +47,7 @@ test("the same sentence stays through settings, rotation and reopening", async (
   expect(await onScreen(page, position.snippet), "rotated back").toBe(true);
 
   await page.goto("./");
-  await page.locator(".continue a").click();
+  await page.locator(".continue a.primary").click();
   await expect(page.locator(".message")).toHaveCount(0);
   await page.waitForTimeout(400);
   expect(await onScreen(page, position.snippet), "reopened").toBe(true);

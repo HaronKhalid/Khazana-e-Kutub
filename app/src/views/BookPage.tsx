@@ -92,9 +92,11 @@ export function BookPage({ book }: { book: Book }) {
           <ol class="chapter-list">
             {book.chapters.map((chapter, i) => (
               <li key={chapter.id} aria-current={at === i + 1 ? "true" : undefined}>
-                <span class="chapter-number">{num(lang, i + 1)}</span>
-                <span class="chapter-title"><bdi {...own}>{chapter.title}</bdi></span>
-                <span class="meta">{t("minutes", { n: chapter.minutes ?? 1 })}</span>
+                <a href={`${readHref(book.id)}&c=${encodeURIComponent(chapter.id)}`}>
+                  <span class="chapter-number">{num(lang, i + 1)}</span>
+                  <span class="chapter-title"><bdi {...own}>{chapter.title}</bdi></span>
+                  <span class="meta">{t("minutes", { n: chapter.minutes ?? 1 })}</span>
+                </a>
               </li>
             ))}
           </ol>

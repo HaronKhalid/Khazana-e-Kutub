@@ -5,13 +5,13 @@ import { translator, type UiLang } from "../lib/i18n";
 import { loadSettings, saveSettings, THEMES, type Settings, type Theme } from "../lib/settings";
 import { pageText, percent } from "../lib/strings/pages";
 import { typeStrings } from "../lib/strings/type";
-import type { Book, Position } from "../lib/types";
 import { findBook } from "../reader/content";
 import { Cover } from "../ui/Cover";
 import { Logo } from "../ui/Logo";
 import { base, readHref, switchLang, useShelf, useUiLang } from "../views/common";
 import { BookIcon, FolderIcon, HomeIcon, LibraryIcon, UploadIcon } from "../views/icons";
 import { OpenerContext, OpenStatus, useOpener } from "../views/opener";
+import { inProgress, whereText, type Reading } from "../views/ContinueReading";
 import { SearchField } from "../views/SearchField";
 
 export type Section = "home" | "library" | "my-books" | "contribute";
@@ -27,17 +27,13 @@ const LINKS = [
 
 function ReadingNow({ lang }: { lang: UiLang }) {
   const shelf = useShelf();
-  const [items, setItems] = useState<{ book: Book; position: Position }[]>([]);
+  const [items, setItems] = useState<Reading[]>([]);
   useEffect(() => {
     if (!shelf) return;
     let live = true;
-    void Promise.all(
-      shelf.positions.slice(0, 6).map(async (position) => ({
-        position,
-        book: await findBook(position.bookId).catch(() => undefined),
-      })),
-    ).then((found) => {
-      if (live) setItems(found.filter((x): x is { book: Book; position: Position } => !!x.book).slice(0, 3));
+    const listed = shelf.reading.slice(0, 10);
+    void Promise.all(listed.map((p) => findBook(p.bookId).catch(() => undefined))).then((books) => {
+      if (live) setItems(inProgress(listed, (id) => books.find((b) => b?.id === id)).slice(0, 5));
     });
     return () => void (live = false);
   }, [shelf]);
@@ -46,19 +42,23 @@ function ReadingNow({ lang }: { lang: UiLang }) {
     <section class="reading-now">
       <h2>{pageText(lang)("readingNow")}</h2>
       <ul>
-        {items.map(({ book, position }) => (
+        {items.map((item) => {
+          const { book, position } = item;
+          return (
           <li key={book.id}>
             <a href={readHref(book.id)}>
               <Cover title={book.title} author={book.author} lang={book.lang} />
               <span>
                 <bdi lang={book.lang}>{book.title}</bdi>
+                <span class="meta">{whereText(lang, item)}</span>
                 <span class="bar-line" role="img" aria-label={percent(lang, position.fraction)}>
                   <span style={{ width: `${position.fraction * 100}%` }} />
                 </span>
               </span>
             </a>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </section>
   );

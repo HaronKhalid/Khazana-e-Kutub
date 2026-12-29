@@ -5,6 +5,7 @@ export const readerStrings = makeTranslator({
   search: ["Search", "تلاش"],
   chapter: ["Chapter", "باب"],
   min: ["min", "منٹ"],
+  chapterStart: ["Start of chapter", "باب کا شروع"],
   noBookmarks: ["No bookmarks yet", "ابھی کوئی نشانی نہیں"],
   noBookmarksHint: ["Bookmark a page and its first line appears here.", "صفحے پر نشانی لگائیں تو وہ سطر یہاں نظر آئے گی۔"],
   failedTitle: ["This chapter did not open", "یہ باب نہیں کھلا"],
