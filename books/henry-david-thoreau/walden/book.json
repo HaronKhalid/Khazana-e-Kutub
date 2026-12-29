@@ -1,0 +1,25 @@
+{
+  "id": "walden",
+  "title": "Walden",
+  "title_roman": "Walden",
+  "aliases": [],
+  "author": "Henry David Thoreau",
+  "author_roman": "Henry David Thoreau",
+  "author_died": 1862,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1854,
+  "lang": "en",
+  "categories": [
+    "nature",
+    "philosophy",
+    "classic"
+  ],
+  "description": "Two years of simple, attentive living beside a pond, with the essay Civil Disobedience.",
+  "source_url": "https://www.gutenberg.org/ebooks/205",
+  "source_edition": "Project Gutenberg eBook 205",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

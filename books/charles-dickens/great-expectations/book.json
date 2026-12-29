@@ -1,0 +1,24 @@
+{
+  "id": "great-expectations",
+  "title": "Great Expectations",
+  "title_roman": "Great Expectations",
+  "aliases": [],
+  "author": "Charles Dickens",
+  "author_roman": "Charles Dickens",
+  "author_died": 1870,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1861,
+  "lang": "en",
+  "categories": [
+    "novel",
+    "classic"
+  ],
+  "description": "Pip, a poor orphan, comes into money and learns what it costs.",
+  "source_url": "https://www.gutenberg.org/ebooks/1400",
+  "source_edition": "Project Gutenberg eBook 1400",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

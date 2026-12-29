@@ -1,0 +1,24 @@
+{
+  "id": "sense-and-sensibility",
+  "title": "Sense and Sensibility",
+  "title_roman": "Sense and Sensibility",
+  "aliases": [],
+  "author": "Jane Austen",
+  "author_roman": "Jane Austen",
+  "author_died": 1817,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1811,
+  "lang": "en",
+  "categories": [
+    "novel",
+    "classic"
+  ],
+  "description": "Two sisters, one sensible and one passionate, look for love and security.",
+  "source_url": "https://www.gutenberg.org/ebooks/161",
+  "source_edition": "Project Gutenberg eBook 161",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

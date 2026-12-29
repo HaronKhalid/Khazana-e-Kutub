@@ -42,9 +42,9 @@ test("home: shelves, search, theme and language, with nothing sideways", async (
   expect(await noSidewaysScroll(page)).toBe(true);
   await page.getByRole("button", { name: "English" }).click();
 
-  await search(page).fill("james");
+  await search(page).fill("kahlil");
   await search(page).press("Enter");
-  await expect(page).toHaveURL(/library\/\?q=james$/);
+  await expect(page).toHaveURL(/library\/\?q=kahlil$/);
   await expect(page.locator(".grid .tile")).toHaveCount(1);
 });
 

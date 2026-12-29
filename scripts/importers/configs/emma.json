@@ -1,0 +1,365 @@
+{
+  "ebook": 158,
+  "body_start": "^\\s*CHAPTER\\ I\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "CHAPTER I"
+      ],
+      "title": "Chapter 1"
+    },
+    {
+      "at": [
+        "CHAPTER II"
+      ],
+      "title": "Chapter 2"
+    },
+    {
+      "at": [
+        "CHAPTER III"
+      ],
+      "title": "Chapter 3"
+    },
+    {
+      "at": [
+        "CHAPTER IV"
+      ],
+      "title": "Chapter 4"
+    },
+    {
+      "at": [
+        "CHAPTER V"
+      ],
+      "title": "Chapter 5"
+    },
+    {
+      "at": [
+        "CHAPTER VI"
+      ],
+      "title": "Chapter 6"
+    },
+    {
+      "at": [
+        "CHAPTER VII"
+      ],
+      "title": "Chapter 7"
+    },
+    {
+      "at": [
+        "CHAPTER VIII"
+      ],
+      "title": "Chapter 8"
+    },
+    {
+      "at": [
+        "CHAPTER IX"
+      ],
+      "title": "Chapter 9"
+    },
+    {
+      "at": [
+        "CHAPTER X"
+      ],
+      "title": "Chapter 10"
+    },
+    {
+      "at": [
+        "CHAPTER XI"
+      ],
+      "title": "Chapter 11"
+    },
+    {
+      "at": [
+        "CHAPTER XII"
+      ],
+      "title": "Chapter 12"
+    },
+    {
+      "at": [
+        "CHAPTER XIII"
+      ],
+      "title": "Chapter 13"
+    },
+    {
+      "at": [
+        "CHAPTER XIV"
+      ],
+      "title": "Chapter 14"
+    },
+    {
+      "at": [
+        "CHAPTER XV"
+      ],
+      "title": "Chapter 15"
+    },
+    {
+      "at": [
+        "CHAPTER XVI"
+      ],
+      "title": "Chapter 16"
+    },
+    {
+      "at": [
+        "CHAPTER XVII"
+      ],
+      "title": "Chapter 17"
+    },
+    {
+      "at": [
+        "CHAPTER XVIII"
+      ],
+      "title": "Chapter 18"
+    },
+    {
+      "at": [
+        "CHAPTER I"
+      ],
+      "title": "Chapter 19"
+    },
+    {
+      "at": [
+        "CHAPTER II"
+      ],
+      "title": "Chapter 20"
+    },
+    {
+      "at": [
+        "CHAPTER III"
+      ],
+      "title": "Chapter 21"
+    },
+    {
+      "at": [
+        "CHAPTER IV"
+      ],
+      "title": "Chapter 22"
+    },
+    {
+      "at": [
+        "CHAPTER V"
+      ],
+      "title": "Chapter 23"
+    },
+    {
+      "at": [
+        "CHAPTER VI"
+      ],
+      "title": "Chapter 24"
+    },
+    {
+      "at": [
+        "CHAPTER VII"
+      ],
+      "title": "Chapter 25"
+    },
+    {
+      "at": [
+        "CHAPTER VIII"
+      ],
+      "title": "Chapter 26"
+    },
+    {
+      "at": [
+        "CHAPTER IX"
+      ],
+      "title": "Chapter 27"
+    },
+    {
+      "at": [
+        "CHAPTER X"
+      ],
+      "title": "Chapter 28"
+    },
+    {
+      "at": [
+        "CHAPTER XI"
+      ],
+      "title": "Chapter 29"
+    },
+    {
+      "at": [
+        "CHAPTER XII"
+      ],
+      "title": "Chapter 30"
+    },
+    {
+      "at": [
+        "CHAPTER XIII"
+      ],
+      "title": "Chapter 31"
+    },
+    {
+      "at": [
+        "CHAPTER XIV"
+      ],
+      "title": "Chapter 32"
+    },
+    {
+      "at": [
+        "CHAPTER XV"
+      ],
+      "title": "Chapter 33"
+    },
+    {
+      "at": [
+        "CHAPTER XVI"
+      ],
+      "title": "Chapter 34"
+    },
+    {
+      "at": [
+        "CHAPTER XVII"
+      ],
+      "title": "Chapter 35"
+    },
+    {
+      "at": [
+        "CHAPTER XVIII"
+      ],
+      "title": "Chapter 36"
+    },
+    {
+      "at": [
+        "CHAPTER I"
+      ],
+      "title": "Chapter 37"
+    },
+    {
+      "at": [
+        "CHAPTER II"
+      ],
+      "title": "Chapter 38"
+    },
+    {
+      "at": [
+        "CHAPTER III"
+      ],
+      "title": "Chapter 39"
+    },
+    {
+      "at": [
+        "CHAPTER IV"
+      ],
+      "title": "Chapter 40"
+    },
+    {
+      "at": [
+        "CHAPTER V"
+      ],
+      "title": "Chapter 41"
+    },
+    {
+      "at": [
+        "CHAPTER VI"
+      ],
+      "title": "Chapter 42"
+    },
+    {
+      "at": [
+        "CHAPTER VII"
+      ],
+      "title": "Chapter 43"
+    },
+    {
+      "at": [
+        "CHAPTER VIII"
+      ],
+      "title": "Chapter 44"
+    },
+    {
+      "at": [
+        "CHAPTER IX"
+      ],
+      "title": "Chapter 45"
+    },
+    {
+      "at": [
+        "CHAPTER X"
+      ],
+      "title": "Chapter 46"
+    },
+    {
+      "at": [
+        "CHAPTER XI"
+      ],
+      "title": "Chapter 47"
+    },
+    {
+      "at": [
+        "CHAPTER XII"
+      ],
+      "title": "Chapter 48"
+    },
+    {
+      "at": [
+        "CHAPTER XIII"
+      ],
+      "title": "Chapter 49"
+    },
+    {
+      "at": [
+        "CHAPTER XIV"
+      ],
+      "title": "Chapter 50"
+    },
+    {
+      "at": [
+        "CHAPTER XV"
+      ],
+      "title": "Chapter 51"
+    },
+    {
+      "at": [
+        "CHAPTER XVI"
+      ],
+      "title": "Chapter 52"
+    },
+    {
+      "at": [
+        "CHAPTER XVII"
+      ],
+      "title": "Chapter 53"
+    },
+    {
+      "at": [
+        "CHAPTER XVIII"
+      ],
+      "title": "Chapter 54"
+    },
+    {
+      "at": [
+        "CHAPTER XIX"
+      ],
+      "title": "Chapter 55"
+    }
+  ],
+  "meta": {
+    "id": "emma",
+    "title": "Emma",
+    "title_roman": "Emma",
+    "aliases": [],
+    "author": "Jane Austen",
+    "author_roman": "Jane Austen",
+    "author_died": 1817,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1815,
+    "lang": "en",
+    "categories": [
+      "novel",
+      "classic"
+    ],
+    "description": "A clever, comfortable young woman tries to arrange other people's marriages.",
+    "source_url": "https://www.gutenberg.org/ebooks/158",
+    "source_edition": "Project Gutenberg eBook 158",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "remove": [
+    "(?m)^\\s*(?:THE END|The End|FINIS|Finis)\\.?\\s*$",
+    "(?m)^\\s*VOLUME I+\\.?\\s*$",
+    "(?m)^\\s*END OF THE \\w+ VOLUME\\s*$"
+  ]
+}

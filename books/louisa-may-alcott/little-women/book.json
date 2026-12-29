@@ -1,0 +1,25 @@
+{
+  "id": "little-women",
+  "title": "Little Women",
+  "title_roman": "Little Women",
+  "aliases": [],
+  "author": "Louisa May Alcott",
+  "author_roman": "Louisa May Alcott",
+  "author_died": 1888,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1868,
+  "lang": "en",
+  "categories": [
+    "novel",
+    "children",
+    "classic"
+  ],
+  "description": "Four sisters grow up during and after the American Civil War.",
+  "source_url": "https://www.gutenberg.org/ebooks/514",
+  "source_edition": "Project Gutenberg eBook 514",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

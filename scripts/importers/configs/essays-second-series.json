@@ -1,0 +1,89 @@
+{
+  "ebook": 2945,
+  "body_start": "^\\s*THE\\ POET\\.\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "THE POET."
+      ],
+      "title": "The Poet"
+    },
+    {
+      "at": [
+        "EXPERIENCE."
+      ],
+      "title": "Experience"
+    },
+    {
+      "at": [
+        "CHARACTER."
+      ],
+      "title": "Character"
+    },
+    {
+      "at": [
+        "MANNERS."
+      ],
+      "title": "Manners"
+    },
+    {
+      "at": [
+        "GIFTS."
+      ],
+      "title": "Gifts"
+    },
+    {
+      "at": [
+        "NATURE."
+      ],
+      "title": "Nature"
+    },
+    {
+      "at": [
+        "POLITICS."
+      ],
+      "title": "Politics"
+    },
+    {
+      "at": [
+        "NOMINALIST AND REALIST."
+      ],
+      "title": "Nominalist and Realist"
+    },
+    {
+      "at": [
+        "NEW ENGLAND REFORMERS."
+      ],
+      "title": "New England Reformers"
+    }
+  ],
+  "meta": {
+    "id": "essays-second-series",
+    "title": "Essays: Second Series",
+    "title_roman": "Essays: Second Series",
+    "aliases": [],
+    "author": "Ralph Waldo Emerson",
+    "author_roman": "Ralph Waldo Emerson",
+    "author_died": 1882,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1844,
+    "lang": "en",
+    "categories": [
+      "essays",
+      "classic"
+    ],
+    "description": "Emerson's essays on the poet, experience, character, nature and more.",
+    "source_url": "https://www.gutenberg.org/ebooks/2945",
+    "source_edition": "Project Gutenberg eBook 2945",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "remove": [
+    "(?m)^\\s*[IVX]+\\. [A-Z ]+\\.\\s*$",
+    "(?m)^NEW ENGLAND REFORMERS\\.\\s*\\n(?=\\s*\\n\\s*A Lecture)",
+    "(?m)^\\s*(?:THE END|The End|FINIS|Finis)\\.?\\s*$"
+  ]
+}

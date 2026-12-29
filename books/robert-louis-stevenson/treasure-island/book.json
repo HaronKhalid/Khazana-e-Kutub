@@ -1,0 +1,25 @@
+{
+  "id": "treasure-island",
+  "title": "Treasure Island",
+  "title_roman": "Treasure Island",
+  "aliases": [],
+  "author": "Robert Louis Stevenson",
+  "author_roman": "Robert Louis Stevenson",
+  "author_died": 1894,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1883,
+  "lang": "en",
+  "categories": [
+    "novel",
+    "children",
+    "classic"
+  ],
+  "description": "Jim Hawkins sails after buried gold with Long John Silver.",
+  "source_url": "https://www.gutenberg.org/ebooks/120",
+  "source_edition": "Project Gutenberg eBook 120",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

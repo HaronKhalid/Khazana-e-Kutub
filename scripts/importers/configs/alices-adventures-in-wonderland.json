@@ -1,0 +1,118 @@
+{
+  "ebook": 11,
+  "body_start": "^\\s*CHAPTER\\ I\\.\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "CHAPTER I.",
+        "Down the Rabbit-Hole"
+      ],
+      "title": "Chapter 1: Down the Rabbit-Hole"
+    },
+    {
+      "at": [
+        "CHAPTER II.",
+        "The Pool of Tears"
+      ],
+      "title": "Chapter 2: The Pool of Tears"
+    },
+    {
+      "at": [
+        "CHAPTER III.",
+        "A Caucus-Race and a Long Tale"
+      ],
+      "title": "Chapter 3: A Caucus-Race and a Long Tale"
+    },
+    {
+      "at": [
+        "CHAPTER IV.",
+        "The Rabbit Sends in a Little Bill"
+      ],
+      "title": "Chapter 4: The Rabbit Sends in a Little Bill"
+    },
+    {
+      "at": [
+        "CHAPTER V.",
+        "Advice from a Caterpillar"
+      ],
+      "title": "Chapter 5: Advice from a Caterpillar"
+    },
+    {
+      "at": [
+        "CHAPTER VI.",
+        "Pig and Pepper"
+      ],
+      "title": "Chapter 6: Pig and Pepper"
+    },
+    {
+      "at": [
+        "CHAPTER VII.",
+        "A Mad Tea-Party"
+      ],
+      "title": "Chapter 7: A Mad Tea-Party"
+    },
+    {
+      "at": [
+        "CHAPTER VIII.",
+        "The Queen’s Croquet-Ground"
+      ],
+      "title": "Chapter 8: The Queen’s Croquet-Ground"
+    },
+    {
+      "at": [
+        "CHAPTER IX.",
+        "The Mock Turtle’s Story"
+      ],
+      "title": "Chapter 9: The Mock Turtle’s Story"
+    },
+    {
+      "at": [
+        "CHAPTER X.",
+        "The Lobster Quadrille"
+      ],
+      "title": "Chapter 10: The Lobster Quadrille"
+    },
+    {
+      "at": [
+        "CHAPTER XI.",
+        "Who Stole the Tarts?"
+      ],
+      "title": "Chapter 11: Who Stole the Tarts?"
+    },
+    {
+      "at": [
+        "CHAPTER XII.",
+        "Alice’s Evidence"
+      ],
+      "title": "Chapter 12: Alice’s Evidence"
+    }
+  ],
+  "meta": {
+    "id": "alices-adventures-in-wonderland",
+    "title": "Alice’s Adventures in Wonderland",
+    "title_roman": "Alice’s Adventures in Wonderland",
+    "aliases": [],
+    "author": "Lewis Carroll",
+    "author_roman": "Lewis Carroll",
+    "author_died": 1898,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1865,
+    "lang": "en",
+    "categories": [
+      "novel",
+      "children",
+      "classic"
+    ],
+    "description": "A girl follows a rabbit into a world where nothing behaves.",
+    "source_url": "https://www.gutenberg.org/ebooks/11",
+    "source_edition": "Project Gutenberg eBook 11",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "remove": [
+    "(?m)^\\s*(?:THE END|The End|FINIS|Finis)\\.?\\s*$"
+  ]
+}

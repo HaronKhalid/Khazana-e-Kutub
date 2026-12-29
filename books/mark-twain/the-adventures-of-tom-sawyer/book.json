@@ -1,0 +1,25 @@
+{
+  "id": "the-adventures-of-tom-sawyer",
+  "title": "The Adventures of Tom Sawyer",
+  "title_roman": "The Adventures of Tom Sawyer",
+  "aliases": [],
+  "author": "Mark Twain",
+  "author_roman": "Mark Twain",
+  "author_died": 1910,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1876,
+  "lang": "en",
+  "categories": [
+    "novel",
+    "children",
+    "classic"
+  ],
+  "description": "A clever boy's summer of mischief and danger on the Mississippi.",
+  "source_url": "https://www.gutenberg.org/ebooks/74",
+  "source_edition": "Project Gutenberg eBook 74",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

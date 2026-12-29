@@ -1,0 +1,160 @@
+{
+  "ebook": 174,
+  "body_start": "^\\s*THE\\ PREFACE\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "THE PREFACE",
+        "THE PREFACE"
+      ],
+      "title": "Preface"
+    },
+    {
+      "at": [
+        "CHAPTER I."
+      ],
+      "title": "Chapter 1"
+    },
+    {
+      "at": [
+        "CHAPTER II."
+      ],
+      "title": "Chapter 2"
+    },
+    {
+      "at": [
+        "CHAPTER III."
+      ],
+      "title": "Chapter 3"
+    },
+    {
+      "at": [
+        "CHAPTER IV."
+      ],
+      "title": "Chapter 4"
+    },
+    {
+      "at": [
+        "CHAPTER V."
+      ],
+      "title": "Chapter 5"
+    },
+    {
+      "at": [
+        "CHAPTER VI."
+      ],
+      "title": "Chapter 6"
+    },
+    {
+      "at": [
+        "CHAPTER VII."
+      ],
+      "title": "Chapter 7"
+    },
+    {
+      "at": [
+        "CHAPTER VIII."
+      ],
+      "title": "Chapter 8"
+    },
+    {
+      "at": [
+        "CHAPTER IX."
+      ],
+      "title": "Chapter 9"
+    },
+    {
+      "at": [
+        "CHAPTER X."
+      ],
+      "title": "Chapter 10"
+    },
+    {
+      "at": [
+        "CHAPTER XI."
+      ],
+      "title": "Chapter 11"
+    },
+    {
+      "at": [
+        "CHAPTER XII."
+      ],
+      "title": "Chapter 12"
+    },
+    {
+      "at": [
+        "CHAPTER XIII."
+      ],
+      "title": "Chapter 13"
+    },
+    {
+      "at": [
+        "CHAPTER XIV."
+      ],
+      "title": "Chapter 14"
+    },
+    {
+      "at": [
+        "CHAPTER XV."
+      ],
+      "title": "Chapter 15"
+    },
+    {
+      "at": [
+        "CHAPTER XVI."
+      ],
+      "title": "Chapter 16"
+    },
+    {
+      "at": [
+        "CHAPTER XVII."
+      ],
+      "title": "Chapter 17"
+    },
+    {
+      "at": [
+        "CHAPTER XVIII."
+      ],
+      "title": "Chapter 18"
+    },
+    {
+      "at": [
+        "CHAPTER XIX."
+      ],
+      "title": "Chapter 19"
+    },
+    {
+      "at": [
+        "CHAPTER XX."
+      ],
+      "title": "Chapter 20"
+    }
+  ],
+  "meta": {
+    "id": "the-picture-of-dorian-gray",
+    "title": "The Picture of Dorian Gray",
+    "title_roman": "The Picture of Dorian Gray",
+    "aliases": [],
+    "author": "Oscar Wilde",
+    "author_roman": "Oscar Wilde",
+    "author_died": 1900,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1891,
+    "lang": "en",
+    "categories": [
+      "novel",
+      "classic"
+    ],
+    "description": "A young man stays beautiful while his portrait shows what he has become.",
+    "source_url": "https://www.gutenberg.org/ebooks/174",
+    "source_edition": "Project Gutenberg eBook 174",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "remove": [
+    "(?m)^\\s*(?:THE END|The End|FINIS|Finis)\\.?\\s*$"
+  ]
+}

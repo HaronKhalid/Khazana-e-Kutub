@@ -1,0 +1,24 @@
+{
+  "id": "the-adventures-of-sherlock-holmes",
+  "title": "The Adventures of Sherlock Holmes",
+  "title_roman": "The Adventures of Sherlock Holmes",
+  "aliases": [],
+  "author": "Arthur Conan Doyle",
+  "author_roman": "Arthur Conan Doyle",
+  "author_died": 1930,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1892,
+  "lang": "en",
+  "categories": [
+    "stories",
+    "classic"
+  ],
+  "description": "Twelve cases of the detective of Baker Street.",
+  "source_url": "https://www.gutenberg.org/ebooks/1661",
+  "source_edition": "Project Gutenberg eBook 1661",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

@@ -1,0 +1,137 @@
+{
+  "ebook": 35,
+  "body_start": "^\\s*I\\.\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "I.",
+        "Introduction"
+      ],
+      "title": "Chapter 1"
+    },
+    {
+      "at": [
+        "II."
+      ],
+      "title": "Chapter 2"
+    },
+    {
+      "at": [
+        "III."
+      ],
+      "title": "Chapter 3"
+    },
+    {
+      "at": [
+        "IV."
+      ],
+      "title": "Chapter 4"
+    },
+    {
+      "at": [
+        "V."
+      ],
+      "title": "Chapter 5"
+    },
+    {
+      "at": [
+        "VI."
+      ],
+      "title": "Chapter 6"
+    },
+    {
+      "at": [
+        "VII."
+      ],
+      "title": "Chapter 7"
+    },
+    {
+      "at": [
+        "VIII."
+      ],
+      "title": "Chapter 8"
+    },
+    {
+      "at": [
+        "IX."
+      ],
+      "title": "Chapter 9"
+    },
+    {
+      "at": [
+        "X."
+      ],
+      "title": "Chapter 10"
+    },
+    {
+      "at": [
+        "XI."
+      ],
+      "title": "Chapter 11"
+    },
+    {
+      "at": [
+        "XII."
+      ],
+      "title": "Chapter 12"
+    },
+    {
+      "at": [
+        "XIII."
+      ],
+      "title": "Chapter 13"
+    },
+    {
+      "at": [
+        "XIV."
+      ],
+      "title": "Chapter 14"
+    },
+    {
+      "at": [
+        "XV."
+      ],
+      "title": "Chapter 15"
+    },
+    {
+      "at": [
+        "XVI."
+      ],
+      "title": "Chapter 16"
+    },
+    {
+      "at": [
+        "Epilogue"
+      ],
+      "title": "Epilogue"
+    }
+  ],
+  "meta": {
+    "id": "the-time-machine",
+    "title": "The Time Machine",
+    "title_roman": "The Time Machine",
+    "aliases": [],
+    "author": "H. G. Wells",
+    "author_roman": "H. G. Wells",
+    "author_died": 1946,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1895,
+    "lang": "en",
+    "categories": [
+      "novel",
+      "classic"
+    ],
+    "description": "A traveller sees the far future of the human race.",
+    "source_url": "https://www.gutenberg.org/ebooks/35",
+    "source_edition": "Project Gutenberg eBook 35",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "remove": [
+    "(?m)^\\s*(?:THE END|The End|FINIS|Finis)\\.?\\s*$",
+    "Footnote: "
+  ]
+}

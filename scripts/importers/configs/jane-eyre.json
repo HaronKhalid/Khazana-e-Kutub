@@ -1,0 +1,261 @@
+{
+  "ebook": 1260,
+  "body_start": "^\\s*CHAPTER\\ I\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "CHAPTER I"
+      ],
+      "title": "Chapter 1"
+    },
+    {
+      "at": [
+        "CHAPTER II"
+      ],
+      "title": "Chapter 2"
+    },
+    {
+      "at": [
+        "CHAPTER III"
+      ],
+      "title": "Chapter 3"
+    },
+    {
+      "at": [
+        "CHAPTER IV"
+      ],
+      "title": "Chapter 4"
+    },
+    {
+      "at": [
+        "CHAPTER V"
+      ],
+      "title": "Chapter 5"
+    },
+    {
+      "at": [
+        "CHAPTER VI"
+      ],
+      "title": "Chapter 6"
+    },
+    {
+      "at": [
+        "CHAPTER VII"
+      ],
+      "title": "Chapter 7"
+    },
+    {
+      "at": [
+        "CHAPTER VIII"
+      ],
+      "title": "Chapter 8"
+    },
+    {
+      "at": [
+        "CHAPTER IX"
+      ],
+      "title": "Chapter 9"
+    },
+    {
+      "at": [
+        "CHAPTER X"
+      ],
+      "title": "Chapter 10"
+    },
+    {
+      "at": [
+        "CHAPTER XI"
+      ],
+      "title": "Chapter 11"
+    },
+    {
+      "at": [
+        "CHAPTER XII"
+      ],
+      "title": "Chapter 12"
+    },
+    {
+      "at": [
+        "CHAPTER XIII"
+      ],
+      "title": "Chapter 13"
+    },
+    {
+      "at": [
+        "CHAPTER XIV"
+      ],
+      "title": "Chapter 14"
+    },
+    {
+      "at": [
+        "CHAPTER XV"
+      ],
+      "title": "Chapter 15"
+    },
+    {
+      "at": [
+        "CHAPTER XVI"
+      ],
+      "title": "Chapter 16"
+    },
+    {
+      "at": [
+        "CHAPTER XVII"
+      ],
+      "title": "Chapter 17"
+    },
+    {
+      "at": [
+        "CHAPTER XVIII"
+      ],
+      "title": "Chapter 18"
+    },
+    {
+      "at": [
+        "CHAPTER XIX"
+      ],
+      "title": "Chapter 19"
+    },
+    {
+      "at": [
+        "CHAPTER XX"
+      ],
+      "title": "Chapter 20"
+    },
+    {
+      "at": [
+        "CHAPTER XXI"
+      ],
+      "title": "Chapter 21"
+    },
+    {
+      "at": [
+        "CHAPTER XXII"
+      ],
+      "title": "Chapter 22"
+    },
+    {
+      "at": [
+        "CHAPTER XXIII"
+      ],
+      "title": "Chapter 23"
+    },
+    {
+      "at": [
+        "CHAPTER XXIV"
+      ],
+      "title": "Chapter 24"
+    },
+    {
+      "at": [
+        "CHAPTER XXV"
+      ],
+      "title": "Chapter 25"
+    },
+    {
+      "at": [
+        "CHAPTER XXVI"
+      ],
+      "title": "Chapter 26"
+    },
+    {
+      "at": [
+        "CHAPTER XXVII"
+      ],
+      "title": "Chapter 27"
+    },
+    {
+      "at": [
+        "CHAPTER XXVIII"
+      ],
+      "title": "Chapter 28"
+    },
+    {
+      "at": [
+        "CHAPTER XXIX"
+      ],
+      "title": "Chapter 29"
+    },
+    {
+      "at": [
+        "CHAPTER XXX"
+      ],
+      "title": "Chapter 30"
+    },
+    {
+      "at": [
+        "CHAPTER XXXI"
+      ],
+      "title": "Chapter 31"
+    },
+    {
+      "at": [
+        "CHAPTER XXXII"
+      ],
+      "title": "Chapter 32"
+    },
+    {
+      "at": [
+        "CHAPTER XXXIII"
+      ],
+      "title": "Chapter 33"
+    },
+    {
+      "at": [
+        "CHAPTER XXXIV"
+      ],
+      "title": "Chapter 34"
+    },
+    {
+      "at": [
+        "CHAPTER XXXV"
+      ],
+      "title": "Chapter 35"
+    },
+    {
+      "at": [
+        "CHAPTER XXXVI"
+      ],
+      "title": "Chapter 36"
+    },
+    {
+      "at": [
+        "CHAPTER XXXVII"
+      ],
+      "title": "Chapter 37"
+    },
+    {
+      "at": [
+        "CHAPTER XXXVIII—CONCLUSION"
+      ],
+      "title": "Chapter 38"
+    }
+  ],
+  "meta": {
+    "id": "jane-eyre",
+    "title": "Jane Eyre",
+    "title_roman": "Jane Eyre",
+    "aliases": [],
+    "author": "Charlotte Brontë",
+    "author_roman": "Charlotte Brontë",
+    "author_died": 1855,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1847,
+    "lang": "en",
+    "categories": [
+      "novel",
+      "classic"
+    ],
+    "description": "A plain, strong-willed governess insists on her own worth.",
+    "source_url": "https://www.gutenberg.org/ebooks/1260",
+    "source_edition": "Project Gutenberg eBook 1260",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "remove": [
+    "(?m)^\\s*(?:THE END|The End|FINIS|Finis)\\.?\\s*$"
+  ]
+}

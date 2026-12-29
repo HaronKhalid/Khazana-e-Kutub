@@ -1,0 +1,33 @@
+{
+  "chapters": [
+    "سیر دہلی"
+  ],
+  "titles": {
+    "سیر دہلی": "سیر دہلی"
+  },
+  "meta": {
+    "id": "sair-e-dehli",
+    "title": "سیر دہلی",
+    "title_roman": "Sair-e-Dehli",
+    "aliases": [],
+    "author": "شاہ اکبر داناپوری",
+    "author_roman": "Shah Akbar Danapuri",
+    "author_died": 1909,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1894,
+    "lang": "ur",
+    "categories": [
+      "travel",
+      "history",
+      "classic"
+    ],
+    "description": "انیسویں صدی کے آخر میں دہلی کا سفرنامہ (1311ھ)۔",
+    "source_url": "https://ur.wikisource.org/wiki/%D8%B3%DB%8C%D8%B1_%D8%AF%DB%81%D9%84%DB%8C",
+    "source_edition": "Urdu Wikisource transcription, not proofread against a printed edition",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  }
+}

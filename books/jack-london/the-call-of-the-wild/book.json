@@ -1,0 +1,24 @@
+{
+  "id": "the-call-of-the-wild",
+  "title": "The Call of the Wild",
+  "title_roman": "The Call of the Wild",
+  "aliases": [],
+  "author": "Jack London",
+  "author_roman": "Jack London",
+  "author_died": 1916,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1903,
+  "lang": "en",
+  "categories": [
+    "novel",
+    "classic"
+  ],
+  "description": "A stolen farm dog becomes a sled dog in the Yukon.",
+  "source_url": "https://www.gutenberg.org/ebooks/215",
+  "source_edition": "Project Gutenberg eBook 215",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

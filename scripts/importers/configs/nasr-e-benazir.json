@@ -1,0 +1,28 @@
+{
+  "root": "نثر بے نظیر",
+  "chapters": "toc",
+  "meta": {
+    "id": "nasr-e-benazir",
+    "title": "نثر بے نظیر",
+    "title_roman": "Nasr-e-Benazir",
+    "aliases": [],
+    "author": "بہادر علی حسینی",
+    "author_roman": "Bahadur Ali Husaini",
+    "author_died": null,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1803,
+    "lang": "ur",
+    "categories": [
+      "stories",
+      "classic"
+    ],
+    "description": "میر حسن کی مثنوی سحر البیان کی کہانی، آسان نثر میں۔",
+    "source_url": "https://ur.wikisource.org/wiki/%D9%86%D8%AB%D8%B1_%D8%A8%DB%92_%D9%86%D8%B8%DB%8C%D8%B1",
+    "source_edition": "Urdu Wikisource transcription, not proofread against a printed edition",
+    "rights": "public-domain",
+    "rights_evidence": "The year of the author's death was not found. Bahadur Ali Husaini wrote this for Fort William College in the early 1800s, so he cannot have been living within the last 50 years.",
+    "proofread": false,
+    "text_version": 1
+  }
+}

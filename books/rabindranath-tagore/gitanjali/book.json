@@ -1,0 +1,24 @@
+{
+  "id": "gitanjali",
+  "title": "Gitanjali",
+  "title_roman": "Gitanjali",
+  "aliases": [],
+  "author": "Rabindranath Tagore",
+  "author_roman": "Rabindranath Tagore",
+  "author_died": 1941,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1912,
+  "lang": "en",
+  "categories": [
+    "poetry",
+    "classic"
+  ],
+  "description": "Tagore's own English prose versions of his devotional songs.",
+  "source_url": "https://www.gutenberg.org/ebooks/7164",
+  "source_edition": "Macmillan text with W. B. Yeats's introduction",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

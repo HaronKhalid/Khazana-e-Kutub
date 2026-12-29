@@ -1,0 +1,364 @@
+{
+  "ebook": 514,
+  "body_start": "^\\s*CHAPTER\\ ONE\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "CHAPTER ONE",
+        "PLAYING PILGRIMS"
+      ],
+      "title": "Chapter 1: Playing Pilgrims"
+    },
+    {
+      "at": [
+        "CHAPTER TWO",
+        "A MERRY CHRISTMAS"
+      ],
+      "title": "Chapter 2: A Merry Christmas"
+    },
+    {
+      "at": [
+        "CHAPTER THREE",
+        "THE LAURENCE BOY"
+      ],
+      "title": "Chapter 3: The Laurence Boy"
+    },
+    {
+      "at": [
+        "CHAPTER FOUR",
+        "BURDENS"
+      ],
+      "title": "Chapter 4: Burdens"
+    },
+    {
+      "at": [
+        "CHAPTER FIVE",
+        "BEING NEIGHBORLY"
+      ],
+      "title": "Chapter 5: Being Neighborly"
+    },
+    {
+      "at": [
+        "CHAPTER SIX",
+        "BETH FINDS THE PALACE BEAUTIFUL"
+      ],
+      "title": "Chapter 6: Beth Finds the Palace Beautiful"
+    },
+    {
+      "at": [
+        "CHAPTER SEVEN",
+        "AMY’S VALLEY OF HUMILIATION"
+      ],
+      "title": "Chapter 7: Amy’s Valley of Humiliation"
+    },
+    {
+      "at": [
+        "CHAPTER EIGHT",
+        "JO MEETS APOLLYON"
+      ],
+      "title": "Chapter 8: Jo Meets Apollyon"
+    },
+    {
+      "at": [
+        "CHAPTER NINE",
+        "MEG GOES TO VANITY FAIR"
+      ],
+      "title": "Chapter 9: Meg Goes to Vanity Fair"
+    },
+    {
+      "at": [
+        "CHAPTER TEN",
+        "THE P.C. AND P.O."
+      ],
+      "title": "Chapter 10: The P.c. And P.o"
+    },
+    {
+      "at": [
+        "CHAPTER ELEVEN",
+        "EXPERIMENTS"
+      ],
+      "title": "Chapter 11: Experiments"
+    },
+    {
+      "at": [
+        "CHAPTER TWELVE",
+        "CAMP LAURENCE"
+      ],
+      "title": "Chapter 12: Camp Laurence"
+    },
+    {
+      "at": [
+        "CHAPTER THIRTEEN",
+        "CASTLES IN THE AIR"
+      ],
+      "title": "Chapter 13: Castles in the Air"
+    },
+    {
+      "at": [
+        "CHAPTER FOURTEEN",
+        "SECRETS"
+      ],
+      "title": "Chapter 14: Secrets"
+    },
+    {
+      "at": [
+        "CHAPTER FIFTEEN",
+        "A TELEGRAM"
+      ],
+      "title": "Chapter 15: A Telegram"
+    },
+    {
+      "at": [
+        "CHAPTER SIXTEEN",
+        "LETTERS"
+      ],
+      "title": "Chapter 16: Letters"
+    },
+    {
+      "at": [
+        "CHAPTER SEVENTEEN",
+        "LITTLE FAITHFUL"
+      ],
+      "title": "Chapter 17: Little Faithful"
+    },
+    {
+      "at": [
+        "CHAPTER EIGHTEEN",
+        "DARK DAYS"
+      ],
+      "title": "Chapter 18: Dark Days"
+    },
+    {
+      "at": [
+        "CHAPTER NINETEEN",
+        "AMY’S WILL"
+      ],
+      "title": "Chapter 19: Amy’s Will"
+    },
+    {
+      "at": [
+        "CHAPTER TWENTY",
+        "CONFIDENTIAL"
+      ],
+      "title": "Chapter 20: Confidential"
+    },
+    {
+      "at": [
+        "CHAPTER TWENTY-ONE",
+        "LAURIE MAKES MISCHIEF, AND JO MAKES PEACE"
+      ],
+      "title": "Chapter 21: Laurie Makes Mischief, and Jo Makes Peace"
+    },
+    {
+      "at": [
+        "CHAPTER TWENTY-TWO",
+        "PLEASANT MEADOWS"
+      ],
+      "title": "Chapter 22: Pleasant Meadows"
+    },
+    {
+      "at": [
+        "CHAPTER TWENTY-THREE",
+        "AUNT MARCH SETTLES THE QUESTION"
+      ],
+      "title": "Chapter 23: Aunt March Settles the Question"
+    },
+    {
+      "at": [
+        "CHAPTER TWENTY-FOUR",
+        "GOSSIP"
+      ],
+      "title": "Chapter 24: Gossip"
+    },
+    {
+      "at": [
+        "CHAPTER TWENTY-FIVE",
+        "THE FIRST WEDDING"
+      ],
+      "title": "Chapter 25: The First Wedding"
+    },
+    {
+      "at": [
+        "CHAPTER TWENTY-SIX",
+        "ARTISTIC ATTEMPTS"
+      ],
+      "title": "Chapter 26: Artistic Attempts"
+    },
+    {
+      "at": [
+        "CHAPTER TWENTY-SEVEN",
+        "LITERARY LESSONS"
+      ],
+      "title": "Chapter 27: Literary Lessons"
+    },
+    {
+      "at": [
+        "CHAPTER TWENTY-EIGHT",
+        "DOMESTIC EXPERIENCES"
+      ],
+      "title": "Chapter 28: Domestic Experiences"
+    },
+    {
+      "at": [
+        "CHAPTER TWENTY-NINE",
+        "CALLS"
+      ],
+      "title": "Chapter 29: Calls"
+    },
+    {
+      "at": [
+        "CHAPTER THIRTY",
+        "CONSEQUENCES"
+      ],
+      "title": "Chapter 30: Consequences"
+    },
+    {
+      "at": [
+        "CHAPTER THIRTY-ONE",
+        "OUR FOREIGN CORRESPONDENT"
+      ],
+      "title": "Chapter 31: Our Foreign Correspondent"
+    },
+    {
+      "at": [
+        "CHAPTER THIRTY-TWO",
+        "TENDER TROUBLES"
+      ],
+      "title": "Chapter 32: Tender Troubles"
+    },
+    {
+      "at": [
+        "CHAPTER THIRTY-THREE",
+        "JO’S JOURNAL"
+      ],
+      "title": "Chapter 33: Jo’s Journal"
+    },
+    {
+      "at": [
+        "CHAPTER THIRTY-FOUR",
+        "FRIEND"
+      ],
+      "title": "Chapter 34: Friend"
+    },
+    {
+      "at": [
+        "CHAPTER THIRTY-FIVE",
+        "HEARTACHE"
+      ],
+      "title": "Chapter 35: Heartache"
+    },
+    {
+      "at": [
+        "CHAPTER THIRTY-SIX",
+        "BETH’S SECRET"
+      ],
+      "title": "Chapter 36: Beth’s Secret"
+    },
+    {
+      "at": [
+        "CHAPTER THIRTY-SEVEN",
+        "NEW IMPRESSIONS"
+      ],
+      "title": "Chapter 37: New Impressions"
+    },
+    {
+      "at": [
+        "CHAPTER THIRTY-EIGHT",
+        "ON THE SHELF"
+      ],
+      "title": "Chapter 38: On the Shelf"
+    },
+    {
+      "at": [
+        "CHAPTER THIRTY-NINE",
+        "LAZY LAURENCE"
+      ],
+      "title": "Chapter 39: Lazy Laurence"
+    },
+    {
+      "at": [
+        "CHAPTER FORTY",
+        "THE VALLEY OF THE SHADOW"
+      ],
+      "title": "Chapter 40: The Valley of the Shadow"
+    },
+    {
+      "at": [
+        "CHAPTER FORTY-ONE",
+        "LEARNING TO FORGET"
+      ],
+      "title": "Chapter 41: Learning to Forget"
+    },
+    {
+      "at": [
+        "CHAPTER FORTY-TWO",
+        "ALL ALONE"
+      ],
+      "title": "Chapter 42: All Alone"
+    },
+    {
+      "at": [
+        "CHAPTER FORTY-THREE",
+        "SURPRISES"
+      ],
+      "title": "Chapter 43: Surprises"
+    },
+    {
+      "at": [
+        "CHAPTER FORTY-FOUR",
+        "MY LORD AND LADY"
+      ],
+      "title": "Chapter 44: My Lord and Lady"
+    },
+    {
+      "at": [
+        "CHAPTER FORTY-FIVE",
+        "DAISY AND DEMI"
+      ],
+      "title": "Chapter 45: Daisy and Demi"
+    },
+    {
+      "at": [
+        "CHAPTER FORTY-SIX",
+        "UNDER THE UMBRELLA"
+      ],
+      "title": "Chapter 46: Under the Umbrella"
+    },
+    {
+      "at": [
+        "CHAPTER FORTY-SEVEN",
+        "HARVEST TIME"
+      ],
+      "title": "Chapter 47: Harvest Time"
+    }
+  ],
+  "meta": {
+    "id": "little-women",
+    "title": "Little Women",
+    "title_roman": "Little Women",
+    "aliases": [],
+    "author": "Louisa May Alcott",
+    "author_roman": "Louisa May Alcott",
+    "author_died": 1888,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1868,
+    "lang": "en",
+    "categories": [
+      "novel",
+      "children",
+      "classic"
+    ],
+    "description": "Four sisters grow up during and after the American Civil War.",
+    "source_url": "https://www.gutenberg.org/ebooks/514",
+    "source_edition": "Project Gutenberg eBook 514",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "remove": [
+    "(?m)^\\s*(?:THE END|The End|FINIS|Finis)\\.?\\s*$",
+    "(?m)^\\s*PART 2\\s*$"
+  ]
+}

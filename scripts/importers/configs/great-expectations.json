@@ -1,0 +1,388 @@
+{
+  "ebook": 1400,
+  "body_start": "^\\s*Chapter\\ I\\.\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "Chapter I.",
+        "Chapter I."
+      ],
+      "title": "Chapter 1"
+    },
+    {
+      "at": [
+        "Chapter II."
+      ],
+      "title": "Chapter 2"
+    },
+    {
+      "at": [
+        "Chapter III."
+      ],
+      "title": "Chapter 3"
+    },
+    {
+      "at": [
+        "Chapter IV."
+      ],
+      "title": "Chapter 4"
+    },
+    {
+      "at": [
+        "Chapter V."
+      ],
+      "title": "Chapter 5"
+    },
+    {
+      "at": [
+        "Chapter VI."
+      ],
+      "title": "Chapter 6"
+    },
+    {
+      "at": [
+        "Chapter VII."
+      ],
+      "title": "Chapter 7"
+    },
+    {
+      "at": [
+        "Chapter VIII."
+      ],
+      "title": "Chapter 8"
+    },
+    {
+      "at": [
+        "Chapter IX."
+      ],
+      "title": "Chapter 9"
+    },
+    {
+      "at": [
+        "Chapter X."
+      ],
+      "title": "Chapter 10"
+    },
+    {
+      "at": [
+        "Chapter XI."
+      ],
+      "title": "Chapter 11"
+    },
+    {
+      "at": [
+        "Chapter XII."
+      ],
+      "title": "Chapter 12"
+    },
+    {
+      "at": [
+        "Chapter XIII."
+      ],
+      "title": "Chapter 13"
+    },
+    {
+      "at": [
+        "Chapter XIV."
+      ],
+      "title": "Chapter 14"
+    },
+    {
+      "at": [
+        "Chapter XV."
+      ],
+      "title": "Chapter 15"
+    },
+    {
+      "at": [
+        "Chapter XVI."
+      ],
+      "title": "Chapter 16"
+    },
+    {
+      "at": [
+        "Chapter XVII."
+      ],
+      "title": "Chapter 17"
+    },
+    {
+      "at": [
+        "Chapter XVIII."
+      ],
+      "title": "Chapter 18"
+    },
+    {
+      "at": [
+        "Chapter XIX."
+      ],
+      "title": "Chapter 19"
+    },
+    {
+      "at": [
+        "Chapter XX."
+      ],
+      "title": "Chapter 20"
+    },
+    {
+      "at": [
+        "Chapter XXI."
+      ],
+      "title": "Chapter 21"
+    },
+    {
+      "at": [
+        "Chapter XXII."
+      ],
+      "title": "Chapter 22"
+    },
+    {
+      "at": [
+        "Chapter XXIII."
+      ],
+      "title": "Chapter 23"
+    },
+    {
+      "at": [
+        "Chapter XXIV."
+      ],
+      "title": "Chapter 24"
+    },
+    {
+      "at": [
+        "Chapter XXV."
+      ],
+      "title": "Chapter 25"
+    },
+    {
+      "at": [
+        "Chapter XXVI."
+      ],
+      "title": "Chapter 26"
+    },
+    {
+      "at": [
+        "Chapter XXVII."
+      ],
+      "title": "Chapter 27"
+    },
+    {
+      "at": [
+        "Chapter XXVIII."
+      ],
+      "title": "Chapter 28"
+    },
+    {
+      "at": [
+        "Chapter XXIX."
+      ],
+      "title": "Chapter 29"
+    },
+    {
+      "at": [
+        "Chapter XXX."
+      ],
+      "title": "Chapter 30"
+    },
+    {
+      "at": [
+        "Chapter XXXI."
+      ],
+      "title": "Chapter 31"
+    },
+    {
+      "at": [
+        "Chapter XXXII."
+      ],
+      "title": "Chapter 32"
+    },
+    {
+      "at": [
+        "Chapter XXXIII."
+      ],
+      "title": "Chapter 33"
+    },
+    {
+      "at": [
+        "Chapter XXXIV."
+      ],
+      "title": "Chapter 34"
+    },
+    {
+      "at": [
+        "Chapter XXXV."
+      ],
+      "title": "Chapter 35"
+    },
+    {
+      "at": [
+        "Chapter XXXVI."
+      ],
+      "title": "Chapter 36"
+    },
+    {
+      "at": [
+        "Chapter XXXVII."
+      ],
+      "title": "Chapter 37"
+    },
+    {
+      "at": [
+        "Chapter XXXVIII."
+      ],
+      "title": "Chapter 38"
+    },
+    {
+      "at": [
+        "Chapter XXXIX."
+      ],
+      "title": "Chapter 39"
+    },
+    {
+      "at": [
+        "Chapter XL."
+      ],
+      "title": "Chapter 40"
+    },
+    {
+      "at": [
+        "Chapter XLI."
+      ],
+      "title": "Chapter 41"
+    },
+    {
+      "at": [
+        "Chapter XLII."
+      ],
+      "title": "Chapter 42"
+    },
+    {
+      "at": [
+        "Chapter XLIII."
+      ],
+      "title": "Chapter 43"
+    },
+    {
+      "at": [
+        "Chapter XLIV."
+      ],
+      "title": "Chapter 44"
+    },
+    {
+      "at": [
+        "Chapter XLV."
+      ],
+      "title": "Chapter 45"
+    },
+    {
+      "at": [
+        "Chapter XLVI."
+      ],
+      "title": "Chapter 46"
+    },
+    {
+      "at": [
+        "Chapter XLVII."
+      ],
+      "title": "Chapter 47"
+    },
+    {
+      "at": [
+        "Chapter XLVIII."
+      ],
+      "title": "Chapter 48"
+    },
+    {
+      "at": [
+        "Chapter XLIX."
+      ],
+      "title": "Chapter 49"
+    },
+    {
+      "at": [
+        "Chapter L."
+      ],
+      "title": "Chapter 50"
+    },
+    {
+      "at": [
+        "Chapter LI."
+      ],
+      "title": "Chapter 51"
+    },
+    {
+      "at": [
+        "Chapter LII."
+      ],
+      "title": "Chapter 52"
+    },
+    {
+      "at": [
+        "Chapter LIII."
+      ],
+      "title": "Chapter 53"
+    },
+    {
+      "at": [
+        "Chapter LIV."
+      ],
+      "title": "Chapter 54"
+    },
+    {
+      "at": [
+        "Chapter LV."
+      ],
+      "title": "Chapter 55"
+    },
+    {
+      "at": [
+        "Chapter LVI."
+      ],
+      "title": "Chapter 56"
+    },
+    {
+      "at": [
+        "Chapter LVII."
+      ],
+      "title": "Chapter 57"
+    },
+    {
+      "at": [
+        "Chapter LVIII."
+      ],
+      "title": "Chapter 58"
+    },
+    {
+      "at": [
+        "Chapter LIX."
+      ],
+      "title": "Chapter 59"
+    }
+  ],
+  "meta": {
+    "id": "great-expectations",
+    "title": "Great Expectations",
+    "title_roman": "Great Expectations",
+    "aliases": [],
+    "author": "Charles Dickens",
+    "author_roman": "Charles Dickens",
+    "author_died": 1870,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1861,
+    "lang": "en",
+    "categories": [
+      "novel",
+      "classic"
+    ],
+    "description": "Pip, a poor orphan, comes into money and learns what it costs.",
+    "source_url": "https://www.gutenberg.org/ebooks/1400",
+    "source_edition": "Project Gutenberg eBook 1400",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "remove": [
+    "(?m)^\\s*(?:THE END|The End|FINIS|Finis)\\.?\\s*$"
+  ]
+}

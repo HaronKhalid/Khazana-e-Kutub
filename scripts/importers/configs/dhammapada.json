@@ -1,0 +1,186 @@
+{
+  "ebook": 2017,
+  "body_start": "^\\s*Chapter\\ I\\.\\ The\\ Twin\\-Verses\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "Chapter I. The Twin-Verses"
+      ],
+      "title": "1. The Twin-Verses"
+    },
+    {
+      "at": [
+        "Chapter II. On Earnestness"
+      ],
+      "title": "2. On Earnestness"
+    },
+    {
+      "at": [
+        "Chapter III. Thought"
+      ],
+      "title": "3. Thought"
+    },
+    {
+      "at": [
+        "Chapter IV. Flowers"
+      ],
+      "title": "4. Flowers"
+    },
+    {
+      "at": [
+        "Chapter V. The Fool"
+      ],
+      "title": "5. The Fool"
+    },
+    {
+      "at": [
+        "Chapter VI. The Wise Man (Pandita)"
+      ],
+      "title": "6. The Wise Man (Pandita)"
+    },
+    {
+      "at": [
+        "Chapter VII. The Venerable (Arhat)."
+      ],
+      "title": "7. The Venerable (Arhat)"
+    },
+    {
+      "at": [
+        "Chapter VIII. The Thousands"
+      ],
+      "title": "8. The Thousands"
+    },
+    {
+      "at": [
+        "Chapter IX. Evil"
+      ],
+      "title": "9. Evil"
+    },
+    {
+      "at": [
+        "Chapter X. Punishment"
+      ],
+      "title": "10. Punishment"
+    },
+    {
+      "at": [
+        "Chapter XI. Old Age"
+      ],
+      "title": "11. Old Age"
+    },
+    {
+      "at": [
+        "Chapter XII. Self"
+      ],
+      "title": "12. Self"
+    },
+    {
+      "at": [
+        "Chapter XIII. The World"
+      ],
+      "title": "13. The World"
+    },
+    {
+      "at": [
+        "Chapter XIV. The Buddha (The Awakened)"
+      ],
+      "title": "14. The Buddha (The Awakened)"
+    },
+    {
+      "at": [
+        "Chapter XV. Happiness"
+      ],
+      "title": "15. Happiness"
+    },
+    {
+      "at": [
+        "Chapter XVI. Pleasure"
+      ],
+      "title": "16. Pleasure"
+    },
+    {
+      "at": [
+        "Chapter XVII. Anger"
+      ],
+      "title": "17. Anger"
+    },
+    {
+      "at": [
+        "Chapter XVIII. Impurity"
+      ],
+      "title": "18. Impurity"
+    },
+    {
+      "at": [
+        "Chapter XIX. The Just"
+      ],
+      "title": "19. The Just"
+    },
+    {
+      "at": [
+        "Chapter XX. The Way"
+      ],
+      "title": "20. The Way"
+    },
+    {
+      "at": [
+        "Chapter XXI. Miscellaneous"
+      ],
+      "title": "21. Miscellaneous"
+    },
+    {
+      "at": [
+        "Chapter XXII. The Downward Course"
+      ],
+      "title": "22. The Downward Course"
+    },
+    {
+      "at": [
+        "Chapter XXIII. The Elephant"
+      ],
+      "title": "23. The Elephant"
+    },
+    {
+      "at": [
+        "Chapter XXIV. Thirst"
+      ],
+      "title": "24. Thirst"
+    },
+    {
+      "at": [
+        "Chapter XXV. The Bhikshu (Mendicant)"
+      ],
+      "title": "25. The Bhikshu (Mendicant)"
+    },
+    {
+      "at": [
+        "Chapter XXVI. The Brahmana (Arhat)"
+      ],
+      "title": "26. The Brahmana (Arhat)"
+    }
+  ],
+  "meta": {
+    "id": "dhammapada",
+    "title": "The Dhammapada",
+    "title_roman": "The Dhammapada",
+    "aliases": [],
+    "author": "Buddhist scripture",
+    "author_roman": "Buddhist scripture",
+    "author_died": null,
+    "translator": "F. Max Müller",
+    "translator_died": 1900,
+    "first_published": 1881,
+    "lang": "en",
+    "categories": [
+      "spirituality",
+      "classic"
+    ],
+    "description": "Short verses of the Buddha's teaching on the mind, patience and peace.",
+    "source_url": "https://www.gutenberg.org/ebooks/2017",
+    "source_edition": "Project Gutenberg eBook 2017",
+    "rights": "public-domain",
+    "rights_evidence": "An ancient collection with no single author. The translator, F. Max Müller, died in 1900 and the translation was published in 1881.",
+    "proofread": false,
+    "text_version": 1
+  }
+}

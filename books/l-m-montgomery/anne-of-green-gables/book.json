@@ -1,0 +1,25 @@
+{
+  "id": "anne-of-green-gables",
+  "title": "Anne of Green Gables",
+  "title_roman": "Anne of Green Gables",
+  "aliases": [],
+  "author": "L. M. Montgomery",
+  "author_roman": "L. M. Montgomery",
+  "author_died": 1942,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1908,
+  "lang": "en",
+  "categories": [
+    "novel",
+    "children",
+    "classic"
+  ],
+  "description": "A talkative red-haired orphan finds a home.",
+  "source_url": "https://www.gutenberg.org/ebooks/45",
+  "source_edition": "Project Gutenberg eBook 45",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

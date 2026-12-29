@@ -1,0 +1,28 @@
+{
+  "id": "discourses-of-epictetus",
+  "title": "The Discourses and Manual of Epictetus",
+  "title_roman": "The Discourses and Manual of Epictetus",
+  "aliases": [
+    "Enchiridion",
+    "Encheiridion"
+  ],
+  "author": "Epictetus",
+  "author_roman": "Epictetus",
+  "author_died": 135,
+  "translator": "George Long",
+  "translator_died": 1879,
+  "first_published": 1877,
+  "lang": "en",
+  "categories": [
+    "philosophy",
+    "self-help",
+    "classic"
+  ],
+  "description": "A Stoic teacher on what is in our power and what is not, and how to stay calm about the rest.",
+  "source_url": "https://www.gutenberg.org/ebooks/10661",
+  "source_edition": "Project Gutenberg eBook 10661",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

@@ -1,0 +1,202 @@
+{
+  "ebook": 84,
+  "body_start": "^\\s*Letter\\ 1\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "Letter 1",
+        "Letter 1"
+      ],
+      "title": "Letter 1"
+    },
+    {
+      "at": [
+        "Letter 2"
+      ],
+      "title": "Letter 2"
+    },
+    {
+      "at": [
+        "Letter 3"
+      ],
+      "title": "Letter 3"
+    },
+    {
+      "at": [
+        "Letter 4"
+      ],
+      "title": "Letter 4"
+    },
+    {
+      "at": [
+        "Chapter 1"
+      ],
+      "title": "Chapter 1"
+    },
+    {
+      "at": [
+        "Chapter 2"
+      ],
+      "title": "Chapter 2"
+    },
+    {
+      "at": [
+        "Chapter 3"
+      ],
+      "title": "Chapter 3"
+    },
+    {
+      "at": [
+        "Chapter 4"
+      ],
+      "title": "Chapter 4"
+    },
+    {
+      "at": [
+        "Chapter 5"
+      ],
+      "title": "Chapter 5"
+    },
+    {
+      "at": [
+        "Chapter 6"
+      ],
+      "title": "Chapter 6"
+    },
+    {
+      "at": [
+        "Chapter 7"
+      ],
+      "title": "Chapter 7"
+    },
+    {
+      "at": [
+        "Chapter 8"
+      ],
+      "title": "Chapter 8"
+    },
+    {
+      "at": [
+        "Chapter 9"
+      ],
+      "title": "Chapter 9"
+    },
+    {
+      "at": [
+        "Chapter 10"
+      ],
+      "title": "Chapter 10"
+    },
+    {
+      "at": [
+        "Chapter 11"
+      ],
+      "title": "Chapter 11"
+    },
+    {
+      "at": [
+        "Chapter 12"
+      ],
+      "title": "Chapter 12"
+    },
+    {
+      "at": [
+        "Chapter 13"
+      ],
+      "title": "Chapter 13"
+    },
+    {
+      "at": [
+        "Chapter 14"
+      ],
+      "title": "Chapter 14"
+    },
+    {
+      "at": [
+        "Chapter 15"
+      ],
+      "title": "Chapter 15"
+    },
+    {
+      "at": [
+        "Chapter 16"
+      ],
+      "title": "Chapter 16"
+    },
+    {
+      "at": [
+        "Chapter 17"
+      ],
+      "title": "Chapter 17"
+    },
+    {
+      "at": [
+        "Chapter 18"
+      ],
+      "title": "Chapter 18"
+    },
+    {
+      "at": [
+        "Chapter 19"
+      ],
+      "title": "Chapter 19"
+    },
+    {
+      "at": [
+        "Chapter 20"
+      ],
+      "title": "Chapter 20"
+    },
+    {
+      "at": [
+        "Chapter 21"
+      ],
+      "title": "Chapter 21"
+    },
+    {
+      "at": [
+        "Chapter 22"
+      ],
+      "title": "Chapter 22"
+    },
+    {
+      "at": [
+        "Chapter 23"
+      ],
+      "title": "Chapter 23"
+    },
+    {
+      "at": [
+        "Chapter 24"
+      ],
+      "title": "Chapter 24"
+    }
+  ],
+  "meta": {
+    "id": "frankenstein",
+    "title": "Frankenstein",
+    "title_roman": "Frankenstein",
+    "aliases": [],
+    "author": "Mary Shelley",
+    "author_roman": "Mary Shelley",
+    "author_died": 1851,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1818,
+    "lang": "en",
+    "categories": [
+      "novel",
+      "classic"
+    ],
+    "description": "A young scientist makes a living creature and cannot face it.",
+    "source_url": "https://www.gutenberg.org/ebooks/84",
+    "source_edition": "Project Gutenberg eBook 84",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "remove": [
+    "(?m)^\\s*(?:THE END|The End|FINIS|Finis)\\.?\\s*$"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "dhammapada",
+  "title": "The Dhammapada",
+  "title_roman": "The Dhammapada",
+  "aliases": [],
+  "author": "Buddhist scripture",
+  "author_roman": "Buddhist scripture",
+  "author_died": null,
+  "translator": "F. Max Müller",
+  "translator_died": 1900,
+  "first_published": 1881,
+  "lang": "en",
+  "categories": [
+    "spirituality",
+    "classic"
+  ],
+  "description": "Short verses of the Buddha's teaching on the mind, patience and peace.",
+  "source_url": "https://www.gutenberg.org/ebooks/2017",
+  "source_edition": "Project Gutenberg eBook 2017",
+  "rights": "public-domain",
+  "rights_evidence": "An ancient collection with no single author. The translator, F. Max Müller, died in 1900 and the translation was published in 1881.",
+  "proofread": false,
+  "text_version": 1
+}

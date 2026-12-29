@@ -1,0 +1,76 @@
+{
+  "ebook": 10661,
+  "body_start": "^\\s*EPICTETUS\\.\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "EPICTETUS."
+      ],
+      "title": "About Epictetus"
+    },
+    {
+      "at": [
+        "A SELECTION FROM THE DISCOURSES OF EPICTETUS."
+      ],
+      "title": "The Discourses, part 1"
+    },
+    {
+      "from": "IN HOW MANY WAYS APPEARANCES EXIST, AND WHAT AIDS WE SHOULD PROVIDE",
+      "title": "The Discourses, part 2"
+    },
+    {
+      "from": "WHAT THE BEGINNING OF PHILOSOPHY IS.—The beginning of philosophy, to",
+      "title": "The Discourses, part 3"
+    },
+    {
+      "from": "TO (OR AGAINST) A PERSON WHO WAS ONE OF THOSE WHO WERE NOT VALUED",
+      "title": "The Discourses, part 4"
+    },
+    {
+      "from": "ABOUT CYNICISM.—When one of his pupils inquired of Epictetus, and he",
+      "title": "The Discourses, part 5"
+    },
+    {
+      "from": "AGAINST THE QUARRELSOME AND FEROCIOUS.—The wise and good man neither",
+      "title": "The Discourses, part 6"
+    },
+    {
+      "at": [
+        "THE ENCHEIRIDION, OR MANUAL."
+      ],
+      "title": "The Encheiridion, or Manual"
+    }
+  ],
+  "meta": {
+    "id": "discourses-of-epictetus",
+    "title": "The Discourses and Manual of Epictetus",
+    "title_roman": "The Discourses and Manual of Epictetus",
+    "aliases": [
+      "Enchiridion",
+      "Encheiridion"
+    ],
+    "author": "Epictetus",
+    "author_roman": "Epictetus",
+    "author_died": 135,
+    "translator": "George Long",
+    "translator_died": 1879,
+    "first_published": 1877,
+    "lang": "en",
+    "categories": [
+      "philosophy",
+      "self-help",
+      "classic"
+    ],
+    "description": "A Stoic teacher on what is in our power and what is not, and how to stay calm about the rest.",
+    "source_url": "https://www.gutenberg.org/ebooks/10661",
+    "source_edition": "Project Gutenberg eBook 10661",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "remove": [
+    "(?m)^\\s*G\\.L\\.\\s*$",
+    "(?s)\\[Footnote:[^\\[\\]]*(?:\\[[^\\[\\]]*\\][^\\[\\]]*)*\\]"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "ebook": 64317,
+  "body_start": "^\\s*I\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "I",
+        "I"
+      ],
+      "title": "Chapter 1"
+    },
+    {
+      "at": [
+        "II"
+      ],
+      "title": "Chapter 2"
+    },
+    {
+      "at": [
+        "III"
+      ],
+      "title": "Chapter 3"
+    },
+    {
+      "at": [
+        "IV"
+      ],
+      "title": "Chapter 4"
+    },
+    {
+      "at": [
+        "V"
+      ],
+      "title": "Chapter 5"
+    },
+    {
+      "at": [
+        "VI"
+      ],
+      "title": "Chapter 6"
+    },
+    {
+      "at": [
+        "VII"
+      ],
+      "title": "Chapter 7"
+    },
+    {
+      "at": [
+        "VIII"
+      ],
+      "title": "Chapter 8"
+    },
+    {
+      "at": [
+        "IX"
+      ],
+      "title": "Chapter 9"
+    }
+  ],
+  "meta": {
+    "id": "the-great-gatsby",
+    "title": "The Great Gatsby",
+    "title_roman": "The Great Gatsby",
+    "aliases": [],
+    "author": "F. Scott Fitzgerald",
+    "author_roman": "F. Scott Fitzgerald",
+    "author_died": 1940,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1925,
+    "lang": "en",
+    "categories": [
+      "novel",
+      "classic"
+    ],
+    "description": "A rich man's parties and his hope of winning back the past.",
+    "source_url": "https://www.gutenberg.org/ebooks/64317",
+    "source_edition": "Project Gutenberg eBook 64317",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "remove": [
+    "(?m)^\\s*(?:THE END|The End|FINIS|Finis)\\.?\\s*$"
+  ]
+}

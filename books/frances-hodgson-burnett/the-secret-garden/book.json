@@ -1,0 +1,25 @@
+{
+  "id": "the-secret-garden",
+  "title": "The Secret Garden",
+  "title_roman": "The Secret Garden",
+  "aliases": [],
+  "author": "Frances Hodgson Burnett",
+  "author_roman": "Frances Hodgson Burnett",
+  "author_died": 1924,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1911,
+  "lang": "en",
+  "categories": [
+    "novel",
+    "children",
+    "classic"
+  ],
+  "description": "A lonely girl finds a locked garden and brings it back to life.",
+  "source_url": "https://www.gutenberg.org/ebooks/113",
+  "source_edition": "Project Gutenberg eBook 113",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

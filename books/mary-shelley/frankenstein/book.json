@@ -1,0 +1,24 @@
+{
+  "id": "frankenstein",
+  "title": "Frankenstein",
+  "title_roman": "Frankenstein",
+  "aliases": [],
+  "author": "Mary Shelley",
+  "author_roman": "Mary Shelley",
+  "author_died": 1851,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1818,
+  "lang": "en",
+  "categories": [
+    "novel",
+    "classic"
+  ],
+  "description": "A young scientist makes a living creature and cannot face it.",
+  "source_url": "https://www.gutenberg.org/ebooks/84",
+  "source_edition": "Project Gutenberg eBook 84",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

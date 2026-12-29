@@ -1,0 +1,24 @@
+{
+  "id": "dr-jekyll-and-mr-hyde",
+  "title": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+  "title_roman": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+  "aliases": [],
+  "author": "Robert Louis Stevenson",
+  "author_roman": "Robert Louis Stevenson",
+  "author_died": 1894,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1886,
+  "lang": "en",
+  "categories": [
+    "novel",
+    "classic"
+  ],
+  "description": "A respectable doctor and his other self.",
+  "source_url": "https://www.gutenberg.org/ebooks/43",
+  "source_edition": "Project Gutenberg eBook 43",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

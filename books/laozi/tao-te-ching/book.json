@@ -1,0 +1,28 @@
+{
+  "id": "tao-te-ching",
+  "title": "Tao Te Ching",
+  "title_roman": "Tao Te Ching",
+  "aliases": [
+    "Tao Teh King",
+    "Dao De Jing",
+    "Lao Tzu"
+  ],
+  "author": "Laozi",
+  "author_roman": "Laozi",
+  "author_died": null,
+  "translator": "James Legge",
+  "translator_died": 1897,
+  "first_published": 1891,
+  "lang": "en",
+  "categories": [
+    "philosophy",
+    "classic"
+  ],
+  "description": "The old Chinese book of the Way: short chapters on living simply and without strain.",
+  "source_url": "https://www.gutenberg.org/ebooks/216",
+  "source_edition": "Project Gutenberg eBook 216",
+  "rights": "public-domain",
+  "rights_evidence": "Laozi is a traditional author of about the sixth to fourth century BC, so no year of death can be given. The translator, James Legge, died in 1897 and this translation was published in 1891.",
+  "proofread": false,
+  "text_version": 1
+}

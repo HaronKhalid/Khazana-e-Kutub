@@ -1,0 +1,24 @@
+{
+  "id": "the-picture-of-dorian-gray",
+  "title": "The Picture of Dorian Gray",
+  "title_roman": "The Picture of Dorian Gray",
+  "aliases": [],
+  "author": "Oscar Wilde",
+  "author_roman": "Oscar Wilde",
+  "author_died": 1900,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1891,
+  "lang": "en",
+  "categories": [
+    "novel",
+    "classic"
+  ],
+  "description": "A young man stays beautiful while his portrait shows what he has become.",
+  "source_url": "https://www.gutenberg.org/ebooks/174",
+  "source_edition": "Project Gutenberg eBook 174",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

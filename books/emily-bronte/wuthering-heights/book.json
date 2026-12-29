@@ -1,0 +1,24 @@
+{
+  "id": "wuthering-heights",
+  "title": "Wuthering Heights",
+  "title_roman": "Wuthering Heights",
+  "aliases": [],
+  "author": "Emily Brontë",
+  "author_roman": "Emily Brontë",
+  "author_died": 1848,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1847,
+  "lang": "en",
+  "categories": [
+    "novel",
+    "classic"
+  ],
+  "description": "A fierce love and a long revenge on the Yorkshire moors.",
+  "source_url": "https://www.gutenberg.org/ebooks/768",
+  "source_edition": "Project Gutenberg eBook 768",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

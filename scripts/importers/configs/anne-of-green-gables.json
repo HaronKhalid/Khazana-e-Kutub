@@ -1,0 +1,262 @@
+{
+  "ebook": 45,
+  "body_start": "^\\s*CHAPTER\\ I\\.\\ Mrs\\.\\ Rachel\\ Lynde\\ Is\\ Surprised\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "CHAPTER I. Mrs. Rachel Lynde Is Surprised"
+      ],
+      "title": "1. Mrs. Rachel Lynde Is Surprised"
+    },
+    {
+      "at": [
+        "CHAPTER II. Matthew Cuthbert Is Surprised"
+      ],
+      "title": "2. Matthew Cuthbert Is Surprised"
+    },
+    {
+      "at": [
+        "CHAPTER III. Marilla Cuthbert Is Surprised"
+      ],
+      "title": "3. Marilla Cuthbert Is Surprised"
+    },
+    {
+      "at": [
+        "CHAPTER IV. Morning at Green Gables"
+      ],
+      "title": "4. Morning at Green Gables"
+    },
+    {
+      "at": [
+        "CHAPTER V. Anne’s History"
+      ],
+      "title": "5. Anne’s History"
+    },
+    {
+      "at": [
+        "CHAPTER VI. Marilla Makes Up Her Mind"
+      ],
+      "title": "6. Marilla Makes Up Her Mind"
+    },
+    {
+      "at": [
+        "CHAPTER VII. Anne Says Her Prayers"
+      ],
+      "title": "7. Anne Says Her Prayers"
+    },
+    {
+      "at": [
+        "CHAPTER VIII. Anne’s Bringing-up Is Begun"
+      ],
+      "title": "8. Anne’s Bringing-up Is Begun"
+    },
+    {
+      "at": [
+        "CHAPTER IX. Mrs. Rachel Lynde Is Properly Horrified"
+      ],
+      "title": "9. Mrs. Rachel Lynde Is Properly Horrified"
+    },
+    {
+      "at": [
+        "CHAPTER X. Anne’s Apology"
+      ],
+      "title": "10. Anne’s Apology"
+    },
+    {
+      "at": [
+        "CHAPTER XI. Anne’s Impressions of Sunday-school"
+      ],
+      "title": "11. Anne’s Impressions of Sunday-school"
+    },
+    {
+      "at": [
+        "CHAPTER XII. A Solemn Vow and Promise"
+      ],
+      "title": "12. A Solemn Vow and Promise"
+    },
+    {
+      "at": [
+        "CHAPTER XIII. The Delights of Anticipation"
+      ],
+      "title": "13. The Delights of Anticipation"
+    },
+    {
+      "at": [
+        "CHAPTER XIV. Anne’s Confession"
+      ],
+      "title": "14. Anne’s Confession"
+    },
+    {
+      "at": [
+        "CHAPTER XV. A Tempest in the School Teapot"
+      ],
+      "title": "15. A Tempest in the School Teapot"
+    },
+    {
+      "at": [
+        "CHAPTER XVI. Diana Is Invited to Tea with Tragic Results"
+      ],
+      "title": "16. Diana Is Invited to Tea with Tragic Results"
+    },
+    {
+      "at": [
+        "CHAPTER XVII. A New Interest in Life"
+      ],
+      "title": "17. A New Interest in Life"
+    },
+    {
+      "at": [
+        "CHAPTER XVIII. Anne to the Rescue"
+      ],
+      "title": "18. Anne to the Rescue"
+    },
+    {
+      "at": [
+        "CHAPTER XIX. A Concert, a Catastrophe, and a Confession"
+      ],
+      "title": "19. A Concert, a Catastrophe, and a Confession"
+    },
+    {
+      "at": [
+        "CHAPTER XX. A Good Imagination Gone Wrong"
+      ],
+      "title": "20. A Good Imagination Gone Wrong"
+    },
+    {
+      "at": [
+        "CHAPTER XXI. A New Departure in Flavorings"
+      ],
+      "title": "21. A New Departure in Flavorings"
+    },
+    {
+      "at": [
+        "CHAPTER XXII. Anne Is Invited Out to Tea"
+      ],
+      "title": "22. Anne Is Invited Out to Tea"
+    },
+    {
+      "at": [
+        "CHAPTER XXIII. Anne Comes to Grief in an Affair of Honor"
+      ],
+      "title": "23. Anne Comes to Grief in an Affair of Honor"
+    },
+    {
+      "at": [
+        "CHAPTER XXIV. Miss Stacy and Her Pupils Get Up a Concert"
+      ],
+      "title": "24. Miss Stacy and Her Pupils Get Up a Concert"
+    },
+    {
+      "at": [
+        "CHAPTER XXV. Matthew Insists on Puffed Sleeves"
+      ],
+      "title": "25. Matthew Insists on Puffed Sleeves"
+    },
+    {
+      "at": [
+        "CHAPTER XXVI. The Story Club Is Formed"
+      ],
+      "title": "26. The Story Club Is Formed"
+    },
+    {
+      "at": [
+        "CHAPTER XXVII. Vanity and Vexation of Spirit"
+      ],
+      "title": "27. Vanity and Vexation of Spirit"
+    },
+    {
+      "at": [
+        "CHAPTER XXVIII. An Unfortunate Lily Maid"
+      ],
+      "title": "28. An Unfortunate Lily Maid"
+    },
+    {
+      "at": [
+        "CHAPTER XXIX. An Epoch in Anne’s Life"
+      ],
+      "title": "29. An Epoch in Anne’s Life"
+    },
+    {
+      "at": [
+        "CHAPTER XXX. The Queen’s Class Is Organized"
+      ],
+      "title": "30. The Queen’s Class Is Organized"
+    },
+    {
+      "at": [
+        "CHAPTER XXXI. Where the Brook and River Meet"
+      ],
+      "title": "31. Where the Brook and River Meet"
+    },
+    {
+      "at": [
+        "CHAPTER XXXII. The Pass List Is Out"
+      ],
+      "title": "32. The Pass List Is Out"
+    },
+    {
+      "at": [
+        "CHAPTER XXXIII. The Hotel Concert"
+      ],
+      "title": "33. The Hotel Concert"
+    },
+    {
+      "at": [
+        "CHAPTER XXXIV. A Queen’s Girl"
+      ],
+      "title": "34. A Queen’s Girl"
+    },
+    {
+      "at": [
+        "CHAPTER XXXV. The Winter at Queen’s"
+      ],
+      "title": "35. The Winter at Queen’s"
+    },
+    {
+      "at": [
+        "CHAPTER XXXVI. The Glory and the Dream"
+      ],
+      "title": "36. The Glory and the Dream"
+    },
+    {
+      "at": [
+        "CHAPTER XXXVII. The Reaper Whose Name Is Death"
+      ],
+      "title": "37. The Reaper Whose Name Is Death"
+    },
+    {
+      "at": [
+        "CHAPTER XXXVIII. The Bend in the Road"
+      ],
+      "title": "38. The Bend in the Road"
+    }
+  ],
+  "meta": {
+    "id": "anne-of-green-gables",
+    "title": "Anne of Green Gables",
+    "title_roman": "Anne of Green Gables",
+    "aliases": [],
+    "author": "L. M. Montgomery",
+    "author_roman": "L. M. Montgomery",
+    "author_died": 1942,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1908,
+    "lang": "en",
+    "categories": [
+      "novel",
+      "children",
+      "classic"
+    ],
+    "description": "A talkative red-haired orphan finds a home.",
+    "source_url": "https://www.gutenberg.org/ebooks/45",
+    "source_edition": "Project Gutenberg eBook 45",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "remove": [
+    "(?m)^\\s*(?:THE END|The End|FINIS|Finis)\\.?\\s*$"
+  ]
+}

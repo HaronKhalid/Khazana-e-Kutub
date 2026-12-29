@@ -1,0 +1,24 @@
+{
+  "id": "essays-second-series",
+  "title": "Essays: Second Series",
+  "title_roman": "Essays: Second Series",
+  "aliases": [],
+  "author": "Ralph Waldo Emerson",
+  "author_roman": "Ralph Waldo Emerson",
+  "author_died": 1882,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1844,
+  "lang": "en",
+  "categories": [
+    "essays",
+    "classic"
+  ],
+  "description": "Emerson's essays on the poet, experience, character, nature and more.",
+  "source_url": "https://www.gutenberg.org/ebooks/2945",
+  "source_edition": "Project Gutenberg eBook 2945",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

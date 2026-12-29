@@ -1,0 +1,76 @@
+{
+  "ebook": 10740,
+  "body_start": "^\\s*THE\\ POWER\\ OF\\ MEDITATION\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "THE POWER OF MEDITATION",
+        "THE POWER OF MEDITATION"
+      ],
+      "title": "The Power of Meditation"
+    },
+    {
+      "at": [
+        "THE TWO MASTERS, SELF AND TRUTH"
+      ],
+      "title": "The Two Masters, Self and Truth"
+    },
+    {
+      "at": [
+        "THE ACQUIREMENT OF SPIRITUAL POWER"
+      ],
+      "title": "The Acquirement of Spiritual Power"
+    },
+    {
+      "at": [
+        "THE REALIZATION OF SELFLESS LOVE"
+      ],
+      "title": "The Realization of Selfless Love"
+    },
+    {
+      "at": [
+        "ENTERING INTO THE INFINITE"
+      ],
+      "title": "Entering into the Infinite"
+    },
+    {
+      "at": [
+        "SAINTS, SAGES, AND SAVIORS: THE LAW OF SERVICE"
+      ],
+      "title": "Saints, Sages, and Saviors: The Law of Service"
+    },
+    {
+      "at": [
+        "THE REALIZATION OF PERFECT PEACE"
+      ],
+      "title": "The Realization of Perfect Peace"
+    }
+  ],
+  "meta": {
+    "id": "the-way-of-peace",
+    "title": "The Way of Peace",
+    "title_roman": "The Way of Peace",
+    "aliases": [],
+    "author": "James Allen",
+    "author_roman": "James Allen",
+    "author_died": 1912,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1907,
+    "lang": "en",
+    "categories": [
+      "self-help",
+      "classic"
+    ],
+    "description": "James Allen on meditation, letting go of self and finding peace.",
+    "source_url": "https://www.gutenberg.org/ebooks/10740",
+    "source_edition": "Project Gutenberg eBook 10740",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "remove": [
+    "(?m)^\\s*(?:THE END|The End|FINIS|Finis)\\.?\\s*$"
+  ]
+}

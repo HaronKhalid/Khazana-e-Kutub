@@ -1,0 +1,158 @@
+{
+  "ebook": 64576,
+  "body_start": "^\\s*THE\\ FIRST\\ BOOK\\ OF\\ THE\\ DIALOGUES\\ OF\\ L\\.\\ ANNAEUS\\ SENECA,\\ ADDRESSED\\ TO\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "THE FIRST BOOK OF THE DIALOGUES OF L. ANNAEUS SENECA, ADDRESSED TO",
+        "LUCILIUS.",
+        "“WHY, WHEN A PROVIDENCE EXISTS, ANY MISFORTUNES BEFALL GOOD MEN;”",
+        "OR, “OF PROVIDENCE”"
+      ],
+      "title": "On Providence"
+    },
+    {
+      "at": [
+        "THE SECOND BOOK OF THE DIALOGUES OF L. ANNAEUS SENECA, ADDRESSED",
+        "TO SERENUS.",
+        "“THAT THE WISE MAN CAN NEITHER RECEIVE INJURY NOR INSULT,” OR, AN",
+        "ESSAY ON THE FIRMNESS OF THE WISE MAN."
+      ],
+      "title": "On the Firmness of the Wise Person"
+    },
+    {
+      "at": [
+        "THE THIRD BOOK OF THE DIALOGUES OF L. ANNAEUS SENECA, ADDRESSED TO",
+        "NOVATUS.",
+        "OF ANGER.",
+        "Book I."
+      ],
+      "title": "On Anger, Book 1"
+    },
+    {
+      "at": [
+        "THE FOURTH BOOK OF THE DIALOGUES OF L. ANNAEUS SENECA, ADDRESSED",
+        "TO NOVATUS.",
+        "OF ANGER.",
+        "Book II."
+      ],
+      "title": "On Anger, Book 2"
+    },
+    {
+      "at": [
+        "THE FIFTH BOOK OF THE DIALOGUES OF L. ANNAEUS SENECA, ADDRESSED TO",
+        "NOVATUS.",
+        "OF ANGER.",
+        "Book III."
+      ],
+      "title": "On Anger, Book 3"
+    },
+    {
+      "at": [
+        "THE SIXTH BOOK OF THE DIALOGUES OF L. ANNAEUS SENECA, ADDRESSED TO",
+        "MARCIA.",
+        "OF CONSOLATION."
+      ],
+      "title": "Consolation to Marcia"
+    },
+    {
+      "at": [
+        "THE SEVENTH BOOK OF THE DIALOGUES OF L. ANNAEUS SENECA, ADDRESSED",
+        "TO GALLIO.",
+        "OF A HAPPY LIFE."
+      ],
+      "title": "On a Happy Life"
+    },
+    {
+      "at": [
+        "THE EIGHTH BOOK OF THE DIALOGUES OF L. ANNAEUS SENECA, ADDRESSED",
+        "TO SERENUS.",
+        "OF LEISURE."
+      ],
+      "title": "On Leisure"
+    },
+    {
+      "at": [
+        "THE NINTH BOOK OF THE DIALOGUES OF L. ANNAEUS SENECA, ADDRESSED TO",
+        "SERENUS.",
+        "OF PEACE OF MIND."
+      ],
+      "title": "On Peace of Mind"
+    },
+    {
+      "at": [
+        "THE TENTH BOOK OF THE DIALOGUES OF L. ANNAEUS SENECA, ADDRESSED TO",
+        "PAULINUS.",
+        "OF THE SHORTNESS OF LIFE."
+      ],
+      "title": "On the Shortness of Life"
+    },
+    {
+      "at": [
+        "THE ELEVENTH BOOK OF THE DIALOGUES OF L. ANNAEUS SENECA, ADDRESSED",
+        "TO HIS MOTHER, HELVIA.",
+        "OF CONSOLATION."
+      ],
+      "title": "Consolation to Polybius"
+    },
+    {
+      "at": [
+        "THE TWELFTH BOOK OF THE DIALOGUES OF L. ANNAEUS SENECA, ADDRESSED",
+        "TO POLYBIUS.",
+        "OF CONSOLATION."
+      ],
+      "title": "Consolation to Helvia"
+    },
+    {
+      "at": [
+        "THE FIRST BOOK OF THE DIALOGUE OF L. ANNAEUS SENECA, ADDRESSED TO",
+        "NERO CAESAR.",
+        "ON CLEMENCY."
+      ],
+      "title": "On Clemency, Book 1"
+    },
+    {
+      "at": [
+        "THE SECOND BOOK OF THE DIALOGUE OF L. ANNAEUS SENECA, ADDRESSED TO",
+        "NERO CAESAR.",
+        "ON CLEMENCY."
+      ],
+      "title": "On Clemency, Book 2"
+    }
+  ],
+  "meta": {
+    "id": "seneca-minor-dialogues",
+    "title": "Minor Dialogues and On Clemency",
+    "title_roman": "Minor Dialogues and On Clemency",
+    "aliases": [
+      "On the Shortness of Life"
+    ],
+    "author": "Seneca",
+    "author_roman": "Seneca",
+    "author_died": 65,
+    "translator": "Aubrey Stewart",
+    "translator_died": 1918,
+    "first_published": 1889,
+    "lang": "en",
+    "categories": [
+      "philosophy",
+      "self-help",
+      "classic"
+    ],
+    "description": "Seneca on anger, peace of mind, a happy life and the shortness of life.",
+    "source_url": "https://www.gutenberg.org/ebooks/64576",
+    "source_edition": "Project Gutenberg eBook 64576",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "remove": [
+    "(?ms)^\\[1\\] .*?(?=^(?:THE [A-Z]+ BOOK OF|THE END\\.))",
+    "\\[\\d+\\]",
+    "(?m)^\\{\\d+\\}\\n",
+    "\\{\\d+\\} ?",
+    "(?m)^\\s*(?:THE END|The End|FINIS|Finis)\\.?\\s*$"
+  ],
+  "body_end": "^\\s*INDEX\\.\\s*$"
+}

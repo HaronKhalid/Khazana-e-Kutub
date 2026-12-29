@@ -1,0 +1,24 @@
+{
+  "id": "the-great-gatsby",
+  "title": "The Great Gatsby",
+  "title_roman": "The Great Gatsby",
+  "aliases": [],
+  "author": "F. Scott Fitzgerald",
+  "author_roman": "F. Scott Fitzgerald",
+  "author_died": 1940,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1925,
+  "lang": "en",
+  "categories": [
+    "novel",
+    "classic"
+  ],
+  "description": "A rich man's parties and his hope of winning back the past.",
+  "source_url": "https://www.gutenberg.org/ebooks/64317",
+  "source_edition": "Project Gutenberg eBook 64317",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

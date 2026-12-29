@@ -1,0 +1,349 @@
+{
+  "ebook": 98,
+  "body_start": "^\\s*CHAPTER\\ I\\.\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "CHAPTER I.",
+        "The Period"
+      ],
+      "title": "Book 1, 1. The Period"
+    },
+    {
+      "at": [
+        "CHAPTER II.",
+        "The Mail"
+      ],
+      "title": "Book 1, 2. The Mail"
+    },
+    {
+      "at": [
+        "CHAPTER III.",
+        "The Night Shadows"
+      ],
+      "title": "Book 1, 3. The Night Shadows"
+    },
+    {
+      "at": [
+        "CHAPTER IV.",
+        "The Preparation"
+      ],
+      "title": "Book 1, 4. The Preparation"
+    },
+    {
+      "at": [
+        "CHAPTER V.",
+        "The Wine-shop"
+      ],
+      "title": "Book 1, 5. The Wine-shop"
+    },
+    {
+      "at": [
+        "CHAPTER VI.",
+        "The Shoemaker"
+      ],
+      "title": "Book 1, 6. The Shoemaker"
+    },
+    {
+      "at": [
+        "CHAPTER I.",
+        "Five Years Later"
+      ],
+      "title": "Book 2, 1. Five Years Later"
+    },
+    {
+      "at": [
+        "CHAPTER II.",
+        "A Sight"
+      ],
+      "title": "Book 2, 2. A Sight"
+    },
+    {
+      "at": [
+        "CHAPTER III.",
+        "A Disappointment"
+      ],
+      "title": "Book 2, 3. A Disappointment"
+    },
+    {
+      "at": [
+        "CHAPTER IV.",
+        "Congratulatory"
+      ],
+      "title": "Book 2, 4. Congratulatory"
+    },
+    {
+      "at": [
+        "CHAPTER V.",
+        "The Jackal"
+      ],
+      "title": "Book 2, 5. The Jackal"
+    },
+    {
+      "at": [
+        "CHAPTER VI.",
+        "Hundreds of People"
+      ],
+      "title": "Book 2, 6. Hundreds of People"
+    },
+    {
+      "at": [
+        "CHAPTER VII.",
+        "Monseigneur in Town"
+      ],
+      "title": "Book 2, 7. Monseigneur in Town"
+    },
+    {
+      "at": [
+        "CHAPTER VIII.",
+        "Monseigneur in the Country"
+      ],
+      "title": "Book 2, 8. Monseigneur in the Country"
+    },
+    {
+      "at": [
+        "CHAPTER IX.",
+        "The Gorgon’s Head"
+      ],
+      "title": "Book 2, 9. The Gorgon’s Head"
+    },
+    {
+      "at": [
+        "CHAPTER X.",
+        "Two Promises"
+      ],
+      "title": "Book 2, 10. Two Promises"
+    },
+    {
+      "at": [
+        "CHAPTER XI.",
+        "A Companion Picture"
+      ],
+      "title": "Book 2, 11. A Companion Picture"
+    },
+    {
+      "at": [
+        "CHAPTER XII.",
+        "The Fellow of Delicacy"
+      ],
+      "title": "Book 2, 12. The Fellow of Delicacy"
+    },
+    {
+      "at": [
+        "CHAPTER XIII.",
+        "The Fellow of No Delicacy"
+      ],
+      "title": "Book 2, 13. The Fellow of No Delicacy"
+    },
+    {
+      "at": [
+        "CHAPTER XIV.",
+        "The Honest Tradesman"
+      ],
+      "title": "Book 2, 14. The Honest Tradesman"
+    },
+    {
+      "at": [
+        "CHAPTER XV.",
+        "Knitting"
+      ],
+      "title": "Book 2, 15. Knitting"
+    },
+    {
+      "at": [
+        "CHAPTER XVI.",
+        "Still Knitting"
+      ],
+      "title": "Book 2, 16. Still Knitting"
+    },
+    {
+      "at": [
+        "CHAPTER XVII.",
+        "One Night"
+      ],
+      "title": "Book 2, 17. One Night"
+    },
+    {
+      "at": [
+        "CHAPTER XVIII.",
+        "Nine Days"
+      ],
+      "title": "Book 2, 18. Nine Days"
+    },
+    {
+      "at": [
+        "CHAPTER XIX.",
+        "An Opinion"
+      ],
+      "title": "Book 2, 19. An Opinion"
+    },
+    {
+      "at": [
+        "CHAPTER XX.",
+        "A Plea"
+      ],
+      "title": "Book 2, 20. A Plea"
+    },
+    {
+      "at": [
+        "CHAPTER XXI.",
+        "Echoing Footsteps"
+      ],
+      "title": "Book 2, 21. Echoing Footsteps"
+    },
+    {
+      "at": [
+        "CHAPTER XXII.",
+        "The Sea Still Rises"
+      ],
+      "title": "Book 2, 22. The Sea Still Rises"
+    },
+    {
+      "at": [
+        "CHAPTER XXIII.",
+        "Fire Rises"
+      ],
+      "title": "Book 2, 23. Fire Rises"
+    },
+    {
+      "at": [
+        "CHAPTER XXIV.",
+        "Drawn to the Loadstone Rock"
+      ],
+      "title": "Book 2, 24. Drawn to the Loadstone Rock"
+    },
+    {
+      "at": [
+        "CHAPTER I.",
+        "In Secret"
+      ],
+      "title": "Book 3, 1. In Secret"
+    },
+    {
+      "at": [
+        "CHAPTER II.",
+        "The Grindstone"
+      ],
+      "title": "Book 3, 2. The Grindstone"
+    },
+    {
+      "at": [
+        "CHAPTER III.",
+        "The Shadow"
+      ],
+      "title": "Book 3, 3. The Shadow"
+    },
+    {
+      "at": [
+        "CHAPTER IV.",
+        "Calm in Storm"
+      ],
+      "title": "Book 3, 4. Calm in Storm"
+    },
+    {
+      "at": [
+        "CHAPTER V.",
+        "The Wood-Sawyer"
+      ],
+      "title": "Book 3, 5. The Wood-Sawyer"
+    },
+    {
+      "at": [
+        "CHAPTER VI.",
+        "Triumph"
+      ],
+      "title": "Book 3, 6. Triumph"
+    },
+    {
+      "at": [
+        "CHAPTER VII.",
+        "A Knock at the Door"
+      ],
+      "title": "Book 3, 7. A Knock at the Door"
+    },
+    {
+      "at": [
+        "CHAPTER VIII.",
+        "A Hand at Cards"
+      ],
+      "title": "Book 3, 8. A Hand at Cards"
+    },
+    {
+      "at": [
+        "CHAPTER IX.",
+        "The Game Made"
+      ],
+      "title": "Book 3, 9. The Game Made"
+    },
+    {
+      "at": [
+        "CHAPTER X.",
+        "The Substance of the Shadow"
+      ],
+      "title": "Book 3, 10. The Substance of the Shadow"
+    },
+    {
+      "at": [
+        "CHAPTER XI.",
+        "Dusk"
+      ],
+      "title": "Book 3, 11. Dusk"
+    },
+    {
+      "at": [
+        "CHAPTER XII.",
+        "Darkness"
+      ],
+      "title": "Book 3, 12. Darkness"
+    },
+    {
+      "at": [
+        "CHAPTER XIII.",
+        "Fifty-two"
+      ],
+      "title": "Book 3, 13. Fifty-two"
+    },
+    {
+      "at": [
+        "CHAPTER XIV.",
+        "The Knitting Done"
+      ],
+      "title": "Book 3, 14. The Knitting Done"
+    },
+    {
+      "at": [
+        "CHAPTER XV.",
+        "The Footsteps Die Out For Ever"
+      ],
+      "title": "Book 3, 15. The Footsteps Die Out For Ever"
+    }
+  ],
+  "meta": {
+    "id": "a-tale-of-two-cities",
+    "title": "A Tale of Two Cities",
+    "title_roman": "A Tale of Two Cities",
+    "aliases": [],
+    "author": "Charles Dickens",
+    "author_roman": "Charles Dickens",
+    "author_died": 1870,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1859,
+    "lang": "en",
+    "categories": [
+      "novel",
+      "classic"
+    ],
+    "description": "London and Paris in the years of the French Revolution.",
+    "source_url": "https://www.gutenberg.org/ebooks/98",
+    "source_edition": "Project Gutenberg eBook 98",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "remove": [
+    "(?m)^\\s*(?:THE END|The End|FINIS|Finis)\\.?\\s*$",
+    "(?m)^\\s*Book the (?:Second|Third)--.*$"
+  ]
+}

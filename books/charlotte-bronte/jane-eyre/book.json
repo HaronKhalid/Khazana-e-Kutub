@@ -1,0 +1,24 @@
+{
+  "id": "jane-eyre",
+  "title": "Jane Eyre",
+  "title_roman": "Jane Eyre",
+  "aliases": [],
+  "author": "Charlotte Brontë",
+  "author_roman": "Charlotte Brontë",
+  "author_died": 1855,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1847,
+  "lang": "en",
+  "categories": [
+    "novel",
+    "classic"
+  ],
+  "description": "A plain, strong-willed governess insists on her own worth.",
+  "source_url": "https://www.gutenberg.org/ebooks/1260",
+  "source_edition": "Project Gutenberg eBook 1260",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

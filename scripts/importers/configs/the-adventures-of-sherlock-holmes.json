@@ -1,0 +1,105 @@
+{
+  "ebook": 1661,
+  "body_start": "^\\s*I\\.\\ A\\ SCANDAL\\ IN\\ BOHEMIA\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "I. A SCANDAL IN BOHEMIA"
+      ],
+      "title": "A Scandal in Bohemia"
+    },
+    {
+      "at": [
+        "II. THE RED-HEADED LEAGUE"
+      ],
+      "title": "The Red-Headed League"
+    },
+    {
+      "at": [
+        "III. A CASE OF IDENTITY"
+      ],
+      "title": "A Case of Identity"
+    },
+    {
+      "at": [
+        "IV. THE BOSCOMBE VALLEY MYSTERY"
+      ],
+      "title": "The Boscombe Valley Mystery"
+    },
+    {
+      "at": [
+        "V. THE FIVE ORANGE PIPS"
+      ],
+      "title": "The Five Orange Pips"
+    },
+    {
+      "at": [
+        "VI. THE MAN WITH THE TWISTED LIP"
+      ],
+      "title": "The Man with the Twisted Lip"
+    },
+    {
+      "at": [
+        "VII. THE ADVENTURE OF THE BLUE CARBUNCLE"
+      ],
+      "title": "The Adventure of the Blue Carbuncle"
+    },
+    {
+      "at": [
+        "VIII. THE ADVENTURE OF THE SPECKLED BAND"
+      ],
+      "title": "The Adventure of the Speckled Band"
+    },
+    {
+      "at": [
+        "IX. THE ADVENTURE OF THE ENGINEER’S THUMB"
+      ],
+      "title": "The Adventure of the Engineer’s Thumb"
+    },
+    {
+      "at": [
+        "X. THE ADVENTURE OF THE NOBLE BACHELOR"
+      ],
+      "title": "The Adventure of the Noble Bachelor"
+    },
+    {
+      "at": [
+        "XI. THE ADVENTURE OF THE BERYL CORONET"
+      ],
+      "title": "The Adventure of the Beryl Coronet"
+    },
+    {
+      "at": [
+        "XII. THE ADVENTURE OF THE COPPER BEECHES"
+      ],
+      "title": "The Adventure of the Copper Beeches"
+    }
+  ],
+  "meta": {
+    "id": "the-adventures-of-sherlock-holmes",
+    "title": "The Adventures of Sherlock Holmes",
+    "title_roman": "The Adventures of Sherlock Holmes",
+    "aliases": [],
+    "author": "Arthur Conan Doyle",
+    "author_roman": "Arthur Conan Doyle",
+    "author_died": 1930,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1892,
+    "lang": "en",
+    "categories": [
+      "stories",
+      "classic"
+    ],
+    "description": "Twelve cases of the detective of Baker Street.",
+    "source_url": "https://www.gutenberg.org/ebooks/1661",
+    "source_edition": "Project Gutenberg eBook 1661",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "remove": [
+    "(?m)^\\s*(?:THE END|The End|FINIS|Finis)\\.?\\s*$"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "the-time-machine",
+  "title": "The Time Machine",
+  "title_roman": "The Time Machine",
+  "aliases": [],
+  "author": "H. G. Wells",
+  "author_roman": "H. G. Wells",
+  "author_died": 1946,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1895,
+  "lang": "en",
+  "categories": [
+    "novel",
+    "classic"
+  ],
+  "description": "A traveller sees the far future of the human race.",
+  "source_url": "https://www.gutenberg.org/ebooks/35",
+  "source_edition": "Project Gutenberg eBook 35",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

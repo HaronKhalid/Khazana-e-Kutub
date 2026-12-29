@@ -1,0 +1,25 @@
+{
+  "id": "alices-adventures-in-wonderland",
+  "title": "Alice’s Adventures in Wonderland",
+  "title_roman": "Alice’s Adventures in Wonderland",
+  "aliases": [],
+  "author": "Lewis Carroll",
+  "author_roman": "Lewis Carroll",
+  "author_died": 1898,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1865,
+  "lang": "en",
+  "categories": [
+    "novel",
+    "children",
+    "classic"
+  ],
+  "description": "A girl follows a rabbit into a world where nothing behaves.",
+  "source_url": "https://www.gutenberg.org/ebooks/11",
+  "source_edition": "Project Gutenberg eBook 11",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}

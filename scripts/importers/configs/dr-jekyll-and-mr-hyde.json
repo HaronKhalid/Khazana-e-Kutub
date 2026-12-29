@@ -1,0 +1,94 @@
+{
+  "ebook": 43,
+  "body_start": "^\\s*STORY\\ OF\\ THE\\ DOOR\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "STORY OF THE DOOR",
+        "STORY OF THE DOOR"
+      ],
+      "title": "Story of the Door"
+    },
+    {
+      "at": [
+        "SEARCH FOR MR. HYDE"
+      ],
+      "title": "Search for Mr. Hyde"
+    },
+    {
+      "at": [
+        "DR. JEKYLL WAS QUITE AT EASE"
+      ],
+      "title": "Dr. Jekyll Was Quite at Ease"
+    },
+    {
+      "at": [
+        "THE CAREW MURDER CASE"
+      ],
+      "title": "The Carew Murder Case"
+    },
+    {
+      "at": [
+        "INCIDENT OF THE LETTER"
+      ],
+      "title": "Incident of the Letter"
+    },
+    {
+      "at": [
+        "INCIDENT OF DR. LANYON"
+      ],
+      "title": "Incident of Dr. Lanyon"
+    },
+    {
+      "at": [
+        "INCIDENT AT THE WINDOW"
+      ],
+      "title": "Incident at the Window"
+    },
+    {
+      "at": [
+        "THE LAST NIGHT"
+      ],
+      "title": "The Last Night"
+    },
+    {
+      "at": [
+        "DR. LANYON’S NARRATIVE"
+      ],
+      "title": "Dr. Lanyon’s Narrative"
+    },
+    {
+      "at": [
+        "HENRY JEKYLL’S FULL STATEMENT OF THE CASE"
+      ],
+      "title": "Henry Jekyll’s Full Statement of the Case"
+    }
+  ],
+  "meta": {
+    "id": "dr-jekyll-and-mr-hyde",
+    "title": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+    "title_roman": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+    "aliases": [],
+    "author": "Robert Louis Stevenson",
+    "author_roman": "Robert Louis Stevenson",
+    "author_died": 1894,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1886,
+    "lang": "en",
+    "categories": [
+      "novel",
+      "classic"
+    ],
+    "description": "A respectable doctor and his other self.",
+    "source_url": "https://www.gutenberg.org/ebooks/43",
+    "source_edition": "Project Gutenberg eBook 43",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "remove": [
+    "(?m)^\\s*(?:THE END|The End|FINIS|Finis)\\.?\\s*$"
+  ]
+}

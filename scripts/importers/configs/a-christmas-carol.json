@@ -1,0 +1,63 @@
+{
+  "ebook": 46,
+  "body_start": "^\\s*STAVE\\ I:\\ \\ MARLEY'S\\ GHOST\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "STAVE I:  MARLEY'S GHOST"
+      ],
+      "title": "Stave I: Marley's Ghost"
+    },
+    {
+      "at": [
+        "STAVE II:  THE FIRST OF THE THREE SPIRITS"
+      ],
+      "title": "Stave II: The First of the Three Spirits"
+    },
+    {
+      "at": [
+        "STAVE III:  THE SECOND OF THE THREE SPIRITS"
+      ],
+      "title": "Stave IIi: The Second of the Three Spirits"
+    },
+    {
+      "at": [
+        "STAVE IV:  THE LAST OF THE SPIRITS"
+      ],
+      "title": "Stave IV: The Last of the Spirits"
+    },
+    {
+      "at": [
+        "STAVE V:  THE END OF IT"
+      ],
+      "title": "Stave V: The End of It"
+    }
+  ],
+  "meta": {
+    "id": "a-christmas-carol",
+    "title": "A Christmas Carol",
+    "title_roman": "A Christmas Carol",
+    "aliases": [],
+    "author": "Charles Dickens",
+    "author_roman": "Charles Dickens",
+    "author_died": 1870,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1843,
+    "lang": "en",
+    "categories": [
+      "novel",
+      "classic"
+    ],
+    "description": "A miser is visited by three spirits one Christmas Eve.",
+    "source_url": "https://www.gutenberg.org/ebooks/46",
+    "source_edition": "Project Gutenberg eBook 46",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "remove": [
+    "(?m)^\\s*(?:THE END|The End|FINIS|Finis)\\.?\\s*$"
+  ]
+}

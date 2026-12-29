@@ -1,0 +1,56 @@
+{
+  "ebook": 7164,
+  "body_start": "^\\s*INTRODUCTION\\s*$",
+  "chapters": [
+    {
+      "at": [
+        "INTRODUCTION"
+      ],
+      "title": "Introduction by W. B. Yeats"
+    },
+    {
+      "from": "1.",
+      "title": "Poems 1 to 25"
+    },
+    {
+      "from": "26.",
+      "title": "Poems 26 to 50"
+    },
+    {
+      "from": "51.",
+      "title": "Poems 51 to 75"
+    },
+    {
+      "from": "76.",
+      "title": "Poems 76 to 103"
+    }
+  ],
+  "meta": {
+    "id": "gitanjali",
+    "title": "Gitanjali",
+    "title_roman": "Gitanjali",
+    "aliases": [],
+    "author": "Rabindranath Tagore",
+    "author_roman": "Rabindranath Tagore",
+    "author_died": 1941,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1912,
+    "lang": "en",
+    "categories": [
+      "poetry",
+      "classic"
+    ],
+    "description": "Tagore's own English prose versions of his devotional songs.",
+    "source_url": "https://www.gutenberg.org/ebooks/7164",
+    "source_edition": "Macmillan text with W. B. Yeats's introduction",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  },
+  "remove": [
+    "(?m)^\\s*(?:THE END|The End|FINIS|Finis)\\.?\\s*$",
+    "(?m)^GITANJALI\\s*$"
+  ]
+}

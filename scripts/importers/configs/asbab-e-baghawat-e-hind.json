@@ -1,0 +1,67 @@
+{
+  "scan": {
+    "index": "Asbab-e-Baghawat-e-Hind.pdf",
+    "first": 3,
+    "last": 62
+  },
+  "prepare": [
+    "^\\s*\\{\\{center\\|[۰-۹]+\\}\\}\\s*$",
+    "^\\s*(\\{\\||\\|-|\\|\\}).*$",
+    "^\\s*\\|\\+.*$",
+    "^\\s*\\|\\s*(style|valign|width|\\\";style)[^|]*\\|",
+    "^\\s*\\|"
+  ],
+  "front": "تمہید",
+  "headings": [
+    {
+      "at": "^\\W*اصل اوّل\\W*$",
+      "title": "اصل اوّل: رعایا کی غلط فہمی"
+    },
+    {
+      "at": "اصل دوم",
+      "title": "اصل دوم: نامناسب آئین اور ضوابط"
+    },
+    {
+      "at": "اصل سوم",
+      "title": "اصل سوم: رعایا کے حال سے ناواقفیت"
+    },
+    {
+      "at": "اصل چہارم",
+      "title": "اصل چہارم: ضروری امور کا ترک"
+    },
+    {
+      "at": "اصل پنجم",
+      "title": "اصل پنجم: فوج کی بد انتظامی"
+    },
+    {
+      "at": "نقل اشتہار",
+      "title": "نقل اشتہار"
+    }
+  ],
+  "meta": {
+    "id": "asbab-e-baghawat-e-hind",
+    "title": "اسباب بغاوت ہند",
+    "title_roman": "Asbab-e-Baghawat-e-Hind",
+    "aliases": [
+      "Causes of the Indian Revolt"
+    ],
+    "author": "سر سید احمد خان",
+    "author_roman": "Sir Syed Ahmad Khan",
+    "author_died": 1898,
+    "translator": null,
+    "translator_died": null,
+    "first_published": 1859,
+    "lang": "ur",
+    "categories": [
+      "history",
+      "classic"
+    ],
+    "description": "1857ء کی بغاوت کے اسباب پر سر سید احمد خان کا مشہور رسالہ۔",
+    "source_url": "https://ur.wikisource.org/wiki/%D8%A7%D8%B4%D8%A7%D8%B1%DB%8C%DB%81:Asbab-e-Baghawat-e-Hind.pdf",
+    "source_edition": "Urdu Wikisource pages typed against a scan of the Mustafai Press (Lahore) printing; partly proofread; margin notes and the printer's advertisements are left out",
+    "rights": "public-domain",
+    "rights_evidence": null,
+    "proofread": false,
+    "text_version": 1
+  }
+}

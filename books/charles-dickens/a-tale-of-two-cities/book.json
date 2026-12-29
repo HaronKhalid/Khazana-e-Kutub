@@ -1,0 +1,24 @@
+{
+  "id": "a-tale-of-two-cities",
+  "title": "A Tale of Two Cities",
+  "title_roman": "A Tale of Two Cities",
+  "aliases": [],
+  "author": "Charles Dickens",
+  "author_roman": "Charles Dickens",
+  "author_died": 1870,
+  "translator": null,
+  "translator_died": null,
+  "first_published": 1859,
+  "lang": "en",
+  "categories": [
+    "novel",
+    "classic"
+  ],
+  "description": "London and Paris in the years of the French Revolution.",
+  "source_url": "https://www.gutenberg.org/ebooks/98",
+  "source_edition": "Project Gutenberg eBook 98",
+  "rights": "public-domain",
+  "rights_evidence": null,
+  "proofread": false,
+  "text_version": 1
+}
