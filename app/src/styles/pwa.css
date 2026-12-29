@@ -18,6 +18,13 @@
 .kk-install p { margin: 0 0 var(--s-2); font-size: var(--t-14); color: var(--ink-2); }
 .kk-install button { border-radius: var(--r-full); padding-inline: var(--s-5); }
 
+/* On a small phone the notices take less of the screen. */
+@media (max-width: 399px) {
+  .kk-install { padding: var(--s-3) var(--s-4); max-height: 45dvh; }
+  .kk-install p { font-size: 0.8125rem; }
+  .kk-update p { flex-basis: 100%; }
+  .kk-update { justify-content: flex-end; }
+}
 /* The reader moves up to make room, and returns to the same sentence. */
 html.kk-reader-notice .reader { bottom: var(--kk-notice); height: auto; }
 /* Other pages can scroll their last lines out from under a notice. */
