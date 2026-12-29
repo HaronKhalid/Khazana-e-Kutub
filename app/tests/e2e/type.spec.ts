@@ -23,7 +23,11 @@ const openAa = async (page: Page) => {
 const closeSheet = async (page: Page) => {
   await page.keyboard.press("Escape");
   await expect(page.locator("dialog")).toHaveCount(0);
-  await page.keyboard.press("Escape");
+  // Then the controls. The reader may not yet have heard that the sheet is gone, so ask until they go.
+  await expect(async () => {
+    if (await page.locator(".bar").count()) await page.keyboard.press("Escape");
+    await expect(page.locator(".bar")).toHaveCount(0, { timeout: 500 });
+  }).toPass();
 };
 const family = (page: Page) => page.locator(".flow").evaluate((el) => getComputedStyle(el).fontFamily);
 

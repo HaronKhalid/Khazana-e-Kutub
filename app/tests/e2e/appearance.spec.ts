@@ -18,9 +18,11 @@ for (const lang of ["en", "ur"] as const) {
         await page.goto(screen);
         const button = page.getByRole("button", { name: NAME[lang] }).filter({ visible: true });
         await expect(button, `${screen} ${width}`).toHaveCount(1);
-        const box = (await button.boundingBox())!;
-        expect(box.width).toBeGreaterThanOrEqual(44);
-        expect(box.height).toBeGreaterThanOrEqual(44);
+        // The page swaps its placeholder for the real header, so measure until a button is there.
+        await expect.poll(async () => {
+          const box = await button.boundingBox();
+          return box ? Math.min(box.width, box.height) : 0;
+        }, { message: `${screen} ${width}` }).toBeGreaterThanOrEqual(44);
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${screen} ${width}`).toBeLessThanOrEqual(0);
       }
       await page.goto("./");

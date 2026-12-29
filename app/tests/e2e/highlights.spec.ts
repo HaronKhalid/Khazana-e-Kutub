@@ -208,7 +208,11 @@ test("copy, add note, and a selection leaves taps and page turns alone", async (
   await expect(page.locator("dialog")).toHaveCount(0);
   await page.reload();
   await expect(page.locator(".message")).toHaveCount(0);
-  await page.keyboard.press("t");
+  // The key only works once the reader is listening.
+  await expect(async () => {
+    await page.keyboard.press("t");
+    await expect(page.getByRole("tab", { name: "Highlights" })).toBeVisible({ timeout: 500 });
+  }).toPass();
   await page.getByRole("tab", { name: "Highlights" }).click();
   await expect(page.locator("dialog")).toContainText("kept as typed b t /");
   // The list alone is enough to change or remove one, without a pointer.
