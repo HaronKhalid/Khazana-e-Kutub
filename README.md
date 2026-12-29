@@ -12,15 +12,17 @@ No accounts, no ads, no tracking, no backend.
 ## What it does
 
 - **A quiet reader.** Only the text on screen. Tap the middle for controls.
-- **Proper Urdu.** Noto Nastaliq Urdu or Naskh, right-to-left pages, swipes and progress.
-- **Your place is kept.** It saves the sentence, not a page number, so it survives a font change, a rotation or a corrected text.
-- **Pages or Scroll**, four themes (light, sepia, night, black), and size, spacing, margins and alignment.
+- **Proper Urdu.** Six Urdu fonts (Nastaliq and Naskh), five for English, and your own font file. Right-to-left pages, swipes and progress.
+- **Your place is kept.** It saves the sentence, not a page number, so it survives a font change, a rotation or a corrected text. Each chapter reopens where you left it, and every book you started is on the home screen.
+- **Pages or Scroll**, five themes (light, sepia, night, black, black and white), size, spacing, margins, alignment and paragraph style, changeable from the home screen too.
+- **Highlights and notes.** Select words to mark them in four colours, add a note or copy.
+- **Focused reading.** Hides everything but the text and keeps the screen awake.
 - **Contents, bookmarks and search** inside a book.
 - **A library** of 74 free books with search in Urdu, Roman Urdu or English, and a page for every book.
 - **Offline.** Install it on your phone and save books to read without a connection.
 - **Your own EPUB and PDF files.** They stay in your browser and are never uploaded.
 - **Continue on phone.** A QR code opens the same sentence on another device.
-- **Backup and restore** of your places, bookmarks and settings, as one file.
+- **Backup and restore** of your places, bookmarks, highlights, notes and settings, as one file.
 - **English or Urdu interface.**
 
 ## Using it
@@ -125,38 +127,6 @@ If you find a mistake, use "Report a mistake" in the book's contents panel.
 | The Way of Peace | James Allen | 1907 | [Project Gutenberg](https://www.gutenberg.org/ebooks/10740) |
 | Wuthering Heights | Emily Brontë | 1847 | [Project Gutenberg](https://www.gutenberg.org/ebooks/768) |
 
-Popular newer books, such as *How to Win Friends and Influence People* or *Shahab Nama*, are still in copyright and cannot be added.
-You can open your own copy under **My books**: it stays on your device.
-
-## Run it yourself
-
-You need [Node.js](https://nodejs.org) 24 or newer.
-
-```bash
-cd app
-npm install
-npm run dev        # development server
-npm run phone      # production build, open on a phone on the same Wi-Fi
-```
-
-Tests:
-
-```bash
-npm run check                                 # types
-npm test                                      # unit tests
-npx playwright install chromium webkit        # first time only
-npm run test:e2e                              # browser tests
-```
-
-Book checks, from the repository root (needs Python 3):
-
-```bash
-python scripts/validate_books.py
-python -m unittest discover -s scripts/tests
-python -m unittest discover -s scripts/importers
-```
-
-Every push to `main` is built and published to GitHub Pages. In the repository settings, **Pages → Source** must be set to **GitHub Actions**.
 
 ## Project layout
 

@@ -285,10 +285,13 @@ test("a PDF saves while it scrolls, and comes back to the page", async ({ page }
   expect((await savedPosition(page, id))?.block, "saved without ever stopping").toBeGreaterThan(1);
   await settled(page);
   const position = await savedPosition(page, id);
+  // The count names the page filling most of the screen, which may be the one after the saved line.
+  const shown = await page.locator(".pdf-count").textContent();
   await page.reload();
   await pdfReady(page);
   await settled(page);
-  await expect(page.locator(".pdf-count")).toContainText(String(position.block + 1));
+  await expect(page.locator(".pdf-count")).toHaveText(shown!);
+  expect((await savedPosition(page, id))?.block).toBe(position.block);
 });
 
 const cards = (page: Page) => page.locator("[data-book]");

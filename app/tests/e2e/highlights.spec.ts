@@ -69,6 +69,34 @@ const layoutOf = (page: Page) =>
 
 const bar = (page: Page) => page.getByRole("toolbar", { name: "Selected words" });
 
+/** Chromium can be given the real clipboard. WebKit cannot, so it gets a stand-in. */
+async function clipboard(page: Page, browser: string) {
+  if (browser === "chromium") return page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.addInitScript(() => {
+    let held = "";
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (text: string) => void (held = text), readText: async () => held },
+    });
+  });
+}
+
+/** The notes as they are stored, to know a write has finished before reloading. */
+const storedNotes = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<string[]>((done, fail) => {
+        const open = indexedDB.open("khazana");
+        open.onerror = () => fail(open.error);
+        open.onsuccess = () => {
+          const all = open.result.transaction("highlights").objectStore("highlights").getAll();
+          all.onsuccess = () => {
+            open.result.close();
+            done((all.result as { note: string }[]).map((row) => row.note));
+          };
+        };
+      }),
+  );
+
 async function start(page: Page) {
   await openBook(page, EN);
   await openChapter(page, 2);
@@ -77,8 +105,8 @@ async function start(page: Page) {
   return visibleBlock(page);
 }
 
-test("mark, note, recolour, list, copy, jump and remove", async ({ page, context }, info) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("mark, note, recolour, list, copy, jump and remove", async ({ page, browserName }, info) => {
+  await clipboard(page, browserName);
   const block = await start(page);
   const before = await layoutOf(page);
   const position = await savedPosition(page, EN);
@@ -152,8 +180,8 @@ test("a selection over two paragraphs is one highlight, and marking over it join
   await expect(page.locator("dialog .hl-list li")).toHaveCount(1);
 });
 
-test("copy, add note, and a selection leaves taps and page turns alone", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("copy, add note, and a selection leaves taps and page turns alone", async ({ page, browserName }) => {
+  await clipboard(page, browserName);
   const block = await start(page);
   const shift = () => page.locator(".flow").getAttribute("style");
   const still = await shift();
@@ -175,6 +203,7 @@ test("copy, add note, and a selection leaves taps and page turns alone", async (
   const field = page.getByPlaceholder("Write your note");
   await expect(field).toBeFocused();
   await field.pressSequentially("kept as typed b t /");
+  await expect.poll(() => storedNotes(page)).toEqual(["kept as typed b t /"]);
   await page.goBack();
   await expect(page.locator("dialog")).toHaveCount(0);
   await page.reload();

@@ -4,9 +4,14 @@ import { useEffect, useRef } from "preact/hooks";
 import type { UiLang } from "../lib/i18n";
 import { typeStrings } from "../lib/strings/type";
 
-/** Browsers only allow this from a tap or a key press; iPhone Safari does not have it at all. */
+const sheetOpen = () => !!document.querySelector("dialog[open]");
+
+/**
+ * Browsers only allow this from a tap or a key press; iPhone Safari does not have it at all.
+ * Never with a sheet open: Safari draws the full screen over it, and it could not be closed.
+ */
 export function enterFullscreen() {
-  if (!document.fullscreenElement) void document.documentElement.requestFullscreen?.({ navigationUI: "hide" })?.catch(() => {});
+  if (!document.fullscreenElement && !sheetOpen()) void document.documentElement.requestFullscreen?.({ navigationUI: "hide" })?.catch(() => {});
 }
 export function leaveFullscreen() {
   if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
@@ -32,11 +37,15 @@ export function useFocusMode(on: boolean, onFullscreenLeft: () => void) {
         /* low battery, or not allowed: reading carries on */
       }
     };
-    // A book reopened with focus on: the first tap or key may take the full screen.
+    // The first tap or key with no sheet left open may take the full screen.
     const first = (event: Event) => {
       if (asked.current || (event instanceof KeyboardEvent && event.key === "Escape")) return;
-      asked.current = true;
-      enterFullscreen();
+      // After the tap has had its effect, which may be closing the sheet.
+      setTimeout(() => {
+        if (!active || asked.current || sheetOpen()) return;
+        asked.current = true;
+        enterFullscreen();
+      }, 100);
     };
     // Escape in full screen goes to the browser, not the page: show the controls then.
     let full = !!document.fullscreenElement;

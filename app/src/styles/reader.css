@@ -17,7 +17,8 @@
 }
 .flow[data-title]:lang(en)::before { font-style: italic; }
 .flow[data-title]:lang(ur)::before { line-height: 2; }
-.flow .block { margin: 0 0 0.75em; orphans: 2; widows: 2; }
+/* orphans and widows stay at 1: with 2, Safari can drop a paragraph's last line at a column break. */
+.flow .block { margin: 0 0 0.75em; orphans: 1; widows: 1; }
 .flow .block-p { margin-bottom: 0; text-indent: 1.6em; }
 .flow .block:first-child, .flow .block:not(.block-p) + .block-p, .flow .block.align-center, .flow .block.align-end { text-indent: 0; }
 .flow .block-p + .block:not(.block-p) { margin-top: 0.75em; }
