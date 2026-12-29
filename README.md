@@ -16,6 +16,7 @@ No accounts, no ads, no tracking, no backend.
 - **Your place is kept.** It saves the sentence, not a page number, so it survives a font change, a rotation or a corrected text. Each chapter reopens where you left it, and every book you started is on the home screen.
 - **Pages or Scroll**, five themes (light, sepia, night, black, black and white), size, spacing, margins, alignment and paragraph style, changeable from the home screen too.
 - **Highlights and notes.** Select words to mark them in four colours, add a note or copy.
+- **Word meanings, offline.** Select a word for its meaning and synonyms, in English and Urdu books. Data from Open English WordNet and Wiktionary ([licences](app/public/dictionary/LICENSES.md)).
 - **Focused reading.** Hides everything but the text and keeps the screen awake.
 - **Contents, bookmarks and search** inside a book.
 - **A library** of 74 free books with search in Urdu, Roman Urdu or English, and a page for every book.
