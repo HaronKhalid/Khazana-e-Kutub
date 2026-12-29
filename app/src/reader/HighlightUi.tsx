@@ -1,11 +1,15 @@
 /** The bar for selected words, the sheet for one highlight, and the panel's list. */
+import type { RefObject } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
+import type { WordLang } from "../lib/dictionary-words";
 import type { UiLang } from "../lib/i18n";
 import { highlightStrings } from "../lib/strings/highlights";
+import { lookupStrings } from "../lib/strings/lookup";
 import { num, readerStrings } from "../lib/strings/reader";
 import { HIGHLIGHT_COLOURS, type Book, type HighlightColour } from "../lib/types";
 import { Logo } from "../ui/Logo";
 import { asText, groups, MAX_NOTE, type Group } from "./highlights";
+import { selectedWord } from "./lookup-word";
 import type { Highlights } from "./useHighlights";
 
 async function copy(text: string): Promise<boolean> {
@@ -34,11 +38,14 @@ export function SelectionBar(props: {
   where: string;
   onShow: () => void;
   onNote: (key: string) => void;
+  /** The text itself, to find the whole word a selection touches, and what opens its meaning. */
+  flow: RefObject<HTMLElement | null>;
+  onMeaning: (word: string, lang: WordLang) => void;
 }) {
   const own = highlightStrings(props.lang);
   const latest = useRef(props);
   latest.current = props;
-  const [selected, setSelected] = useState<(ReturnType<Highlights["selection"]> & { top: boolean }) | null>(null);
+  const [selected, setSelected] = useState<(ReturnType<Highlights["selection"]> & { top: boolean; word: ReturnType<typeof selectedWord> }) | null>(null);
   const [said, setSaid] = useState<"copied" | "copyFailed" | null>(null);
   const busy = useRef(false);
 
@@ -51,7 +58,7 @@ export function SelectionBar(props: {
       if (!found) return setSelected(null);
       latest.current.onShow();
       // If the words are at the foot of the screen, the bar goes to the top instead.
-      setSelected({ ...found, top: found.box.bottom > innerHeight - 110 && found.box.top > 130 });
+      setSelected({ ...found, word: selectedWord(latest.current.flow.current), top: found.box.bottom > innerHeight - 110 && found.box.top > 130 });
     };
     const later = () => {
       clearTimeout(timer);
@@ -123,6 +130,18 @@ export function SelectionBar(props: {
           </button>
         ))}
       </div>
+      {selected.word && (
+        <button
+          class="hl-action hl-meaning"
+          onClick={() => {
+            const { word, lang } = selected.word!;
+            done();
+            props.onMeaning(word, lang);
+          }}
+        >
+          {lookupStrings(props.lang)("meaning")}
+        </button>
+      )}
       <button class="hl-action" onClick={() => void mark("yellow", true)}>{own("addNote")}</button>
       <button
         class="hl-action" aria-live="polite"

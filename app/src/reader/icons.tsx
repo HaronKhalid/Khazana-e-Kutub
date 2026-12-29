@@ -19,6 +19,10 @@ export const ContentsIcon = () => (
 export const SearchIcon = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
 );
+/** An open book with a letter on it: word meanings. */
+export const DictionaryIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H7.500A1.500 1.500 0 0 1 6 18.500ZM6 18.500A1.500 1.500 0 0 1 7.500 17H18M9.500 13.500 12 7.500l2.500 6M10.400 11.500h3.200" stroke-linejoin="round" /></svg>
+);
 export const Close = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
 );

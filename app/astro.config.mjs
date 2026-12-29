@@ -27,8 +27,9 @@ const pwa = AstroPWAIntegration({
     swSrc: "src/pwa/sw.ts",
     // The whole app, PDF viewer and fonts included, saved after the first visit.
     globPatterns: ["**/*.{html,js,mjs,css,json,woff2,wasm,png,svg}"],
+    // The dictionary is kept piece by piece as words are looked up (src/lib/dictionary-store.ts).
     // Books are saved one by one, and scripts the reader may never need are kept when first used.
-    globIgnores: ["data/*/**", "**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese,math,symbols}-*.woff2",
+    globIgnores: ["data/*/**", "dictionary/**", "**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese,math,symbols}-*.woff2",
       // Optional reading fonts are saved when a reader first chooses one.
       "**/{gulzar,scheherazade-new,amiri,lateef,source-serif-4,source-sans-3,atkinson-hyperlegible}-*.woff2"],
     dontCacheBustURLsMatching: /^_astro\//,
