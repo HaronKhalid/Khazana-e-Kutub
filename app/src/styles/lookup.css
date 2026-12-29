@@ -1,0 +1,54 @@
+/* ---------- Word meanings ---------- */
+.reader .hl-bar button.hl-meaning { background: var(--accent); color: var(--on-accent); }
+dialog.sheet.lookup-sheet { overflow-wrap: anywhere; }
+.lookup-sheet h3, .lookup-sheet h4 { margin: 0; }
+.lookup-sheet h4 { font-size: var(--t-14); color: var(--ink-2); font-weight: 700; }
+.lookup-sheet :lang(ur) { font-family: var(--font-ui-ur); }
+.lookup-sheet .search-field { scroll-margin-top: var(--s-2); }
+.lookup-sheet .search-field button { border: 0; }
+.lookup-result { padding-block: var(--s-4) var(--s-2); }
+.lookup-result section + section { margin-top: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.lookup-how { margin: 0 0 var(--s-3); color: var(--ink-2); font-size: var(--t-14); }
+.lookup-how bdi { color: var(--ink); font-weight: 700; }
+.lookup-entry + .lookup-entry { margin-top: var(--s-5); }
+.lookup-entry header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); }
+.lookup-entry h3 { font-family: var(--font-literata); font-size: var(--t-26); font-weight: 400; line-height: 1.4; }
+.lookup-entry h3:lang(ur) { font-family: var(--font-nastaliq); line-height: 2.2; }
+.lookup-sound { color: var(--ink-2); }
+.lookup-group { margin-top: var(--s-3); }
+.lookup-group ol { margin: var(--s-1) 0 0; padding-inline-start: 1.5em; text-align: left; }
+.lookup-group li { margin-bottom: var(--s-3); line-height: 1.5; }
+.lookup-group li::marker { color: var(--ink-2); font-size: var(--t-14); }
+.lookup-group q { display: block; color: var(--ink-2); font-family: var(--font-literata); font-style: italic; }
+.lookup-note { margin-inline-end: var(--s-2); padding: 1px var(--s-2); border-radius: var(--r-full); background: var(--tint); font-size: var(--t-12); font-style: normal; white-space: nowrap; }
+.lookup-older { margin-top: var(--s-4) !important; padding-top: var(--s-3); border-top: 1px solid var(--line); }
+.lookup-words { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-2); }
+.lookup-words button, .lookup-urdu button { background: var(--tint); border: 0; }
+.lookup-urdu { margin-top: var(--s-3); }
+.lookup-urdu ul { display: grid; gap: var(--s-2); margin: var(--s-2) 0 0; padding: 0; list-style: none; }
+.lookup-urdu li { display: flex; align-items: center; gap: var(--s-3); }
+.lookup-urdu button { font-size: var(--t-16); }
+.lookup-urdu small { color: var(--ink-2); font-size: var(--t-14); }
+.lookup-also { margin-top: var(--s-4); }
+.lookup-none { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); }
+.lookup-none h3 { font-size: var(--t-16); }
+.lookup-none p { margin: 0; }
+.lookup-asked { font-size: var(--t-20); }
+.lookup-yours { margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.lookup-yours h3 { font-size: var(--t-16); }
+.lookup-yours ul { display: flex; flex-wrap: wrap; gap: var(--s-2); max-height: 200px; margin: var(--s-3) 0; padding: 0; overflow-y: auto; list-style: none; }
+.lookup-yours li { display: flex; max-width: 100%; border-radius: var(--r-full); background: var(--tint); }
+.lookup-yours li button { min-width: 0; border: 0; }
+.lookup-yours li svg { width: 16px; height: 16px; color: var(--ink-2); }
+.lookup-sheet .lookup-clear { border: 0; color: var(--ink-2); font-weight: 700; }
+.lookup-keep { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); margin-top: var(--s-4); }
+.lookup-keep progress { flex: 1; min-width: 80px; accent-color: var(--accent); }
+.lookup-keep .note { flex-basis: 100%; margin: 0; }
+.lookup-sources { margin-top: var(--s-4); font-size: var(--t-14); color: var(--ink-2); }
+.lookup-sources summary { min-height: var(--touch); padding-block: var(--s-3); cursor: pointer; }
+.lookup-sources ul { padding-inline-start: 1.2em; text-align: left; }
+.lookup-sources a { color: var(--ink); }
+
+@media (min-width: 900px) {
+  dialog.sheet.lookup-sheet { width: 520px; max-height: min(760px, 90dvh); }
+}

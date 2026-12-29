@@ -5,7 +5,7 @@ import { applyTheme, loadSettings } from "../lib/settings";
 import { db, restoreSettings } from "../lib/store";
 import { Reader } from "./Reader";
 
-await restoreSettings(["settings", "lang"]);
+await restoreSettings(["settings", "lang", "words"]);
 applyTheme(loadSettings().theme);
 applyUiLang(uiLang());
 const id = new URLSearchParams(location.search).get("b") ?? "";

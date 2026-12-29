@@ -9,6 +9,7 @@ import {
 } from "../lib/settings";
 import { ensureFont } from "../lib/fonts";
 import { db, loadPosition, readSetting, savePosition, writeSetting } from "../lib/store";
+import { lookupStrings } from "../lib/strings/lookup";
 import { num, pagesLeft, percentText, readerStrings } from "../lib/strings/reader";
 import type { Block, Book, Bookmark, Chapter } from "../lib/types";
 import { AaPanel } from "./AaPanel";
@@ -21,13 +22,14 @@ import type { Group } from "./highlights";
 import { HighlightList, HighlightSheet, SelectionBar } from "./HighlightUi";
 import { useHighlights } from "./useHighlights";
 import { PlaceChoice, SharePanel, waitingKey } from "./handoff-ui";
-import { Back, ContentsIcon, PinIcon, Ribbon, SearchIcon } from "./icons";
+import { Back, ContentsIcon, DictionaryIcon, PinIcon, Ribbon, SearchIcon } from "./icons";
+import { Lookup } from "./Lookup";
 import { Paginator, type Point } from "./paginator";
 import { PanelBody, PanelTabs, type Hit, type Tab } from "./Panel";
 import { healChapterPlace, placeInChapter, takeAskedChapter } from "./resume";
 import { Sheet } from "./Sheet";
 
-type SheetName = "panel" | "aa" | "share" | "mark";
+type SheetName = "panel" | "aa" | "share" | "mark" | "lookup";
 type Target = Point | "end" | ((blocks: Block[]) => Point);
 type Place = { chapter: number; point: Target };
 type View = { chapter: number; page: number; pages: number; percent: number; fraction: number; marked: number[] };
@@ -77,6 +79,7 @@ export function Reader({ bookId }: { bookId: string }) {
   const [waiting, setWaiting] = useState(false);
   /** The chapter reopened part way through, while "Start of chapter" is offered. */
   const [midway, setMidway] = useState<number | null>(null);
+  const [asked, setAsked] = useState<{ word: string; lang: "en" | "ur" } | null>(null);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const flowRef = useRef<HTMLDivElement>(null);
@@ -384,6 +387,12 @@ export function Reader({ bookId }: { bookId: string }) {
       return;
     }
     openSheet("panel");
+  };
+
+  /** Word meanings: for a selected word, or empty to type one. */
+  const openLookup = (word?: string, lang: "en" | "ur" = "en") => {
+    setAsked(word ? { word, lang } : null);
+    openSheet("lookup");
   };
 
   const jump = async (chapter: number, target: Target, remember = true) => {
@@ -938,6 +947,7 @@ export function Reader({ bookId }: { bookId: string }) {
                 <>
                   <button class="icon" aria-label={t("contents")} onClick={() => openPanel("contents")}><ContentsIcon /></button>
                   <button class="icon" aria-label={t("search")} onClick={() => openPanel("search")}><SearchIcon /></button>
+                  <button class="icon" aria-label={lookupStrings(lang)("title")} onClick={() => openLookup()}><DictionaryIcon /></button>
                   <button class="icon aa" aria-label={t("settings")} onClick={() => openSheet("aa")}>Aa</button>
                 </>
               )}
@@ -961,6 +971,7 @@ export function Reader({ bookId }: { bookId: string }) {
                   {tile(<ContentsIcon />, t("contents"), t("contents"), () => openPanel("contents"))}
                   {tile(<Ribbon />, t("bookmarks"), t("bookmarks"), () => openPanel("bookmarks"), marks.length)}
                   {tile(<SearchIcon />, own("search"), t("search"), () => openPanel("search"))}
+                  {tile(<DictionaryIcon />, lookupStrings(lang)("short"), lookupStrings(lang)("title"), () => openLookup())}
                   {tile(<span class="aa">Aa</span>, own("text"), t("settings"), () => openSheet("aa"))}
                 </div>
               </footer>
@@ -971,6 +982,7 @@ export function Reader({ bookId }: { bookId: string }) {
           <SelectionBar
             highlights={highlights} lang={lang} where={`${view.chapter}:${view.page}`}
             onShow={() => setBars(false)} onNote={(key) => openHighlight(key, true)}
+            flow={flowRef} onMeaning={openLookup}
           />
         )}
       </main>
@@ -990,6 +1002,7 @@ export function Reader({ bookId }: { bookId: string }) {
           <AaPanel t={t} lang={lang} script={script(book.dir)} settings={settings} onChange={setSettings} />
         </Sheet>
       )}
+      {sheet === "lookup" && <Lookup word={asked?.word} lang={asked?.lang} onClose={closeSheet} />}
       {share && book && (
         <Sheet class="share-sheet" label={own("onPhone")} closeLabel={t("close")} onClose={closeSheet}>
           <SharePanel

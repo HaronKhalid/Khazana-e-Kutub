@@ -83,7 +83,7 @@
 .sheet-title { font-family: var(--font-literata); font-size: var(--t-26); line-height: 1.3; }
 .sheet-title:lang(ur) { font-family: var(--font-nastaliq); line-height: 2; }
 .sheet-author { font-size: var(--t-14); color: var(--ink-2); margin-bottom: var(--s-3); }
-.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2); margin-top: var(--s-4); }
+.tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(min-content, 1fr); gap: var(--s-2); margin-top: var(--s-4); }
 .reader button.tile { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--s-3); min-height: 76px; padding: var(--s-3) var(--s-2); font-size: var(--t-12); border: 0; border-radius: var(--r-2); background: var(--tint); color: var(--ink); }
 .tile-icon { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 24px; }
 .count { min-width: 22px; padding: 0 6px; border-radius: var(--r-full); background: var(--line); font-size: var(--t-12); text-align: center; }
@@ -111,7 +111,8 @@
 }
 @media (max-width: 374px) {
   .bar.bottom.navy { padding-inline: var(--s-3); }
-  .reader button.tile { padding: var(--s-2); font-size: var(--t-12); }
+  .tiles { gap: var(--s-1); }
+  .reader button.tile { min-width: 0; padding: var(--s-2) 6px; font-size: var(--t-12); }
 }
 
 /* ---------- Sheets ---------- */
