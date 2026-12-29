@@ -1,6 +1,7 @@
 import preact from "@astrojs/preact";
 import { AstroPWAIntegration } from "@vite-pwa/astro";
 import { defineConfig } from "astro/config";
+import { modulePreload } from "./src/content-build/preload.ts";
 
 // Installing and working offline. The worker is our own (src/pwa/sw.ts); the
 // plugin builds it, lists the app's files for it and writes the manifest.
@@ -40,7 +41,8 @@ const pwa = AstroPWAIntegration({
 export default defineConfig({
   output: "static",
   base: process.env.BASE_PATH || "/",
-  integrations: [preact(), pwa],
+  // The preload links are written first, so the worker records the finished pages.
+  integrations: [preact(), modulePreload(), pwa],
   devToolbar: { enabled: false },
   build: { inlineStylesheets: "never" },
   // Nothing is inlined, so the Content Security Policy can stay strict.

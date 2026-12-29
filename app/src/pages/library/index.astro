@@ -1,15 +1,16 @@
 ---
-import { library } from "../../content-build/library";
+import { library, listed } from "../../content-build/library";
 import Base from "../../layouts/Base.astro";
 import { buildIndex } from "../../lib/search";
 import { Library } from "../../views/Library";
 
 const books = library().map((b) => b.book);
 const index = buildIndex(books);
+const tiles = books.map((b) => listed(b));
 ---
 <Base title="Library · خزانۂ کتب">
-  <div id="app" data-books={JSON.stringify(books)} data-index={index}>
-    <Library books={books} index={index} />
+  <div id="app" data-books={JSON.stringify(tiles)} data-index={index}>
+    <Library books={tiles} index={index} />
   </div>
   <script>import "../../views/library-entry";</script>
 </Base>

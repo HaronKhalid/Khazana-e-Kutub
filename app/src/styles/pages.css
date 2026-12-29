@@ -132,6 +132,8 @@ svg.ribbon { width: 16px; height: 16px; fill: var(--gold); stroke: var(--gold); 
 .filters select { min-height: var(--touch); max-width: 100%; padding: 0 var(--s-4); font: inherit; font-size: var(--t-14); color: var(--ink); background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-full); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: var(--s-5) var(--s-4); }
 .grid li { min-width: 0; max-width: 200px; }
+/* Only the covers near the screen are drawn, so a long library is ready sooner. */
+.grid .cover { content-visibility: auto; }
 .empty { text-align: center; padding: var(--s-6) var(--s-4); max-width: 420px; margin: 0 auto; }
 .empty h2 { margin-top: var(--s-4); }
 .empty p { color: var(--ink-2); }
@@ -199,6 +201,12 @@ dialog.sheet.ask .primary { background: var(--accent); }
   .marked { padding: var(--s-4); }
   .empty { padding-block: var(--s-5); }
 }
+/* Small enough for a long word like "Autobiography" to stay whole under a small cover. */
+@media (max-width: 374px) {
+  .tile-title { font-size: var(--t-12); }
+  .row-shelf li { flex-basis: 96px; }
+}
+
 /* A narrow phone gives the name the whole row, and puts "Read" under it. */
 @media (max-width: 479px) {
   .own-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--s-3); row-gap: var(--s-2); }

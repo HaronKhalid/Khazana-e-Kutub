@@ -1,8 +1,9 @@
 ---
-import { library } from "../content-build/library";
+import { library, listed } from "../content-build/library";
 import Base from "../layouts/Base.astro";
 
-const books = JSON.stringify(library().map((b) => b.book));
+// Home also says which chapter each book in progress is at, so it keeps the chapter ids.
+const books = JSON.stringify(library().map(({ book }) => listed(book, book.chapters.map(({ id }) => ({ id, title: "", chars: 0 })))));
 ---
 <Base title="خزانۂ کتب · Khazana-e-Kutub">
   <div id="app" data-books={books}></div>

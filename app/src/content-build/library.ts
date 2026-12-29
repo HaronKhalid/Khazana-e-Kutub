@@ -50,3 +50,10 @@ export function library(): LibraryBook[] {
   }
   return found.sort((a, b) => a.book.id.localeCompare(b.book.id));
 }
+
+/**
+ * A book with only what a list of covers needs. The whole record, with every
+ * chapter of every book, was most of the home and library pages' weight.
+ */
+export const listed = ({ id, origin, lang, dir, title, author, textVersion, categories }: Book, chapters: Book["chapters"] = []): Book =>
+  ({ id, origin, lang, dir, title, author, textVersion, categories, chapters });
